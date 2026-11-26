@@ -1,0 +1,10 @@
+name = "Lean Origami"
+version = "0.1.0"
+defaultTargets = ["lean origami"]
+
+[[lean_lib]]
+name = "«Lean Origami»"
+
+[[lean_exe]]
+name = "lean origami"
+root = "Main"
