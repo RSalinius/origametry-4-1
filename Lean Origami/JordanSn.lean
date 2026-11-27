@@ -42,8 +42,8 @@ def Perm.id (n : Nat) : Perm n where
 def Perm.comp {n : Nat} (f g : Perm n) : Perm n where
   toFun x := f.toFun (g.toFun x)
   invFun x := g.invFun (f.invFun x)
-  left_inv x := by dsimp only; rw [f.left_inv, g.left_inv]
-  right_inv x := by dsimp only; rw [g.right_inv, f.right_inv]
+  left_inv x := by rw [f.left_inv, g.left_inv]
+  right_inv x := by rw [g.right_inv, f.right_inv]
 
 def Perm.inv {n : Nat} (f : Perm n) : Perm n where
   toFun := f.invFun
