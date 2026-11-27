@@ -65,7 +65,7 @@ theorem incAL7Lin_linear_comb (c s x0 y0 t u : R)
     incAL7Lin c s x0 y0
       (lam * α1 + mu * α2) (lam * β1 + mu * β2) (lam * γ1 + mu * γ2)
       (lam * p1 + mu * p2) (lam * q1 + mu * q2) t u := by
-  unfold incAL7Lin globalU globalV globalW dualU dualV dualW refZ
+  unfold incAL7Lin globalW globalU globalV dualU dualV dualW refZ
   ring
 
 /-- TEOREMA 3 (Reducción Canónica): En la normalización M₂ : y + γ = 0 (α = 0, β = 1),
@@ -75,7 +75,7 @@ theorem canonical_M2_quadratic_in_u (c s x0 y0 x y γ t u : R) :
     (-s * refX x y t + c * refY x y t + (γ - 2 + s * x0 - c * y0) * refZ t) * u ^ 2 +
     (4 * c * refX x y t + 4 * s * refY x y t + (-4 * c * x0 - 4 * s * y0) * refZ t) * u +
     (4 * s * refX x y t - 4 * c * refY x y t + (4 * γ - 4 * s * x0 + 4 * c * y0) * refZ t) := by
-  unfold incAL7 globalU globalV globalW dualU dualV dualW refX refY refZ
+  unfold incAL7 globalW globalU globalV dualU dualV dualW refX refY refZ
   ring
 
 end CommRingSection
