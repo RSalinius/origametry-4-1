@@ -155,8 +155,8 @@ def analyze_bring_jerrard_slice():
     print(f"  g1t  = {g1t}")
 
     # Extraer h_k(x0, A, B, c) = alpha_k + c * beta_k para k = 8, 4, 3, 2, 1, 0
-    # Quitamos el denominador común D_bj = A*(A + 4)^2
-    D_bj = A * (A + 4) ** 2
+    # Quitamos el denominador común D_bj = 8 * A * (A + 4) ** 3
+    D_bj = 8 * A * (A + 4) ** 3
     h_num = {}
     print("\nCoeficientes de Bring-Jerrard H_BJ(u) tras limpiar denominador A(A+4)^2:")
     for k in [8, 4, 3, 2, 1, 0]:
