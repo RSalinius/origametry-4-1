@@ -1,4 +1,4 @@
 import «Lean Origami»
 
 def main : IO Unit :=
-  IO.println s!"Hello, {hello}!"
+  IO.println "Lean Origami: Open Problem 4.1 listo"
