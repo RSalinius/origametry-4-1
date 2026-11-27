@@ -72,18 +72,17 @@ theorem dualV_eq (α β t : Int) :
 theorem rotU_eq (c s α1 β1 t : Int) :
     rotU c s α1 β1 t = p0 c s α1 β1 * (4 - t * t) + q0 c s α1 β1 * (4 * t) := by
   unfold rotU p0 q0
-  rw [dualU_eq, dualV_eq, Int.mul_add, Int.mul_add, Int.sub_mul, Int.add_mul]
-  rw [Int.neg_mul β1, Int.mul_neg s, ← Int.mul_assoc, ← Int.mul_assoc,
-      ← Int.mul_assoc, ← Int.mul_assoc]
+  rw [dualU_eq, dualV_eq]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
   omega
 
 theorem rotV_eq (c s α1 β1 t : Int) :
     rotV c s α1 β1 t = -q0 c s α1 β1 * (4 - t * t) + p0 c s α1 β1 * (4 * t) := by
   unfold rotV p0 q0
   rw [dualU_eq, dualV_eq]
-  rw [Int.neg_mul s, Int.mul_add s, Int.mul_add c, Int.neg_mul β1, Int.mul_neg c]
-  rw [Int.neg_mul (c * β1 + s * α1), Int.add_mul (c * β1), Int.sub_mul (c * α1)]
-  rw [← Int.mul_assoc s α1, ← Int.mul_assoc s β1, ← Int.mul_assoc c β1, ← Int.mul_assoc c α1]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
   omega
 
 theorem rot_formP (c s α1 β1 α2 β2 t : Int) :
@@ -93,9 +92,8 @@ theorem rot_formP (c s α1 β1 α2 β2 t : Int) :
   rw [rotU_eq, rotV_eq]
   generalize p0 c s α1 β1 = p
   generalize q0 c s α1 β1 = q
-  rw [Int.mul_add α2, Int.mul_add β2, Int.neg_mul q, Int.mul_neg β2]
-  rw [Int.add_mul, Int.sub_mul]
-  rw [← Int.mul_assoc α2 p, ← Int.mul_assoc α2 q, ← Int.mul_assoc β2 q, ← Int.mul_assoc β2 p]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
   omega
 
 theorem rot_formQ (c s α1 β1 α2 β2 t : Int) :
@@ -105,9 +103,8 @@ theorem rot_formQ (c s α1 β1 α2 β2 t : Int) :
   rw [rotU_eq, rotV_eq]
   generalize p0 c s α1 β1 = p
   generalize q0 c s α1 β1 = q
-  rw [Int.mul_add β2, Int.mul_add α2, Int.neg_mul q, Int.mul_neg α2]
-  rw [Int.sub_mul, Int.add_mul]
-  rw [← Int.mul_assoc β2 p, ← Int.mul_assoc β2 q, ← Int.mul_assoc α2 q, ← Int.mul_assoc α2 p]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
   omega
 
 /-- Identidad de norma: a² + b² = (α₁² + β₁²)(α₂² + β₂²)(c² + s²). -/
@@ -149,9 +146,14 @@ theorem rot_norm_sq (c s α1 β1 α2 β2 : Int) :
     rw [hc] at hsw
     rw [Int.add_comm (β1 * β1) (α1 * α1)] at hsw
     omega
-  rw [h2, ← Int.mul_assoc, Int.mul_comm (α2 * α2 + β2 * β2) (c * c + s * s),
-      Int.mul_assoc (c * c + s * s), Int.mul_comm (α2 * α2 + β2 * β2),
-      Int.mul_comm (c * c + s * s)]
+  rw [h2]
+  generalize (α1 * α1 + β1 * β1) = A
+  generalize (α2 * α2 + β2 * β2) = B
+  generalize (c * c + s * s) = C
+  calc B * (C * A)
+      = B * (A * C) := by rw [Int.mul_comm C A]
+    _ = A * (B * C) := mul_lcomm B A C
+    _ = A * B * C   := (Int.mul_assoc A B C).symm
 
 -- ============================================================================
 -- 2. IDENTIDAD FUNDAMENTAL DE NORMA (COLAPSO A DOS CUÁRTICAS)
@@ -160,100 +162,77 @@ theorem rot_norm_sq (c s α1 β1 α2 β2 : Int) :
 private theorem coeff_LL (a b t : Int) :
     (a * t + 2 * b) * (a * t + 2 * b) - (a * a + b * b) * (t * t)
     = b * (b * (4 - t * t) + a * (4 * t)) := by
-  rw [sq_add, Int.add_mul, Int.mul_add, Int.mul_sub, Int.mul_sub]
-  have h1 : (a * t) * (a * t) = a * a * (t * t) := by
-    rw [Int.mul_assoc a t (a * t), mul_lcomm t a t, ← Int.mul_assoc a a (t * t)]
-  have h2 : 2 * ((a * t) * (2 * b)) = b * (a * (4 * t)) := by
-    calc 2 * ((a * t) * (2 * b))
-        = 2 * (2 * b * (a * t))   := by rw [Int.mul_comm (a * t) (2 * b)]
-      _ = 2 * (2 * (b * (a * t))) := by rw [Int.mul_assoc 2 b (a * t)]
-      _ = 4 * (b * (a * t))       := by rw [← Int.mul_assoc 2 2]; rfl
-      _ = b * (4 * (a * t))       := mul_lcomm 4 b (a * t)
-      _ = b * (a * (4 * t))       := by rw [mul_lcomm 4 a t]
-  have h3 : (2 * b) * (2 * b) = b * (b * 4) := by
-    calc (2 * b) * (2 * b)
-        = 2 * (b * (2 * b)) := Int.mul_assoc 2 b (2 * b)
-      _ = 2 * (2 * (b * b)) := by rw [mul_lcomm b 2 b]
-      _ = 4 * (b * b)       := by rw [← Int.mul_assoc 2 2]; rfl
-      _ = b * (4 * b)       := mul_lcomm 4 b b
-      _ = b * (b * 4)       := by rw [Int.mul_comm 4 b]
-  have h4 : b * (b * (t * t)) = b * b * (t * t) := (Int.mul_assoc b b (t * t)).symm
-  rw [h1, h2, h3, h4]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
+  have h1 : a * (t * (a * t)) = a * (a * (t * t)) := by rw [mul_lcomm t a t]
+  have h2 : a * (t * (2 * b)) = 2 * (b * (a * t)) := by
+    rw [mul_lcomm t 2 b, mul_lcomm a 2, mul_lcomm a b t]
+  have h3 : b * (2 * b) = 2 * (b * b) := mul_lcomm b 2 b
+  have h4 : b * (b * 4) = 4 * (b * b) := by rw [Int.mul_comm b 4, mul_lcomm b 4 b]
+  have h5 : b * (a * (4 * t)) = 4 * (b * (a * t)) := by rw [mul_lcomm a 4 t, mul_lcomm b 4]
+  rw [h1, h2, h3, h4, h5]
   omega
 
 private theorem coeff_MM (a b t : Int) :
     (b * t - 2 * a) * (b * t - 2 * a) - (a * a + b * b) * 4
     = -(b * (b * (4 - t * t) + a * (4 * t))) := by
-  rw [sq_sub, Int.add_mul, Int.mul_add, Int.mul_sub, Int.mul_sub]
-  have h1 : (b * t) * (b * t) = b * (b * (t * t)) := by
-    rw [Int.mul_assoc b t (b * t), mul_lcomm t b t]
-  have h2 : 2 * ((b * t) * (2 * a)) = b * (a * (4 * t)) := by
-    calc 2 * ((b * t) * (2 * a))
-        = 2 * (2 * a * (b * t))   := by rw [Int.mul_comm (b * t) (2 * a)]
-      _ = 2 * (2 * (a * (b * t))) := by rw [Int.mul_assoc 2 a (b * t)]
-      _ = 4 * (a * (b * t))       := by rw [← Int.mul_assoc 2 2]; rfl
-      _ = 4 * (b * (a * t))       := by rw [mul_lcomm a b t]
-      _ = b * (4 * (a * t))       := mul_lcomm 4 b (a * t)
-      _ = b * (a * (4 * t))       := by rw [mul_lcomm 4 a t]
-  have h3 : (2 * a) * (2 * a) = a * a * 4 := by
-    calc (2 * a) * (2 * a)
-        = 2 * (a * (2 * a)) := Int.mul_assoc 2 a (2 * a)
-      _ = 2 * (2 * (a * a)) := by rw [mul_lcomm a 2 a]
-      _ = 4 * (a * a)       := by rw [← Int.mul_assoc 2 2]; rfl
-      _ = a * a * 4         := Int.mul_comm 4 (a * a)
-  have h4 : b * b * 4 = b * (b * 4) := Int.mul_assoc b b 4
-  rw [h1, h2, h3, h4]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
+  have h1 : b * (t * (b * t)) = b * (b * (t * t)) := by rw [mul_lcomm t b t]
+  have h2 : b * (t * (2 * a)) = 2 * (b * (a * t)) := by rw [mul_lcomm t 2 a, mul_lcomm b 2]
+  have h3 : a * (b * t) = b * (a * t) := mul_lcomm a b t
+  have h4 : a * (2 * a) = 2 * (a * a) := mul_lcomm a 2 a
+  have h5 : a * (a * 4) = 4 * (a * a) := by rw [Int.mul_comm a 4, mul_lcomm a 4 a]
+  have h6 : b * (b * 4) = 4 * (b * b) := by rw [Int.mul_comm b 4, mul_lcomm b 4 b]
+  have h7 : b * (a * (4 * t)) = 4 * (b * (a * t)) := by rw [mul_lcomm a 4 t, mul_lcomm b 4]
+  rw [h1, h2, h3, h4, h5, h6, h7]
   omega
 
 private theorem coeff_LM (a b t : Int) :
     -(2 * ((a * t + 2 * b) * (b * t - 2 * a))) - 4 * ((a * a + b * b) * t)
     = 2 * b * (a * (4 - t * t) - b * (4 * t)) := by
-  have huv : (a * t + 2 * b) * (b * t - 2 * a)
-             = a * b * (t * t) - 2 * (a * a * t) + 2 * (b * b * t) - 4 * (a * b) := by
-    rw [Int.add_mul, Int.mul_sub, Int.mul_sub]
-    have p1 : (a * t) * (b * t) = a * b * (t * t) := by
-      rw [Int.mul_assoc a t (b * t), mul_lcomm t b t, ← Int.mul_assoc a b (t * t)]
-    have p2 : (a * t) * (2 * a) = 2 * (a * a * t) := by
-      calc (a * t) * (2 * a)
-          = (2 * a) * (a * t) := Int.mul_comm (a * t) (2 * a)
-        _ = 2 * (a * (a * t)) := Int.mul_assoc 2 a (a * t)
-        _ = 2 * (a * a * t)   := by rw [← Int.mul_assoc a a t]
-    have p3 : (2 * b) * (b * t) = 2 * (b * b * t) := by
-      rw [Int.mul_assoc 2 b (b * t), ← Int.mul_assoc b b t]
-    have p4 : (2 * b) * (2 * a) = 4 * (a * b) := by
-      calc (2 * b) * (2 * a)
-          = 2 * (b * (2 * a)) := Int.mul_assoc 2 b (2 * a)
-        _ = 2 * (2 * (b * a)) := by rw [mul_lcomm b 2 a]
-        _ = 4 * (b * a)       := by rw [← Int.mul_assoc 2 2]; rfl
-        _ = 4 * (a * b)       := by rw [Int.mul_comm b a]
-    rw [p1, p2, p3, p4]
-    omega
-  have hr : 2 * b * (a * (4 - t * t) - b * (4 * t))
-            = 8 * (a * b) - 2 * (a * b * (t * t)) - 8 * (b * b * t) := by
-    rw [Int.mul_sub, Int.mul_sub]
-    have q1 : 2 * b * (a * 4) = 8 * (a * b) := by
-      calc 2 * b * (a * 4)
-          = 2 * b * (4 * a)   := by rw [Int.mul_comm a 4]
-        _ = 2 * (b * (4 * a)) := Int.mul_assoc 2 b (4 * a)
-        _ = 2 * (4 * (b * a)) := by rw [mul_lcomm b 4 a]
-        _ = 8 * (b * a)       := by rw [← Int.mul_assoc 2 4]; rfl
-        _ = 8 * (a * b)       := by rw [Int.mul_comm b a]
-    have q2 : 2 * b * (a * (t * t)) = 2 * (a * b * (t * t)) := by
-      rw [Int.mul_assoc 2 b (a * (t * t)), ← Int.mul_assoc b a (t * t), Int.mul_comm b a]
-    have q3 : 2 * b * (b * (4 * t)) = 8 * (b * b * t) := by
-      calc 2 * b * (b * (4 * t))
-          = 2 * (b * (b * (4 * t))) := Int.mul_assoc 2 b _
-        _ = 2 * (b * (4 * (b * t))) := by rw [mul_lcomm b 4 t]
-        _ = 2 * (4 * (b * (b * t))) := by rw [mul_lcomm b 4 (b * t)]
-        _ = 8 * (b * (b * t))       := by rw [← Int.mul_assoc 2 4]; rfl
-        _ = 8 * (b * b * t)         := by rw [← Int.mul_assoc b b t]
-    rw [q1, q2, q3]
-  rw [huv, hr, Int.add_mul (a * a) (b * b) t, Int.mul_add 4]
-  rw [Int.mul_sub 2, Int.mul_add 2, Int.mul_sub 2]
-  have c1 : 2 * (2 * (a * a * t)) = 4 * (a * a * t) := by rw [← Int.mul_assoc 2 2]; rfl
-  have c2 : 2 * (2 * (b * b * t)) = 4 * (b * b * t) := by rw [← Int.mul_assoc 2 2]; rfl
-  have c3 : 2 * (4 * (a * b)) = 8 * (a * b) := by rw [← Int.mul_assoc 2 4]; rfl
-  rw [c1, c2, c3]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
+  have h1 : a * (t * (b * t)) = a * (b * (t * t)) := by rw [mul_lcomm t b t]
+  have h2 : a * (t * (2 * a)) = 2 * (a * (a * t)) := by
+    rw [mul_lcomm t 2 a, Int.mul_comm t a, mul_lcomm a 2]
+  have h3 : b * (2 * a) = 2 * (a * b) := by rw [mul_lcomm b 2 a, Int.mul_comm b a]
+  have h4 : b * (a * 4) = 4 * (a * b) := by
+    rw [Int.mul_comm a 4, mul_lcomm b 4 a, Int.mul_comm b a]
+  have h5 : b * (a * (t * t)) = a * (b * (t * t)) := mul_lcomm b a (t * t)
+  have h6 : b * (b * (4 * t)) = 4 * (b * (b * t)) := by rw [mul_lcomm b 4 t, mul_lcomm b 4]
+  rw [h1, h2, h3, h4, h5, h6]
+  omega
+
+private theorem quad_form_eq (u v K t b P Q L M : Int)
+    (hLL : u * u - K * (t * t) = b * Q)
+    (hMM : v * v - K * 4 = -(b * Q))
+    (hLM : -(2 * (u * v)) - 4 * (K * t) = 2 * b * P) :
+    b * (Q * (L * L - M * M) + 2 * P * M * L) =
+    (u * L - v * M) * (u * L - v * M) - K * ((t * L + 2 * M) * (t * L + 2 * M)) := by
+  have eLL : (u * u - K * (t * t)) * (L * L) = b * Q * (L * L) := congrArg (· * (L * L)) hLL
+  have eMM : (v * v - K * 4) * (M * M) = -(b * Q) * (M * M) := congrArg (· * (M * M)) hMM
+  have eLM : (-(2 * (u * v)) - 4 * (K * t)) * (L * M) = 2 * b * P * (L * M) :=
+    congrArg (· * (L * M)) hLM
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc] at eLL eMM eLM ⊢
+  have s1 : b * (2 * (P * (M * L))) = 2 * (b * (P * (L * M))) := by
+    rw [Int.mul_comm M L, mul_lcomm b 2]
+  have s2 : u * (L * (u * L)) = u * (u * (L * L)) := by rw [mul_lcomm L u L]
+  have s3 : u * (L * (v * M)) = u * (v * (L * M)) := by rw [mul_lcomm L v M]
+  have s4 : v * (M * (u * L)) = u * (v * (L * M)) := by
+    rw [mul_lcomm M u L, mul_lcomm v u, Int.mul_comm M L]
+  have s5 : v * (M * (v * M)) = v * (v * (M * M)) := by rw [mul_lcomm M v M]
+  have s6 : K * (t * (L * (t * L))) = K * (t * (t * (L * L))) := by rw [mul_lcomm L t L]
+  have s7 : K * (t * (L * (2 * M))) = 2 * (K * (t * (L * M))) := by
+    rw [mul_lcomm L 2 M, mul_lcomm t 2, mul_lcomm K 2]
+  have s8 : K * (2 * (M * (t * L))) = 2 * (K * (t * (L * M))) := by
+    rw [mul_lcomm M t L, Int.mul_comm M L, mul_lcomm K 2]
+  have s9 : K * (2 * (M * (2 * M))) = 2 * (2 * (K * (M * M))) := by
+    rw [mul_lcomm M 2 M, mul_lcomm K 2, mul_lcomm K 2]
+  have s10 : K * (4 * (M * M)) = 4 * (K * (M * M)) := mul_lcomm K 4 (M * M)
+  rw [s1, s2, s3, s4, s5, s6, s7, s8, s9]
+  rw [s10] at eMM
   omega
 
 /-- Identidad algebraica exacta: b · C₂* = A(t)² − (a² + b²) · B(t)². -/
@@ -262,66 +241,8 @@ theorem al6ab9_norm_identity (a b t L M : Int) :
          + 2 * (a * (4 - t * t) - b * (4 * t)) * M * L)
     = ((a * t + 2 * b) * L - (b * t - 2 * a) * M)
       * ((a * t + 2 * b) * L - (b * t - 2 * a) * M)
-      - (a * a + b * b) * ((t * L + 2 * M) * (t * L + 2 * M)) := by
-  have h1 : ((a * t + 2 * b) * L - (b * t - 2 * a) * M)
-            * ((a * t + 2 * b) * L - (b * t - 2 * a) * M)
-            = ((a * t + 2 * b) * (a * t + 2 * b)) * (L * L)
-              - (2 * ((a * t + 2 * b) * (b * t - 2 * a))) * (L * M)
-              + ((b * t - 2 * a) * (b * t - 2 * a)) * (M * M) := by
-    rw [sq_sub]
-    generalize (a * t + 2 * b) = u
-    generalize (b * t - 2 * a) = v
-    have p1 : (u * L) * (u * L) = (u * u) * (L * L) := by
-      rw [Int.mul_assoc u L (u * L), mul_lcomm L u L, ← Int.mul_assoc u u (L * L)]
-    have p2 : 2 * ((u * L) * (v * M)) = (2 * (u * v)) * (L * M) := by
-      rw [Int.mul_assoc u L (v * M), mul_lcomm L v M, ← Int.mul_assoc u v (L * M), ← Int.mul_assoc 2]
-    have p3 : (v * M) * (v * M) = (v * v) * (M * M) := by
-      rw [Int.mul_assoc v M (v * M), mul_lcomm M v M, ← Int.mul_assoc v v (M * M)]
-    rw [p1, p2, p3]
-  have h2 : (a * a + b * b) * ((t * L + 2 * M) * (t * L + 2 * M))
-            = ((a * a + b * b) * (t * t)) * (L * L)
-              + (4 * ((a * a + b * b) * t)) * (L * M)
-              + ((a * a + b * b) * 4) * (M * M) := by
-    rw [sq_add, Int.mul_add, Int.mul_add]
-    generalize (a * a + b * b) = K
-    have p1 : K * ((t * L) * (t * L)) = (K * (t * t)) * (L * L) := by
-      rw [Int.mul_assoc t L (t * L), mul_lcomm L t L, ← Int.mul_assoc t t (L * L), ← Int.mul_assoc K]
-    have p2 : K * (2 * ((t * L) * (2 * M))) = (4 * (K * t)) * (L * M) := by
-      calc K * (2 * ((t * L) * (2 * M)))
-          = K * (2 * (t * (L * (2 * M)))) := by rw [Int.mul_assoc t L (2 * M)]
-        _ = K * (2 * (t * (2 * (L * M)))) := by rw [mul_lcomm L 2 M]
-        _ = K * (2 * (2 * (t * (L * M)))) := by rw [mul_lcomm t 2 (L * M)]
-        _ = K * (4 * (t * (L * M)))       := by rw [← Int.mul_assoc 2 2]; rfl
-        _ = 4 * (K * (t * (L * M)))       := mul_lcomm K 4 _
-        _ = 4 * ((K * t) * (L * M))       := by rw [← Int.mul_assoc K t (L * M)]
-        _ = (4 * (K * t)) * (L * M)       := (Int.mul_assoc 4 (K * t) (L * M)).symm
-    have p3 : K * ((2 * M) * (2 * M)) = (K * 4) * (M * M) := by
-      calc K * ((2 * M) * (2 * M))
-          = K * (2 * (M * (2 * M))) := by rw [Int.mul_assoc 2 M (2 * M)]
-        _ = K * (2 * (2 * (M * M))) := by rw [mul_lcomm M 2 M]
-        _ = K * (4 * (M * M))       := by rw [← Int.mul_assoc 2 2]; rfl
-        _ = (K * 4) * (M * M)       := (Int.mul_assoc K 4 (M * M)).symm
-    rw [p1, p2, p3]
-  have h3 : b * ((b * (4 - t * t) + a * (4 * t)) * (L * L - M * M)
-                 + 2 * (a * (4 - t * t) - b * (4 * t)) * M * L)
-            = (b * (b * (4 - t * t) + a * (4 * t))) * (L * L)
-              + (-(b * (b * (4 - t * t) + a * (4 * t)))) * (M * M)
-              + (2 * b * (a * (4 - t * t) - b * (4 * t))) * (L * M) := by
-    generalize (b * (4 - t * t) + a * (4 * t)) = Q
-    generalize (a * (4 - t * t) - b * (4 * t)) = P
-    rw [Int.mul_add b, Int.mul_sub Q, Int.mul_sub b, ← Int.mul_assoc b Q (L * L),
-        ← Int.mul_assoc b Q (M * M), Int.neg_mul]
-    have p3 : b * (2 * P * M * L) = (2 * b * P) * (L * M) := by
-      calc b * (2 * P * M * L)
-          = b * (2 * P * (M * L))   := by rw [Int.mul_assoc (2 * P) M L]
-        _ = b * (2 * P * (L * M))   := by rw [Int.mul_comm M L]
-        _ = (b * (2 * P)) * (L * M) := (Int.mul_assoc b (2 * P) (L * M)).symm
-        _ = (2 * b * P) * (L * M)   := by rw [mul_lcomm b 2 P, ← Int.mul_assoc 2 b P]
-    rw [p3]
-    omega
-  rw [h1, h2, h3, ← coeff_LL, ← coeff_MM, ← coeff_LM]
-  rw [Int.sub_mul, Int.sub_mul, Int.sub_mul, Int.neg_mul]
-  omega
+      - (a * a + b * b) * ((t * L + 2 * M) * (t * L + 2 * M)) :=
+  quad_form_eq _ _ _ _ _ _ _ _ _ (coeff_LL a b t) (coeff_MM a b t) (coeff_LM a b t)
 
 -- ============================================================================
 -- 3. EXTENSIÓN CUADRÁTICA Z[√D] Y TEOREMA DE FACTORIZACIÓN DE AL6ab9
@@ -344,12 +265,18 @@ instance {D : Int} : Add (QuadExt D) := ⟨QuadExt.add⟩
 instance {D : Int} : Sub (QuadExt D) := ⟨QuadExt.sub⟩
 instance {D : Int} : Mul (QuadExt D) := ⟨QuadExt.mul⟩
 
+@[simp] theorem QuadExt.add_def {D : Int} (u v : QuadExt D) :
+    u + v = ⟨u.re + v.re, u.im + v.im⟩ := rfl
+@[simp] theorem QuadExt.sub_def {D : Int} (u v : QuadExt D) :
+    u - v = ⟨u.re - v.re, u.im - v.im⟩ := rfl
+@[simp] theorem QuadExt.mul_def {D : Int} (u v : QuadExt D) :
+    u * v = ⟨u.re * v.re + D * (u.im * v.im), u.re * v.im + u.im * v.re⟩ := rfl
+
 theorem QuadExt.diff_sq {D : Int} (A B : Int) :
     (QuadExt.ofInt (D := D) A - QuadExt.sqrt * QuadExt.ofInt B)
     * (QuadExt.ofInt (D := D) A + QuadExt.sqrt * QuadExt.ofInt B)
     = QuadExt.ofInt (A * A - D * (B * B)) := by
-  simp only [QuadExt.ofInt, QuadExt.sqrt, HAdd.hAdd, Add.add, HSub.hSub, Sub.sub,
-             HMul.hMul, Mul.mul, QuadExt.add, QuadExt.sub, QuadExt.mul,
+  simp only [QuadExt.ofInt, QuadExt.sqrt, QuadExt.add_def, QuadExt.sub_def, QuadExt.mul_def,
              Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.add_zero,
              Int.zero_add, Int.sub_zero, Int.zero_sub]
   congr 1
@@ -399,44 +326,21 @@ theorem al6ab9_splits_into_quartics (c s x0 y0 α1 β1 γ1 α2 β2 γ2 t : Int) 
 theorem al6ab9_degenerate_b_zero (a t L M : Int) :
     (a * (4 * t)) * (L * L - M * M) + 2 * (a * (4 - t * t)) * M * L
     = 2 * a * ((2 * L - t * M) * (t * L + 2 * M)) := by
-  have hprod : (2 * L - t * M) * (t * L + 2 * M)
-               = 2 * t * (L * L) + (4 - t * t) * (M * L) - 2 * t * (M * M) := by
-    rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.sub_mul]
-    have e1 : (2 * L) * (t * L) = 2 * t * (L * L) := by
-      rw [Int.mul_assoc 2 L (t * L), mul_lcomm L t L, ← Int.mul_assoc 2 t (L * L)]
-    have e2 : (2 * L) * (2 * M) = 4 * (M * L) := by
-      calc (2 * L) * (2 * M)
-          = 2 * (L * (2 * M)) := Int.mul_assoc 2 L (2 * M)
-        _ = 2 * (2 * (L * M)) := by rw [mul_lcomm L 2 M]
-        _ = 4 * (L * M)       := by rw [← Int.mul_assoc 2 2]; rfl
-        _ = 4 * (M * L)       := by rw [Int.mul_comm L M]
-    have e3 : (t * M) * (t * L) = t * t * (M * L) := by
-      rw [Int.mul_assoc t M (t * L), mul_lcomm M t L, ← Int.mul_assoc t t (M * L)]
-    have e4 : (t * M) * (2 * M) = 2 * t * (M * M) := by
-      calc (t * M) * (2 * M)
-          = t * (M * (2 * M)) := Int.mul_assoc t M (2 * M)
-        _ = t * (2 * (M * M)) := by rw [mul_lcomm M 2 M]
-        _ = 2 * (t * (M * M)) := mul_lcomm t 2 (M * M)
-        _ = 2 * t * (M * M)   := (Int.mul_assoc 2 t (M * M)).symm
-    rw [e1, e2, e3, e4]
-    omega
-  rw [hprod, Int.mul_sub (2 * a), Int.mul_add (2 * a), Int.mul_sub (a * (4 * t))]
-  have q1 : a * (4 * t) * (L * L) = 2 * a * (2 * t * (L * L)) := by
-    calc a * (4 * t) * (L * L)
-        = 4 * (a * t * (L * L))     := by rw [mul_lcomm a 4 t, ← Int.mul_assoc 4 a t, Int.mul_assoc 4]
-      _ = 2 * (2 * (a * t * (L * L))) := by rw [← Int.mul_assoc 2 2]; rfl
-      _ = 2 * (a * (2 * (t * (L * L)))) := by rw [Int.mul_assoc a t, mul_lcomm 2 a]
-      _ = 2 * a * (2 * t * (L * L))     := by rw [← Int.mul_assoc 2 a, ← Int.mul_assoc 2 t]
-  have q2 : a * (4 * t) * (M * M) = 2 * a * (2 * t * (M * M)) := by
-    calc a * (4 * t) * (M * M)
-        = 4 * (a * t * (M * M))     := by rw [mul_lcomm a 4 t, ← Int.mul_assoc 4 a t, Int.mul_assoc 4]
-      _ = 2 * (2 * (a * t * (M * M))) := by rw [← Int.mul_assoc 2 2]; rfl
-      _ = 2 * (a * (2 * (t * (M * M)))) := by rw [Int.mul_assoc a t, mul_lcomm 2 a]
-      _ = 2 * a * (2 * t * (M * M))     := by rw [← Int.mul_assoc 2 a, ← Int.mul_assoc 2 t]
-  have q3 : 2 * (a * (4 - t * t)) * M * L = 2 * a * ((4 - t * t) * (M * L)) := by
-    rw [Int.mul_assoc (2 * (a * (4 - t * t))) M L, ← Int.mul_assoc 2 a (4 - t * t),
-        Int.mul_assoc (2 * a) (4 - t * t) (M * L)]
-  rw [q1, q2, q3]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+             Int.neg_mul, Int.mul_neg, Int.mul_assoc]
+  have h1 : a * (4 * (t * (L * L))) = 4 * (a * (t * (L * L))) := mul_lcomm a 4 _
+  have h2 : a * (4 * (t * (M * M))) = 4 * (a * (t * (M * M))) := mul_lcomm a 4 _
+  have h3 : a * (4 * (M * L)) = 4 * (a * (L * M)) := by rw [Int.mul_comm M L, mul_lcomm a 4]
+  have h4 : a * (t * (t * (M * L))) = a * (t * (t * (L * M))) := by rw [Int.mul_comm M L]
+  have h5 : a * (2 * (L * (t * L))) = 2 * (a * (t * (L * L))) := by
+    rw [mul_lcomm L t L, mul_lcomm a 2]
+  have h6 : a * (2 * (L * (2 * M))) = 2 * (2 * (a * (L * M))) := by
+    rw [mul_lcomm L 2 M, mul_lcomm a 2, mul_lcomm a 2]
+  have h7 : a * (t * (M * (t * L))) = a * (t * (t * (L * M))) := by
+    rw [mul_lcomm M t L, Int.mul_comm M L]
+  have h8 : a * (t * (M * (2 * M))) = 2 * (a * (t * (M * M))) := by
+    rw [mul_lcomm M 2 M, mul_lcomm t 2, mul_lcomm a 2]
+  rw [h1, h2, h3, h4, h5, h6, h7, h8]
   omega
 
 -- ============================================================================
