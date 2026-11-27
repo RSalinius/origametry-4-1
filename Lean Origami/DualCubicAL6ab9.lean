@@ -179,7 +179,8 @@ private theorem coeff_MM (a b t : Int) :
   simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
              Int.neg_mul, Int.mul_neg, Int.mul_assoc]
   have h1 : b * (t * (b * t)) = b * (b * (t * t)) := by rw [mul_lcomm t b t]
-  rw [mul_lcomm t 2 a, mul_lcomm b 2, Int.mul_comm t a]
+  have h2 : b * (t * (2 * a)) = 2 * (b * (a * t)) := by
+    rw [mul_lcomm t 2 a, mul_lcomm b 2, Int.mul_comm t a]
   have h3 : a * (b * t) = b * (a * t) := mul_lcomm a b t
   have h4 : a * (2 * a) = 2 * (a * a) := mul_lcomm a 2 a
   have h5 : a * (a * 4) = 4 * (a * a) := by rw [Int.mul_comm a 4, mul_lcomm a 4 a]
