@@ -166,7 +166,7 @@ private theorem coeff_LL (a b t : Int) :
              Int.neg_mul, Int.mul_neg, Int.mul_assoc]
   have h1 : a * (t * (a * t)) = a * (a * (t * t)) := by rw [mul_lcomm t a t]
   have h2 : a * (t * (2 * b)) = 2 * (b * (a * t)) := by
-    rw [mul_lcomm t 2 b, mul_lcomm a 2, mul_lcomm a b t]
+    rw [mul_lcomm t 2 b, mul_lcomm a 2, Int.mul_comm t b, mul_lcomm a b t]
   have h3 : b * (2 * b) = 2 * (b * b) := mul_lcomm b 2 b
   have h4 : b * (b * 4) = 4 * (b * b) := by rw [Int.mul_comm b 4, mul_lcomm b 4 b]
   have h5 : b * (a * (4 * t)) = 4 * (b * (a * t)) := by rw [mul_lcomm a 4 t, mul_lcomm b 4]
