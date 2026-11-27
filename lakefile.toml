@@ -8,3 +8,7 @@ name = "«Lean Origami»"
 [[lean_exe]]
 name = "lean origami"
 root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
