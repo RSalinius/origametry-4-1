@@ -4,3 +4,9 @@ __pycache__/
 .vscode/
 docs/*.pdf
 scripts/hc/log_*.txt
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc

@@ -1,0 +1,396 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[htt]{hyphenat}
+\emergencystretch=2em
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Status tags: every result carries one of these.
+\newcommand{\lean}[1]{\textsf{\small[Lean: \texttt{#1}]}}
+\newcommand{\certified}{\textsf{\small[certified computation]}}
+\newcommand{\numerical}{\textsf{\small[numerical, not certified]}}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO:} #1\textbf{]}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Sym}{\mathrm{S}}
+\newcommand{\Alt}{\mathrm{A}}
+\newcommand{\NC}{\operatorname{NC}}
+\newcommand{\AL}[1]{\mathrm{AL}#1}
+
+\title[Obstructions for octics in two-fold origami]{Towards the algebraic power of two-fold origami:\\
+obstructions for octic inversion problems}
+\author{Ricardo Salinas}
+\date{\today\quad --- \textsc{Draft}}
+
+\begin{document}
+
+\begin{abstract}
+Hull's Open Problem~4.1 asks for the largest $n$ such that two-fold origami can solve
+arbitrary polynomial equations of degree $n$; degree $7$ is known (König--Nedrenco), degree $8$
+is open. We study families of two-fold axioms (2FAs) in the Alperin--Lang classification that
+produce octic equations, and the associated \emph{inversion problems}: given an octic, find
+constructible fold data realising it. We prove, and formalise in Lean~4 with Mathlib, a tower
+obstruction: if $x$ lies in a tower of extensions with steps of degree at most $D$, then every
+prime dividing the degree of the normal closure of $K(x)/K$ is at most $D$. Combined with the
+Alperin--Lang bound of $21$ solutions per 2FA, this obstructs every slice whose inversion field
+has a prime $p>21$ in the degree of its normal closure. We show: (i) the octic of $\AL{6ab9}$
+always splits into two quartics over a quadratic ring, so its Galois group lies in
+$\Sym_4\wr \Sym_2$; (ii) for $\AL{6ab5a7b}$ with $Q_1=P_1$ we give a closed reduction to an
+octic linear in five parameters, show that the family dominates the space of octics, and
+certify that its $s=0$ inversion slice has fibre degree $132$ with Galois group $\Sym_{132}$,
+hence is obstructed; (iii) the unnormalised parameter map of the same family appears to have
+degree $230=2\cdot5\cdot23$ (numerical evidence). All algebraic identities are verified in Lean;
+the Galois data are certified by Dedekind--Jordan certificates.
+\todo{Revise once the status of deg $\Phi=230$ is settled.}
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+% ===========================================================================
+\section{Introduction}
+
+Single-fold origami (the Huzita--Justin operations) constructs exactly the numbers reachable by
+square roots, cube roots and complex conjugation from $\Q$ \cite{Alperin2000,Hull2020}. Allowing
+two simultaneous folds greatly increases the algebraic power: Alperin and Lang classified the
+two-fold axioms into $489$ distinct operations built from ten two-fold alignments
+$\AL{1}$--$\AL{10}$ \cite{AlperinLang2009}, and showed that $n-2$ simultaneous folds suffice to
+solve a general equation of degree $n$. For two folds this gives only quartics, but much more is
+true: Nishimura proved that two-fold origami solves arbitrary quintics \cite{Nishimura2015}, and
+König and Nedrenco proved the same for septics using the axiom $\AL{6ab8}$ \cite{KoenigNedrenco2016}.
+
+\begin{problem}[{Hull \cite[Open Problem 4.1]{Hull2020}}]\label{prob:hull}
+What is the full algebraic power of $2$-fold origami? That is, what is the greatest $n$ for
+which $2$-fold origami can always solve arbitrary polynomial equations of degree $n$?
+\end{problem}
+
+To our knowledge no result on octics ($n=8$) has appeared since \cite{KoenigNedrenco2016}.
+\todo{State the literature search scope and date.}
+
+\subsection*{Approach}
+A natural route to a positive answer for octics is the one used for quintics and septics: find a
+2FA whose solution set is governed by an equation $H_\theta(u)=0$ of degree $8$ in a fold parameter
+$u$, with parameters $\theta$, such that every octic $P$ arises as $H_\theta$ for some
+\emph{constructible} $\theta$ (possibly after a constructible normalisation of $P$). This splits
+into a \emph{dominance} question (does $\theta\mapsto[H_\theta]$ hit a dense set of octics?) and an
+\emph{inversion} question (can a preimage $\theta$ be constructed from the coefficients of $P$?).
+This paper develops tools to \emph{obstruct} the inversion step and applies them to the octic
+families we have found.
+
+\subsection*{Contributions and status}
+Each result below is tagged as proved in Lean, certified by exact computation, or numerical.
+\begin{enumerate}[label=(\arabic*)]
+\item A tower obstruction theorem with normal closures (Theorem~\ref{thm:tower}) and its
+  application to two-fold origami under the Alperin--Lang bound (Assumption~\ref{ass:AL21}).
+  \lean{TowerObstruction}
+\item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
+  so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
+  \lean{DualCubicAL6ab9}
+\item Closed octic reductions for $\AL{6ab7aa}$ (``case~7'') and for $\AL{6ab5a7b}$ with
+  $Q_1=P_1$, including a five-linear structure. \lean{AL6ab7Octic, AL6ab5a7bOctic}
+\item For $\AL{6ab5a7b}$, $Q_1=P_1$: dominance onto the space of octics (exact Jacobian ranks),
+  and an obstructed inversion slice $s=0$ with fibre degree $132$ and Galois group
+  $\Sym_{132}$. \certified{} + \lean{al6ab5a7b\_s0\_obstructed}
+\item The unnormalised parameter map $\Phi$ of the same family is dominant and finite of degree
+  at least $230$; we expect equality, which would obstruct it via the prime $23$. \numerical
+\item Galois groups $\Sym_{11}$ and $\Sym_{15}$ for the resultant factors of $\AL{6ab7aa}$ and
+  $\AL{6ab7ab}$, via a formalised Jordan criterion. \lean{JordanSn} + \certified
+\end{enumerate}
+
+\begin{remark}[Scope]\label{rem:scope}
+Our obstructions show that the \emph{fold data of a specific slice} cannot be constructed; they do
+not show that octics are unsolvable by two-fold origami. Other slices of the same family, other
+2FAs, or multi-step constructions are not excluded. See Section~\ref{sec:discussion}.
+\end{remark}
+
+% ===========================================================================
+\section{Two-fold axioms}\label{sec:background}
+
+We follow the notation of Alperin and Lang \cite{AlperinLang2009}. A fold line $F$ acts on the
+plane by reflection $\rho_F$. A \emph{two-fold alignment} is an incidence between objects
+transformed by one or two fold lines $F_a,F_b$; the ten alignments are $\AL{1}$--$\AL{10}$, with a
+suffix $a$ or $b$ indicating which fold acts. The ones used here are
+\begin{itemize}
+\item $\AL{5}$: $\rho_{F_a}(P)$ lies on $F_b$;
+\item $\AL{6}$: $\rho_{F_a}(P)$ lies on a given line $L$;
+\item $\AL{7}$: $\rho_{F_a}(P)$ lies on $\rho_{F_b}(L)$;
+\item $\AL{9}$: $\rho_{F_a}(L_1)$ coincides with $\rho_{F_b}(L_2)$.
+\end{itemize}
+\todo{Check the exact wording of each alignment against \cite[Fig.~4]{AlperinLang2009}.}
+A \emph{two-fold axiom} (2FA) is a minimal set of alignments that defines two simultaneous fold
+lines with finitely many solutions \cite[Def.~9]{AlperinLang2009}; for example $\AL{6ab8}$
+consists of $\AL{6a}$, $\AL{6b}$ and $\AL{8}$. An $\AL{6}$ alignment for each fold means that each
+fold line is tangent to a parabola (focus $P$, directrix $L$); we parametrise the tangents by
+$t$ (fold $a$) and $u$ (fold $b$).
+
+Each 2FA gives four polynomial equations of degree at most $4$ in the four degrees of freedom of
+two lines, so Bézout bounds the number of solutions by $192$; Alperin and Lang report, from
+Gröbner basis computations, \emph{at most $21$ solutions in the worst case}
+\cite{AlperinLang2009}. The degree of the eliminant $f_0$ is the \emph{complexity} $\mathrm{cx}$.
+
+% ===========================================================================
+\section{A tower obstruction}\label{sec:tower}
+
+Let $K\subseteq E$ be fields with $E$ algebraically closed. For a finite list
+$s=(a_1,\dots,a_m)$ in $E$ write $K_i=K(a_1,\dots,a_i)$.
+
+\begin{definition}
+$s$ is a \emph{tower with steps $\le D$} over $K$ if each $a_{i+1}$ is integral over $K_i$ and its
+minimal polynomial over $K_i$ has degree at most $D$. An element $x\in E$ is \emph{in a
+$D$-tower over $K$} if $x\in K(a_1,\dots,a_m)$ for some such $s$.
+\lean{IsTower, InTower}
+\end{definition}
+
+\begin{theorem}\label{thm:tower}
+If $x$ is in a $D$-tower over $K$, then every prime $p$ dividing
+$[\NC(K(x)/K):K]$ satisfies $p\le D$, where $\NC$ denotes the normal closure in $E$.
+\lean{prime\_le\_of\_inTower}
+\end{theorem}
+
+\begin{proof}[Sketch]
+(a) $[K(s):K]=\prod_i [K_{i+1}:K_i]$ with every factor $\le D$, so every prime divisor of
+$[K(s):K]$ is $\le D$. (b) If $s$ is a $D$-tower, so is $t\mathbin{+\!\!+} s$ for any $D$-tower
+$t$, since minimal polynomials over a larger field divide those over a smaller one. (c) For a
+$K$-embedding $\tau\colon K(s)\to E$, the list $\tau(s)$ is again a $D$-tower. (d) The normal
+closure of $K(x)\subseteq K(s)$ is generated by the finitely many conjugates $\tau(K(x))$, each
+contained in $K(\tau(s))$; concatenating the towers $\tau(s)$ gives a $D$-tower $t$ with
+$\NC(K(x)/K)\subseteq K(t)$, and $[\NC(K(x)/K):K]$ divides $[K(t):K]$.
+\end{proof}
+
+\begin{corollary}\label{cor:obstructions}
+Let $p>D$ be prime. If $p\mid[K(x):K]$, or if $[\NC(K(x)/K):K]=n!$ with $p\le n$ (for instance
+$\Gal(\NC(K(x)/K)/K)\cong\Sym_n$), then $x$ is not in any $D$-tower over $K$.
+\lean{not\_inTower\_of\_prime\_dvd\_degree, not\_inTower\_of\_factorial}
+\end{corollary}
+
+\begin{assumption}[Two-fold steps]\label{ass:AL21}
+A single two-fold step with parameters in a field $F$ produces fold data generating an extension
+of $F$ of degree at most $21$; a single-fold step one of degree at most $3$. Consequently every
+number constructible by two-fold origami from $K$ lies in a $21$-tower over $K$.
+\end{assumption}
+
+\begin{remark}
+Assumption~\ref{ass:AL21} rests on the computational bound of $21$ solutions per 2FA
+\cite{AlperinLang2009}: a coordinate of a solution takes at most $21$ conjugate values. It is a
+modelling hypothesis, recorded in Lean as the constant \texttt{twoFoldStepBound} $=21$ and not as
+an axiom. \todo{Discuss special parameter values (isolated solutions do not exceed the generic
+count for square systems) and a possible independent proof of the bound.}
+\end{remark}
+
+\begin{definition}[Inversion slice]
+Let $H_\theta(u)$ be a family of octics in $u$ with parameters $\theta$ in an irreducible variety
+$\Theta$, let $K=\Q(\mathbf a)$ be the field generated by the (independent) coefficients of a
+generic target octic in a chosen normal form, and let $\Sigma\subseteq\Theta$ be a subvariety
+(a \emph{slice}) such that $H\colon\Sigma\to\{\text{normal forms}\}$ is dominant and generically
+finite. The \emph{inversion field} is $K(\theta)$ for $\theta$ in the generic fibre.
+\end{definition}
+
+By Corollary~\ref{cor:obstructions} and Assumption~\ref{ass:AL21}, a slice whose inversion field
+has a prime $p>21$ dividing its degree, or the degree of its normal closure, cannot be used to
+solve the generic octic: its fold data are not two-fold constructible from the coefficients.
+
+% ===========================================================================
+\section{Results}\label{sec:results}
+
+\subsection{The collapse of $\AL{6ab9}$}
+
+\begin{theorem}\label{thm:al6ab9}
+For all parameters, the degree-$8$ eliminant of $\AL{6ab9}$ factors as a product of two
+polynomials of degree $\le4$ conjugate over $\mathbb{Z}[\sqrt{D}]$, $D=a^2+b^2$, where $a,b$ are
+explicit rotation invariants of the two directrices. Hence its Galois group lies in
+$\Sym_4\wr\Sym_2$ (order $1152=2^7\cdot3^2$), contains no $\Alt_n$ for $n\ge5$, and all solutions
+are single-fold constructible over the parameter field.
+\lean{al6ab9\_splits\_into\_quartics, al6ab9\_cannot\_contain\_An}
+\end{theorem}
+\todo{Spell out $a$, $b$, the two quartics, and the exact Lean statement (conclusion lines).}
+
+\subsection{$\AL{6ab7aa}$, case 7}
+
+In the subfamily of $\AL{6ab7aa}$ with parallel directrices ($s=0$), canonical form
+$M_1\colon x+g_1=0$, $M_2\colon y+g_2=0$ and $Q_2=P_1=(0,1)$, the second incidence gives
+$t=(-Au^2+4x_0u-B)/(4u)$ and the first becomes a single octic
+\[
+H(u)=H_0(u)+x_1H_x(u)+y_1H_y(u)+g_1H_g(u)=0,
+\]
+homogeneous of degree $8$, with leading coefficient $A^2(cA+4)$ and constant term $-4cB^3$.
+\lean{case7\_system\_iff\_octic}
+After a Bring--Jerrard normalisation (removing $u^7,u^6,u^5$) the inversion system has fibre
+degree $138=2\cdot3\cdot23$ \certified{}\todo{confirm method/status of the 138 computation}, so
+this slice is obstructed by the prime $23>21$. \lean{case7\_obstructed}
+
+\subsection{$\AL{6ab5a7b}$ with $Q_1=P_1$}
+
+\todo{Describe the configuration: the points and lines of $\AL{5a}$, $\AL{6a}$, $\AL{6b}$, $\AL{7b}$,
+the meaning of the coincidence $Q_1=P_1$, and the parameters $c,s,x_0,y_0,x_2,y_2,\alpha,\beta,\gamma$.}
+
+\begin{theorem}[Closed octic reduction]\label{thm:5a7b-reduction}
+Away from $E(u)=0$ and $t^2+4=0$, the $\AL{6ab5a7b}$ system with $Q_1=P_1$ is equivalent to
+$t=T(u)/E(u)$ together with a single octic $H(u)=0$. The octic is linear and homogeneous in the
+five quantities $L=(\alpha,\beta,\gamma,p,q)$, where $p=\alpha x_2+\beta y_2$ and
+$q=\beta x_2-\alpha y_2$, and has leading coefficient $\alpha(s^2-c^2)+2cs\beta$.
+For $s=0$ the constant term is $-4\bigl(-4c(1+y_0)\bigr)^3$, and $H$ is invariant under
+$(x_0,x_2,\beta,\gamma,u)\mapsto(-x_0,-x_2,-\beta,-\gamma,-u)$.
+\lean{al6ab5a7b\_system\_iff\_octic, octic5a7b\_eq\_lin, octic5a7b\_leading\_coeff}
+\end{theorem}
+
+\begin{proposition}[Dominance]\label{prop:dominance}
+The map $\Phi\colon(c,s,x_0,y_0,L)\mapsto(\text{coefficients of }H)\in\mathbb{A}^9$ has Jacobian of
+rank $9$ at random rational points, so $\Phi$ is dominant and generically finite: every generic
+octic is \emph{exactly} of the form $H$, with no normalisation, for finitely many parameter
+values. On the slice $c=0$ the Jacobian ranks are $7/8$ (monic octics), $6/6$ (modulo affine
+substitutions), $5/5$ (modulo $\mathrm{PGL}_2$) and $4/4$ (modulo Bring--Jerrard form).
+\certified
+\end{proposition}
+
+\begin{theorem}[The slice $s=0$]\label{thm:s0}
+Consider the slice $s=0$ with target octics in Bring--Jerrard form over
+$K=\Q(a_4,a_3,a_2,a_1,d_0)$, after eliminating the linear block. The reduced inversion system
+in $(c,X,\eta)$ (with $\lambda=\eta^3$, $D=d_0\eta^4$) has a generic fibre of exactly $132$
+points; the coordinate $c$ separates them, its minimal polynomial is irreducible over $K$, and
+\[
+\Gal\bigl(\NC(K(c)/K)/K\bigr)\cong\Sym_{132}.
+\]
+Consequently the inversion field of this slice is not in any $21$-tower over $K$, and the slice
+cannot solve the generic octic. \certified{} + \lean{al6ab5a7b\_s0\_obstructed}
+\end{theorem}
+
+\begin{proof}[Certificate]
+At the specialisations $r_1=(-5,-3,-4,4,2)$ and $r_2=(2,6,-1,-3,-5)$ of
+$(a_4,a_3,a_2,a_1,d_0)$ the genuine eliminant (after removing the degenerate components
+$c=0$, $X=0$, $2c=1$ and the zero locus of the $4\times4$ determinant) is computed modulo
+primes near $2^{62}$, reconstructed over $\Q$ by CRT and rational reconstruction, verified on
+reserved primes, and found irreducible over $\Q$. Its factorisation patterns modulo primes give
+Frobenius cycle types (Dedekind), for example
+\begin{itemize}
+\item $p=4611686018427387751$ (at $r_1$): pattern $[1,34,97]$, so a power of Frobenius is a
+  $97$-cycle with $66<97<130$; a transitive group containing it is primitive, hence contains
+  $\Alt_{132}$ by Jordan's theorem;
+\item $p=4611686018427387587$ (at $r_2$): pattern $[6,24,102]$, an odd permutation.
+\end{itemize}
+Hence the specialised Galois group is $\Sym_{132}$, and so is the generic one, which contains it.
+The fibre degree $132$ is stable across three base points and dozens of primes each.
+\end{proof}
+
+\begin{remark}
+A first numerical monodromy computation of the same slice reported $76$ (later $77$) sheets. The
+discrepancy is due to path-tracking failures for sheets escaping to infinity
+($|X|\approx5.7\cdot10^6$): the tracker discarded failed paths and points with $|z|>10^6$.
+We consider numerical monodromy unreliable for this system and rely on exact methods.
+\todo{Optionally reconcile 76 vs 132 explicitly.}
+\end{remark}
+
+\begin{proposition}[Unnormalised map]\label{prop:degphi}
+$\deg\Phi\ge230$: homotopy continuation with monodromy produced $230$ distinct solutions,
+all certified by interval arithmetic, and the count stabilised at $230$ in three independent
+runs. \numerical\ (the trace test was inconclusive, so completeness is not certified).
+\end{proposition}
+
+\begin{conjecture}
+$\deg\Phi=230=2\cdot5\cdot23$. Since the source of $\Phi$ is irreducible, the generic fibre is a
+single Galois orbit, so the inversion field has degree $230$ and, by
+Corollary~\ref{cor:obstructions}, the unnormalised map is obstructed by the prime $23$.
+\end{conjecture}
+
+Normalised slices (allowing affine or Möbius substitutions of $u$) have solution varieties of
+dimension $2$ and $3$ respectively; the slices we tested have fibre degrees at least $533$
+(not stabilised) and do not reduce the degree. \numerical
+
+\subsection{Galois groups of $\AL{6ab7aa}$ and $\AL{6ab7ab}$}
+
+The Sylvester resultants of $\AL{6ab7aa}$ and $\AL{6ab7ab}$ drop from degree $17$ to $11$ and
+$15$ because of the factors $(t^2+4)^3$ and $(t^2+4)$, explained by the isotropic geometry at
+$t=2i$ (the $\AL{6}$ reflection collapses every point to the circular point $[1:i:0]$).
+\lean{AL6ab7Geometry}
+A formalised Jordan criterion (transitive, containing an $(n-1)$-cycle and an element with an odd
+power equal to a transposition implies $\Sym_n$) turns Dedekind data into Galois groups
+$\Sym_{11}$ (prime $11$, cycle type $(1,2,3,5)$, so $\sigma^{15}$ is a transposition) and
+$\Sym_{15}$ (prime $163$, type $(2,13)$, so $\sigma^{13}$ is a transposition).
+\lean{cert\_S11\_from\_dedekind, cert\_S15\_from\_dedekind}
+\todo{Record the transitivity and $(n-1)$-cycle primes and the specialised polynomials.}
+
+% ===========================================================================
+\section{Computational methods}\label{sec:methods}
+
+\begin{itemize}
+\item \emph{Dominance}: exact Jacobian ranks modulo large primes and over $\Q$, with tangent
+  vectors of the normalisation group adjoined.
+\item \emph{Exact fibre degrees}: elimination of the linear block by Cramer's rule, then
+  multivariate resultants (FLINT) modulo primes; spurious factors are detected by checking, over
+  $\mathbb{F}_p[c]/(f)$, that each factor lifts to a common solution off the degenerate locus.
+\item \emph{Galois certificates}: CRT reconstruction over $\Q$, then factorisation modulo many
+  primes; Jordan's theorem for primitive groups with a prime cycle.
+\item \emph{Homotopy continuation}: \texttt{HomotopyContinuation.jl} \cite{HC} for monodromy
+  solving and interval certification.
+\end{itemize}
+All scripts are in the repository (\texttt{scripts/}, \texttt{scripts/hc/}); results are logged in
+\texttt{docs/RESULTADOS.md}. \todo{Repository URL, commit hash, software versions.}
+
+% ===========================================================================
+\section{Formalisation}\label{sec:lean}
+
+All algebraic identities and the abstract obstruction are formalised in Lean~4 with Mathlib
+\cite{Mathlib}, with no \texttt{sorry} and no new axioms; the library builds without warnings.
+
+\begin{center}
+\begin{tabular}{@{}p{0.45\textwidth}p{0.5\textwidth}@{}}
+\toprule
+Module & Content\\
+\midrule
+\texttt{TowerObstruction} & Towers, normal closure, Theorem~\ref{thm:tower}, Cor.~\ref{cor:obstructions}\\
+\texttt{TowerSmoothness} & Arithmetic tower lemma; case 7 ($138$)\\
+\texttt{DualCubicAL6ab9} & Theorem~\ref{thm:al6ab9}\\
+\texttt{AL6ab7Octic}, \texttt{\dots BringJerrard*}, \texttt{\dots MuReduction} & Case 7 reductions\\
+\texttt{AL6ab7Geometry}, \texttt{AL6ab7Pencil}, \texttt{AL6ab7OcticSymmetry} & Geometry and symmetries\\
+\texttt{AL6ab5a7aOctic}, \texttt{AL6ab5a7bOctic} & Theorem~\ref{thm:5a7b-reduction} and its analogue\\
+\texttt{JordanSn} & Jordan criterion, $\Sym_{11}$, $\Sym_{15}$ certificates\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The trust boundary is explicit: numerical hypotheses (fibre degrees, Galois groups) enter the
+Lean corollaries as hypotheses, justified by the certificates of Section~\ref{sec:results}.
+The only related formalisation we know of treats single-fold origami \cite{Boulay2026}.
+
+% ===========================================================================
+\section{Discussion and open problems}\label{sec:discussion}
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Slices versus families.} For a fixed octic the set of valid parameters of
+  $\AL{6ab5a7b}$ has positive dimension once normalisations are allowed; an obstruction for every
+  slice, or a slice with a constructible inversion, would settle the family.
+\item \emph{Certify $\deg\Phi=230$}, for example by an exact Gröbner basis modulo $p$.
+\item \emph{$\AL{6ab5a7a}$}: the analogous inversion analysis is pending.
+\item \emph{A census of the $489$ 2FAs}: degree, number of effective parameters and dominance
+  onto octics, to know which axioms can possibly solve octics.
+\item \emph{Positive direction}: specialisations of higher-degree families (e.g.\ the degree-$11$
+  factor of $\AL{6ab7aa}$) that split off an arbitrary octic.
+\item \emph{Multi-step constructions}: a full negative answer must handle towers of two-fold
+  steps; a necessary condition is that $\Alt_8$ be a section of some step's Galois group, which
+  $\Sym_{11}$ and $\Sym_{15}$ satisfy.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
