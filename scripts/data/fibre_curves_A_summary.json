@@ -1,0 +1,11 @@
+{
+ "family": "AL3a6b7ab, M1=M2=D (A)",
+ "theta": ["p1","p2","a1","a2","b1","b2"],
+ "unknowns": ["theta(6)","b","c","d","kappa"],
+ "H_degrees_in_theta": {"p": 5, "a": 3, "b": 2},
+ "H_terms": 781,
+ "jacobian_rank_at_constructed_points": {"seed2": 9, "seed3": 9, "seed1_degenerate": 7},
+ "witness_fibre_b_fixed_distinct_points_found": ">=15039 (not saturated)",
+ "witness_fibre_m1_fixed_distinct_points_found": ">=12309 (not saturated)",
+ "status": "degree of C_P very large; genus not computed; path tracking unreliable near infinity (reverse-loop test: 801/1800 failures default, 444/1800 conservative)"
+}

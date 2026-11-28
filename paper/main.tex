@@ -523,6 +523,32 @@ $M$ to be the directrix loses dominance; $P=F$ and $Q_1=Q_2$ lower the degree to
 dominant slice we measured has a fibre of at least $22$ to $56$ points, not saturated and growing
 roughly geometrically. \numerical{} We found no slice with a small fibre.
 
+\subsection{Specialisations that split off an octic}\label{sec:split}
+
+Families whose eliminant has degree $>8$ can still produce octics under a geometric
+specialisation, as $Q_1=P_1$ did for $\AL{6ab5a7b}$. Our models of $\AL{6ab5ab}$ ($10$),
+$\AL{6ab7aa}$ ($11$), $\AL{6ab7ab}$ ($15$), $\AL{6ab7a10a}$ ($14$), $\AL{3a6b7ab}$ and
+$\AL{3a6b7a10b}$ ($10$) reproduce the generic degrees of \cite{AlperinLang2009}. Among several
+hundred specialisations per family, about $280$ have a factor of degree exactly $8$. Several of
+these are dominant octic families with Galois group $\Sym_8$ and $8$ effective parameters, for
+example $\AL{3a6b7ab}$ and $\AL{3a6b7a10b}$ with $M_1$ equal to the directrix, $\AL{6ab7a10a}$ with
+$F_1=F_2$ and $L_2=D_2$, and $\AL{6ab7aa}$, $\AL{6ab7ab}$ with $Q=F_1$ and $M=D_1$. Others collapse:
+$\AL{6ab7aa}$ with $M_1\parallel M_2$ has only the primes $2$ and $3$ in its group. (Ranks computed
+numerically in high precision.) \numerical
+
+Two specialisations have only $6$ effective parameters and ranks $6/6/5$:
+$\AL{3a6b7ab}$ with $M_1=M_2$ equal to the directrix, and $\AL{3a6b7a10b}$ with $M_1=L_2$ equal to
+the directrix. Since a Möbius change of the root variable with constructible coefficients is
+allowed, the inversion problem is to find $(\theta,g)$ with $H_\theta(m)\propto P(g\cdot m)$, and its
+solution set over a generic octic $P$ is a curve $C_P$. A component of $C_P$ of genus $0$ defined
+over $K$ would be a conic, with points over a quadratic extension, and would give a positive
+answer for octics. For the first family we validated the system (exact point, Jacobian rank $9$)
+and computed witness points by monodromy: a single orbit already exceeds $15\,000$ points without
+saturating, and $25$--$45\%$ of paths fail in a forward--backward test because of points near
+infinity. The components and genera of $C_P$ are therefore undetermined, although such a degree
+makes a conic very unlikely. \numerical{} The method of \cite{BPSW2011} computes genera of curve
+components numerically; at this degree it requires more robust tracking than we achieved.
+
 \subsection{Galois groups of $\AL{6ab7aa}$ and $\AL{6ab7ab}$}
 
 The Sylvester resultants of $\AL{6ab7aa}$ and $\AL{6ab7ab}$ drop from degree $17$ to $11$ and
@@ -632,9 +658,17 @@ two-fold step inverts the generic octic over a tower of steps of degree at most 
 \item \emph{Slices versus families.} For a fixed octic the set of valid parameters has positive
   dimension in $\AL{3a6b7bb}$, and in all families once normalisations are allowed; an
   obstruction for every slice, or a slice with a constructible inversion, would settle a family.
-  The geometry of these fibre varieties (rationality, low-degree curves) is unexplored.
+  The geometry of these fibre varieties (rationality, low-degree curves) is unexplored. With
+  Möbius normalisation, equivalence of octics can be expressed through the invariants of binary
+  octics \cite{Shioda1967,Shaska2014}, which removes the group variables from the system.
 \item \emph{Certify the open entries of Table~\ref{tab:summary}}, for example by exact Gröbner
-  bases modulo $p$.
+  bases modulo $p$, or certify $\Sym_N$ without computing the whole fibre by the branch-locus and
+  fibre-product methods of \cite{HRS2018}.
+\item \emph{Resolvent degree.} Every octic reduces, through accessory irrationalities of small
+  degree, to a $4$-parameter family ($\mathrm{RD}(8)\le4$, going back to Hamilton; see
+  \cite{FarbWolfson2019}), and Hilbert conjectured that $4$ is optimal. A two-fold family covering
+  such a reduced form would suffice for a positive answer; a full negative answer seems at least as
+  hard as these open questions.
 \item \emph{A census of the $489$ 2FAs}: degree, number of effective parameters and dominance
   onto octics, to know which axioms can possibly solve octics.
 \item \emph{Positive direction}: specialisations of higher-degree families (e.g.\ the degree-$11$

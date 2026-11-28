@@ -1,0 +1,5 @@
+include(joinpath(@__DIR__, "modelA.jl"))
+println(length(Fex))
+println(variables(Fex[1]))
+F = System(Fex, variables=xs, parameters=Pp)
+println(F)

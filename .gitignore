@@ -11,3 +11,4 @@ paper/*.blg
 paper/*.out
 paper/*.toc
 scripts/data/*.pkl
+scripts/data/*.jls

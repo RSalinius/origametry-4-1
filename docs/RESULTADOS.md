@@ -171,7 +171,13 @@ datos `scripts/data/splitting_*.json` (tabla completa: `splitting_candidates.jso
 - **6 parámetros efectivos, rangos 6/6/5**: AL3a6b7ab con M₁ = M₂ = D; AL3a6b7a10b con M₁ = L₂ = D.
   Con normalización de Möbius (construible con 1 pliegue) la fibra sobre una óctica genérica es
   una **curva**. Si tiene una componente de género 0 definida sobre K, hay puntos sobre una
-  extensión cuadrática ⇒ construcción positiva. **Pendiente: calcular su género.**
+  extensión cuadrática ⇒ construcción positiva.
+- **Curva de fibra de A** (`scripts/fibre_curves/`): sistema H_θ(m) = κ·(cm+d)⁸P((m+b)/(cm+d)) en
+  10 incógnitas, validado (punto construido exacto, rango 9 ⇒ curva; Julia = Python). Witness set
+  sin saturar: una sola órbita de monodromía supera **15 000 puntos** en la coordenada b (crecimiento
+  ×1.5–1.8 por lazo); 25–45 % de caminos fallidos en un test de ida y vuelta (puntos con |x| hasta
+  10¹⁰). Componentes y género **no determinados**; un grado ≥ 10⁴ hace muy improbable una cónica.
+  NUMÉRICO, no fiable para la descomposición. Familia B no calculada.
 - AL6ab7aa con M₂ ∥ M₁ (y variantes): colapso (sólo primos 2 y 3). AL6ab5ab con Q₁ = F₂, Q₂ = F₁:
   S₈ pero sólo 4 parámetros (no dominante).
 - Tamaños de fibra: no estimados (monodromía numérica mal condicionada; cotas ≥ 1 … ≥ 22).
