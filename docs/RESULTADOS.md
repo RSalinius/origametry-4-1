@@ -134,7 +134,9 @@ cuyos grados coinciden).
   13/15 grados de Alperin–Lang (también 4b = 3, 8 = 4, 9 = 6); en todos, el número de soluciones
   en carta proyectiva con forma lineal genérica = grado del factor máximo (nada en el infinito ni
   pendientes compartidas). Discrepancias estables en 5 semillas: 5b7a (7 vs 8) y 7aa (6 vs 10;
-  Bézout 12 = 6 genuinas + 6 isotrópicas). Causa desconocida (¿errata o definición distinta?).
+  Bézout 12 = 6 genuinas + 6 isotrópicas). Las 10 definiciones del modelo se cotejaron con la
+  Figura 4 original de Alperin–Lang (2026-11-28) y coinciden, incluida la convención a/b: la
+  discrepancia no es de definiciones (¿errata de la tabla u objetos compartidos dentro del axioma?).
   Los candidatos 5a7b, 7bb y 5a10a tienen exactamente 8 soluciones: sus conclusiones se mantienen.
 - **Candidatos serios:** AL3a6b5a7b, AL3a6b7bb, AL3a6b5a10a: grado 8, Gal = S₈ y rango 8/8 en
   ócticas mónicas.
