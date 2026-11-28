@@ -129,6 +129,13 @@ cuyos grados coinciden).
 | AL3a6b7ab | 10 (10) | S₁₀ | 10/10, 8/8, 7/7 |
 | AL3a6b7a10b | 10 (10) | S₁₀ | 10/10, 8/8, 7/7 |
 - Ninguno colapsa a 1 pliegue. Rangos de dominancia calculados numéricamente (60 dígitos).
+- **Calibración** (`scripts/circle_parabola/calibrate*.py`, `scripts/data/circle_parabola_calibration.json`):
+  reflexiones comprobadas contra la reflexión euclídea (20 casos, 0 fallos); el modelo reproduce
+  13/15 grados de Alperin–Lang (también 4b = 3, 8 = 4, 9 = 6); en todos, el número de soluciones
+  en carta proyectiva con forma lineal genérica = grado del factor máximo (nada en el infinito ni
+  pendientes compartidas). Discrepancias estables en 5 semillas: 5b7a (7 vs 8) y 7aa (6 vs 10;
+  Bézout 12 = 6 genuinas + 6 isotrópicas). Causa desconocida (¿errata o definición distinta?).
+  Los candidatos 5a7b, 7bb y 5a10a tienen exactamente 8 soluciones: sus conclusiones se mantienen.
 - **Candidatos serios:** AL3a6b5a7b, AL3a6b7bb, AL3a6b5a10a: grado 8, Gal = S₈ y rango 8/8 en
   ócticas mónicas.
 - **Inversión sin normalizar** (`scripts/circle_parabola/invert.py`, `jac_exact.py`, `mono*.py`):
@@ -151,6 +158,25 @@ cuyos grados coinciden).
     aproximadamente geométrico; M₁ = FQ₂ quedó abierto (≥ 14, muy lento). **Ningún corte natural
     con fibra pequeña**: no se encontró inversión racional ni candidato con grupo resoluble.
     NUMÉRICO; 5 cortes dominantes sin medir.
+
+### Especializaciones que se parten en una óctica (2026-11-28)
+Scripts: `scripts/splitting/` (`lib.py`, `geo.py`, `ext_scan.py`, `analyze.py`, `effpar.py`, `mono.py`);
+datos `scripts/data/splitting_*.json` (tabla completa: `splitting_candidates.json`).
+- Grados genéricos reproducidos: AL6ab5ab 10, AL6ab7aa 11, AL6ab7ab 15, AL6ab7a10a 14,
+  AL3a6b7ab 10, AL3a6b7a10b 10 (todos = Alperin–Lang).
+- Barrido de ~285–1710 especializaciones por familia (1–2 condiciones); ~280 con factor de grado 8.
+- **Nuevas ócticas dominantes con Gal = S₈** (rangos mónico/Aff₁/PGL₂ = 8/6/5, numérico de alta
+  precisión): AL3a6b7ab y AL3a6b7a10b con M₁ = directriz (8 parámetros efectivos);
+  AL6ab7a10a con F₁ = F₂ y L₂ = D₂ (8); AL6ab7aa / AL6ab7ab con Q = F₁ y M = D₁ (8).
+- **6 parámetros efectivos, rangos 6/6/5**: AL3a6b7ab con M₁ = M₂ = D; AL3a6b7a10b con M₁ = L₂ = D.
+  Con normalización de Möbius (construible con 1 pliegue) la fibra sobre una óctica genérica es
+  una **curva**. Si tiene una componente de género 0 definida sobre K, hay puntos sobre una
+  extensión cuadrática ⇒ construcción positiva. **Pendiente: calcular su género.**
+- AL6ab7aa con M₂ ∥ M₁ (y variantes): colapso (sólo primos 2 y 3). AL6ab5ab con Q₁ = F₂, Q₂ = F₁:
+  S₈ pero sólo 4 parámetros (no dominante).
+- Tamaños de fibra: no estimados (monodromía numérica mal condicionada; cotas ≥ 1 … ≥ 22).
+- Observación general: con normalización de Möbius toda familia de 8 parámetros dominante tiene
+  fibras de dimensión 3; los "cortes" sin normalizar son una elección, no la pregunta completa.
 
 ## Abierto
 - AL6ab5a7a [Q₁ = P₁]: certificar el grado del corte afín s = 0 (≥ 1493).

@@ -88,8 +88,10 @@ What is the full algebraic power of $2$-fold origami? That is, what is the great
 which $2$-fold origami can always solve arbitrary polynomial equations of degree $n$?
 \end{problem}
 
-To our knowledge no result on octics ($n=8$) has appeared since \cite{KoenigNedrenco2016}.
-\todo{State the literature search scope and date.}
+To our knowledge no result on octics ($n=8$) has appeared since \cite{KoenigNedrenco2016}: a
+search of arXiv and the web in November 2026 found later work on two-fold quintics and polygons
+\cite{Lucero2018}, on multifolds \cite{ChowFan2008} and a formalisation of single-fold origami
+\cite{Boulay2026}, but nothing on two-fold octics.
 
 \subsection*{Approach}
 A natural route to a positive answer for octics is the one used for quintics and septics: find a
@@ -149,7 +151,8 @@ suffix $a$ or $b$ indicating which fold acts. The ones used here are
 \item $\AL{3}$: $F_a$ passes through a given point $P$ (a diameter of the circles centred at $P$);
 \item $\AL{10}$: $\rho_{F_b}$ maps the intersection of $F_a$ with a line $L_1$ onto a line $L_2$.
 \end{itemize}
-\todo{Check the exact wording of each alignment against \cite[Fig.~4]{AlperinLang2009}.}
+\todo{Check the wording of each alignment against the original Fig.~4 of \cite{AlperinLang2009}
+(its glyphs are lost in our text copy).}
 A \emph{two-fold axiom} (2FA) is a minimal set of alignments that defines two simultaneous fold
 lines with finitely many solutions \cite[Def.~9]{AlperinLang2009}; for example $\AL{6ab8}$
 consists of $\AL{6a}$, $\AL{6b}$ and $\AL{8}$. An $\AL{6}$ alignment for each fold means that each
@@ -206,8 +209,11 @@ number constructible by two-fold origami from $K$ lies in a $21$-tower over $K$.
 Assumption~\ref{ass:AL21} rests on the computational bound of $21$ solutions per 2FA
 \cite{AlperinLang2009}: a coordinate of a solution takes at most $21$ conjugate values. It is a
 modelling hypothesis, recorded in Lean as the constant \texttt{twoFoldStepBound} $=21$ and not as
-an axiom. \todo{Discuss special parameter values (isolated solutions do not exceed the generic
-count for square systems) and a possible independent proof of the bound.}
+an axiom. For special parameter values the bound persists for the isolated solutions: in a
+square polynomial system depending on parameters, the number of isolated solutions at any
+parameter value does not exceed the generic number. Positive-dimensional solution sets are
+excluded by the definition of a 2FA (finitely many solutions). An independent proof of the bound
+$21$, without Gröbner bases, would remove the assumption.
 \end{remark}
 
 \begin{definition}[Inversion slice]
@@ -405,7 +411,6 @@ A first numerical monodromy computation of the same slice reported $76$ (later $
 discrepancy is due to path-tracking failures for sheets escaping to infinity
 ($|X|\approx5.7\cdot10^6$): the tracker discarded failed paths and points with $|z|>10^6$.
 We consider numerical monodromy unreliable for this system and rely on exact methods.
-\todo{Optionally reconcile 76 vs 132 explicitly.}
 \end{remark}
 
 \begin{proposition}[Unnormalised map]\label{prop:degphi}
@@ -485,11 +490,18 @@ $\AL{3a6b7aa}$ & $6$ ($10$) & $\Sym_6$ & full\\
 \end{tabular}
 \end{table}
 
-None of them collapses to single-fold origami: every Galois group involves a prime $\ge5$. Two
-axioms do not reproduce Alperin--Lang's degree. The alignment glyphs of their Figure~4 were
-reconstructed from the text, and the $a/b$ convention was calibrated on five further
-combinations whose degrees agree; the discrepancy remains unexplained.
-\todo{Independent check of the circle--parabola alignment model.}
+None of them collapses to single-fold origami: every Galois group involves a prime $\ge5$.
+The alignment glyphs of Figure~4 of \cite{AlperinLang2009} are lost in our copy, so the
+alignments were reconstructed from the text. As a check, the reflection formulas agree with
+direct Euclidean reflection on random rational data, and the model reproduces $13$ of the $15$
+degrees tabulated in \cite{AlperinLang2009} for this family. For every axiom, the number of
+solutions counted in a projective chart with a generic linear form equals the degree of the main
+factor, so no solutions are lost at infinity or merged by a common slope. The two exceptions,
+$\AL{3a6b5b7a}$ ($7$ against $8$) and $\AL{3a6b7aa}$ ($6$ against $10$), are stable across seeds and
+are not explained by the $a/b$ convention, solutions at infinity or shared slopes; for
+$\AL{3a6b7aa}$ the Bézout count $12$ is exactly $6$ genuine plus $6$ isotropic solutions. We do not
+know whether they reflect a misprint or a different definition; they do not affect the three
+octic candidates below, whose solution counts are exactly $8$.
 
 \begin{proposition}\label{prop:cp}
 For $\AL{3a6b5a10a}$ and $\AL{3a6b5a7b}$ the eight effective parameters (the point $P$, two
@@ -519,10 +531,20 @@ $t=2i$ (the $\AL{6}$ reflection collapses every point to the circular point $[1:
 \lean{AL6ab7Geometry}
 A formalised Jordan criterion (transitive, containing an $(n-1)$-cycle and an element with an odd
 power equal to a transposition implies $\Sym_n$) turns Dedekind data into Galois groups
-$\Sym_{11}$ (prime $11$, cycle type $(1,2,3,5)$, so $\sigma^{15}$ is a transposition) and
-$\Sym_{15}$ (prime $163$, type $(2,13)$, so $\sigma^{13}$ is a transposition).
+$\Sym_{11}$ and $\Sym_{15}$.
 \lean{cert\_S11\_from\_dedekind, cert\_S15\_from\_dedekind}
-\todo{Record the transitivity and $(n-1)$-cycle primes and the specialised polynomials.}
+For the specialisation with rotation $(c,s)=(1,2)$, shift $(x_0,y_0)=(1,3)$, $Q_1=(2,-1)$ and
+$M_1\colon x+2y-1=0$, the main factor for $\AL{6ab7aa}$ (with $Q_2=(-1,3)$,
+$M_2\colon 2x-y+3=0$) is the primitive irreducible polynomial
+\begin{multline*}
+50t^{11}-345t^{10}+2822t^{9}-11866t^{8}+47014t^{7}-117604t^{6}\\
++273272t^{5}-356896t^{4}+429984t^{3}-12608t^{2}-127360t+574976,
+\end{multline*}
+with an $11$-cycle modulo $17$, type $(1,10)$ modulo $59$ and type $(1,2,3,5)$ modulo $11$
+($\sigma^{15}$ is a transposition). For $\AL{6ab7ab}$ (with $Q_2=(1,-2)$ in the second frame and
+$M_2\colon x+y-2=0$) the main factor has degree $15$, with a $15$-cycle modulo $23$, type
+$(1,14)$ modulo $19$ and type $(2,13)$ modulo $163$ ($\sigma^{13}$ is a transposition).
+\certified
 
 % ===========================================================================
 \section{Computational methods}\label{sec:methods}
@@ -538,8 +560,13 @@ $\Sym_{15}$ (prime $163$, type $(2,13)$, so $\sigma^{13}$ is a transposition).
 \item \emph{Homotopy continuation}: \texttt{HomotopyContinuation.jl} \cite{HC} for monodromy
   solving and interval certification.
 \end{itemize}
-All scripts are in the repository (\texttt{scripts/}, \texttt{scripts/hc/}); results are logged in
-\texttt{docs/RESULTADOS.md}. \todo{Repository URL, commit hash, software versions.}
+All scripts are in the repository \url{https://github.com/RSalinius/origametry-4-1}
+(\texttt{scripts/}, \texttt{scripts/hc/}, \texttt{scripts/circle\_parabola/}); results are logged
+in \texttt{docs/RESULTADOS.md}. Software: Lean \texttt{v4.37.0-rc1} with Mathlib at revision
+\texttt{8ec7bd8e}; Python~3.12.9 with SymPy~1.14.0, python-flint~0.9.0, NumPy~2.4.6 and
+mpmath~1.3.0; Julia~1.13.4 with \texttt{HomotopyContinuation.jl}~2.24.1. With python-flint
+installed, SymPy's modular factorisation requires \texttt{SYMPY\_GROUND\_TYPES=python}.
+\todo{Cite the commit hash of the submitted version.}
 
 % ===========================================================================
 \section{Formalisation}\label{sec:lean}

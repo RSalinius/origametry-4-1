@@ -14,7 +14,9 @@ Ejecutas y compruebas; la estrategia la decide el agente principal.
   warnings. Para contar avisos usa `grep -ciE "warning|error|sorry"` (con `-E`).
 - Archivo individual: `lake env lean "Lean Origami/<Archivo>.lean"` (las rutas tienen espacios:
   entrecomíllalas siempre).
-- Scripts: `python scripts/<script>.py`. Cálculos largos: usa ejecución en segundo plano o un
+- Scripts: `python scripts/<script>.py`. Con python-flint instalado, `sympy.factor_list(..., modulus=p)`
+  falla ("nmods cannot be ordered"): ejecuta con `SYMPY_GROUND_TYPES=python`. Julia: escribe
+  siempre archivos `.jl` (PowerShell rompe las comillas de `julia -e`). Cálculos largos: usa ejecución en segundo plano o un
   timeout amplio.
 - No ejecutes `lake update` ni cambies `lakefile.toml`, `lean-toolchain` o `lake-manifest.json`.
 
