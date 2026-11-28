@@ -17,7 +17,8 @@ reproduce y fecha. "Numérico" = no certificado.
   está contenida en otra torre de pasos ≤ D (conjugados + concatenación).
 - **Corolarios:** `not_inTower_of_prime_dvd_degree` (obstrucción por grado),
   `not_inTower_of_factorial` (obstrucción por Gal = Sₙ), y las aplicaciones condicionales
-  `case7_obstructed` (grado 138) y `al6ab5a7b_s0_obstructed` (clausura normal de grado 132!).
+  `case7_obstructed` (grado 215), `case7_galois_obstructed` (215!) y `al6ab5a7b_s0_obstructed`
+  (clausura normal de grado 132!).
 - **Salvedad:** obstruye que los *parámetros de un corte concreto* sean construibles; no prueba
   que la óctica sea irresoluble con 2 pliegues (otras construcciones podrían resolverla).
 - Hull (*Origametry*) sólo define construibilidad para 1 pliegue (Def. 3.1) y no da cota superior
@@ -29,9 +30,21 @@ reproduce y fecha. "Numérico" = no certificado.
 - La óctica factoriza en dos cuárticas conjugadas sobre ℤ√(a²+b²) ⇒ Gal ⊂ S₄≀S₂ (orden 1152),
   no contiene A₈. **Lean:** `DualCubicAL6ab9.lean`.
 
-### AL6ab7aa, Caso 7 — corte obstruido (por grado)
-- Grado de la fibra inversa 138 = 2·3·23; el primo 23 > 22. **Lean:** `TowerSmoothness.lean`
-  (`case7_inv_138_obstructed`). Scripts: `octic_inverse_fiber.py`, `octic_bj_monodromy.py`.
+### AL6ab7aa, Caso 7 — corte de Bring–Jerrard obstruido (grado y Galois), certificado
+Fecha: 2026-11-28. Script: `scripts/case7_dedekind.py`; datos `scripts/data/case7_dedekind*.json`.
+- Sistema 4×4 en (X, A, B, λ) de `octic_bj_monodromy.py` (μ = −a₀A²λ⁴/(4B³)), validado: un punto
+  racional conocido anula el sistema y el residuo original exactamente.
+- **N_inv = 215 = 5·43** (no 138): constante en 3 bases y 66+13 primos ~2⁶²; A separa las hojas; todas
+  no singulares. Eliminante genuino reconstruido sobre ℚ (CRT, verificado con primos reservados),
+  **irreducible**.
+- **Gal = S₂₁₅** (Dedekind, 1566 primos): 197-ciclo (p = 4611686018427387761, patrón [1,4,13,197],
+  107.5 < 197 < 213 ⇒ primitivo ⇒ ⊇ A₂₁₅ por Jordan) y el mismo patrón es impar.
+- Obstrucción: 43 > 21 divide el grado (y |Gal|). **Lean:** `case7_inv_215_obstructed`
+  (`TowerSmoothness`), `case7_obstructed` y `case7_galois_obstructed` (`TowerObstruction`), condicionales.
+- El valor 138 de la monodromía numérica era **incorrecto** (recuento incompleto: caminos fallidos
+  saltados en silencio + parada por estancamiento). Salvedad: obstruye este corte, no AL6ab7aa entera.
+- `octic_inverse_fiber.py` / `octic_filter_fiber.py` / `octic_bj_analysis.py` tratan el mapa sin
+  normalizar del caso 7 (grado 1, cálculo exacto mod 1009), no la fibra de Bring–Jerrard.
 - Salvedad: obstruye el *corte* usado (sistema 4×4 en X, A, B, λ), no AL6ab7aa entera.
 
 ### AL6ab5a7b [Q₁ = P₁] — corte s = 0 obstruido (por grupo de Galois)

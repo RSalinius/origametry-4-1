@@ -30,7 +30,8 @@ Capa de origami (modelada, no demostrada aquí). Alperin y Lang, "One-, Two-, an
 Origami Axioms", prueban (con bases de Gröbner en Magma) que cada axioma de 2 pliegues tiene a
 lo sumo 21 soluciones; los de 1 pliegue dan grado `≤ 3`. Se modela esto como
 `twoFoldStepBound = 21`. Las aplicaciones `case7_obstructed` y `al6ab5a7b_s0_obstructed` son
-condicionales: su hipótesis (grado 138, grupo de Galois `S₁₃₂`) procede de cálculos en `scripts/`.
+condicionales: su hipótesis (grado 215 / grupo `S₂₁₅` para el caso 7, grupo `S₁₃₂` para
+AL6ab5a7b) procede de cálculos exactos en `scripts/` (certificados de Dedekind).
 
 Salvedad. Estos resultados obstruyen que los PARÁMETROS de un corte concreto sean construibles
 con origami de 2 pliegues sobre `K`; no demuestran que la óctica sea irresoluble por origami.
@@ -377,12 +378,20 @@ tanto cada paso de 2 pliegues con parámetros construidos genera una extensión 
 2 pliegues sobre `K` está en `InTower K 21`. Esto es un modelado, no un teorema. -/
 def twoFoldStepBound : ℕ := 21
 
-/-- Caso 7: si `[K(x) : K] = 138 = 2·3·23` (hipótesis procedente de cálculo, ver `scripts/`),
-el primo `23 > 21` obstruye `x`. -/
-theorem case7_obstructed {x : E} (h : finrank K K⟮x⟯ = 138) :
+/-- Caso 7: si `[K(x) : K] = 215 = 5·43`, el primo `43 > 21` obstruye `x`. La hipótesis procede
+del cálculo exacto de `scripts/case7_dedekind.py` (eliminante genuino irreducible de grado 215). -/
+theorem case7_obstructed {x : E} (h : finrank K K⟮x⟯ = 215) :
     ¬ InTower K twoFoldStepBound x :=
-  not_inTower_of_prime_dvd_degree (p := 23) (by decide) (by unfold twoFoldStepBound; norm_num)
+  not_inTower_of_prime_dvd_degree (p := 43) (by decide) (by unfold twoFoldStepBound; norm_num)
     (by rw [h]; norm_num)
+
+/-- Caso 7, versión de Galois: si la clausura normal tiene grado `215!` (Gal = S₂₁₅,
+certificados de Dedekind en `scripts/case7_dedekind.py`), `x` no está en una torre de pasos `≤ 21`. -/
+theorem case7_galois_obstructed {x : E}
+    (h : finrank K (normalClosure K K⟮x⟯ E) = (215).factorial) :
+    ¬ InTower K twoFoldStepBound x :=
+  not_inTower_of_factorial (p := 23) h (by decide) (by unfold twoFoldStepBound; norm_num)
+    (by norm_num)
 
 /-- AL6ab5a7b, corte `s = 0`: si el grupo de Galois es `S₁₃₂`, es decir
 `[normalClosure : K] = 132!` (hipótesis procedente de certificados de Dedekind en `scripts/`),

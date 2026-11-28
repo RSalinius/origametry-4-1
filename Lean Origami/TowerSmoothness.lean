@@ -38,14 +38,17 @@ theorem degree_obstructed_by_prime {N p Dmax : ℕ}
   intro hN
   exact prime_not_dvd_tower_prod hp hgt ds hds (dvd_trans hpN hN)
 
-/-- Aplicación al Caso 7 de AL6ab7aa: N_inv = 138 = 2 · 3 · 23 queda obstruido
-    para cualquier torre de pasos de grado ≤ 22. La cota 22 cubre el máximo de 21 soluciones por
-    axioma de 2 pliegues (Alperin–Lang; ver `Origametry41.TowerObstruction.twoFoldStepBound`). -/
-theorem case7_inv_138_obstructed (ds : List ℕ) (hds : ∀ d ∈ ds, 1 ≤ d ∧ d ≤ 22) :
-    ¬ (138 ∣ ds.prod) := by
-  have hp23 : Nat.Prime 23 := by decide
-  have h23 : 23 ∣ 138 := by decide
-  exact degree_obstructed_by_prime hp23 h23 (by omega) ds hds
+/-- Aplicación al Caso 7 de AL6ab7aa: el grado exacto de la fibra inversa de Bring–Jerrard es
+    N_inv = 215 = 5 · 43 (cálculo exacto en `scripts/case7_dedekind.py`: eliminante genuino
+    irreducible sobre ℚ, Gal = S₂₁₅; el valor 138 de la monodromía numérica era incorrecto), y queda
+    obstruido para cualquier torre de pasos de grado ≤ 22. La cota 22 cubre el máximo de 21
+    soluciones por axioma de 2 pliegues (Alperin–Lang; ver
+    `Origametry41.TowerObstruction.twoFoldStepBound`). El teorema es aritmético. -/
+theorem case7_inv_215_obstructed (ds : List ℕ) (hds : ∀ d ∈ ds, 1 ≤ d ∧ d ≤ 22) :
+    ¬ (215 ∣ ds.prod) := by
+  have hp43 : Nat.Prime 43 := by decide
+  have h43 : 43 ∣ 215 := by decide
+  exact degree_obstructed_by_prime hp43 h43 (by omega) ds hds
 
 end Origametry41.TowerSmoothness
 

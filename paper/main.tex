@@ -106,9 +106,12 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
   \lean{TowerObstruction}
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
   so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
-  \lean{DualCubicAL6ab9}
+  \lean{DualCubicAL6ab9} (the factorisation identity; the Galois deduction is on paper)
 \item Closed octic reductions for $\AL{6ab7aa}$ (``case~7'') and for $\AL{6ab5a7b}$ with
   $Q_1=P_1$, including a five-linear structure. \lean{AL6ab7Octic, AL6ab5a7bOctic}
+\item For case 7, the Bring--Jerrard inversion slice has fibre degree $215=5\cdot43$ and Galois
+  group $\Sym_{215}$, so it is obstructed; this corrects an earlier numerical count of $138$.
+  \certified{} + \lean{case7\_obstructed}
 \item For $\AL{6ab5a7b}$, $Q_1=P_1$: dominance onto the space of octics (exact Jacobian ranks),
   and an obstructed inversion slice $s=0$ with fibre degree $132$ and Galois group
   $\Sym_{132}$. \certified{} + \lean{al6ab5a7b\_s0\_obstructed}
@@ -215,15 +218,57 @@ solve the generic octic: its fold data are not two-fold constructible from the c
 
 \subsection{The collapse of $\AL{6ab9}$}
 
-\begin{theorem}\label{thm:al6ab9}
-For all parameters, the degree-$8$ eliminant of $\AL{6ab9}$ factors as a product of two
-polynomials of degree $\le4$ conjugate over $\mathbb{Z}[\sqrt{D}]$, $D=a^2+b^2$, where $a,b$ are
-explicit rotation invariants of the two directrices. Hence its Galois group lies in
-$\Sym_4\wr\Sym_2$ (order $1152=2^7\cdot3^2$), contains no $\Alt_n$ for $n\ge5$, and all solutions
-are single-fold constructible over the parameter field.
-\lean{al6ab9\_splits\_into\_quartics, al6ab9\_cannot\_contain\_An}
+The axiom $\AL{6ab9}$ consists of $\AL{6a}$, $\AL{6b}$ and $\AL{9}$: each fold line is tangent to a
+parabola, and the reflection of a line $M_1$ in the first fold coincides with the reflection of a
+line $M_2$ in the second. With the first parabola in normal form and the second frame given by
+$(c,s,x_0,y_0)$ as in the previous subsection, let $(U(t):V(t):W(t))$ be the dual coordinates of
+$\rho_{F_a(t)}(M_1)$ written in the second frame; $U,V$ have degree $2$ and $W$ degree $3$ in $t$.
+The lines of the form $\rho_{F}(M_2)$, with $F$ tangent to the normal parabola, form a cubic curve
+$C_{M_2}$ in the dual plane (the \emph{dual cubic} of $M_2$). Writing
+$M_2\colon\alpha_2x+\beta_2y+\gamma_2=0$, $P=\alpha_2U-\beta_2V$, $Q=\beta_2U+\alpha_2V$ and
+\[
+L=(\alpha_2^2+\beta_2^2)W-\alpha_2Q-\gamma_2P,\qquad M=(\gamma_2-\beta_2)Q-2\alpha_2P,
+\]
+it is
+\[
+C_{M_2}(U,V,W)=Q\,(L^2-M^2)+2PML .
+\]
+The $\AL{6ab9}$ condition is therefore the octic $C_{M_2}\bigl(U(t),V(t),W(t)\bigr)=0$ in $t$.
+Define the angular invariants
+\[
+a=\alpha_2p_0+\beta_2q_0,\quad b=\beta_2p_0-\alpha_2q_0,\qquad
+p_0=c\alpha_1-s\beta_1,\quad q_0=c\beta_1+s\alpha_1,
+\]
+so that $a^2+b^2=(\alpha_1^2+\beta_1^2)(\alpha_2^2+\beta_2^2)(c^2+s^2)$. \lean{rot\_norm\_sq}
+
+\begin{theorem}[Collapse of $\AL{6ab9}$]\label{thm:al6ab9}
+Let $D=a^2+b^2$ and, with $L,M$ evaluated at $(U(t),V(t),W(t))$,
+\[
+A(t)=(at+2b)L-(bt-2a)M,\qquad B(t)=tL+2M,
+\]
+polynomials of degree at most $4$ in $t$. Then
+\[
+b\cdot C_{M_2}\bigl(U(t),V(t),W(t)\bigr)=\bigl(A(t)-\sqrt{D}\,B(t)\bigr)\bigl(A(t)+\sqrt{D}\,B(t)\bigr)
+\quad\text{in }\mathbb{Z}[\sqrt D].
+\]
+If $b=0$ the octic already factors over $\mathbb{Z}$, into factors of degree $\le3$ and $\le4$.
+\lean{al6ab9\_splits\_into\_quartics, al6ab9\_degenerate\_b\_zero}
 \end{theorem}
-\todo{Spell out $a$, $b$, the two quartics, and the exact Lean statement (conclusion lines).}
+
+\begin{remark}
+The Lean statements are identities in $\mathbb{Z}$ and $\mathbb{Z}[\sqrt D]$ for integer parameters;
+the proofs are by \texttt{ring} and hold verbatim over any commutative ring.
+\end{remark}
+
+\begin{corollary}
+Over the parameter field, the $\AL{6ab9}$ octic splits over a quadratic extension into two
+quartics. Its Galois group therefore lies in $\Sym_4\wr\Sym_2$, of order $1152=2^7\cdot3^2$, and
+all solutions are single-fold constructible from the parameters: one square root, then quartics.
+In particular no $\Alt_n$ with $n\ge5$ is a section of it, so $\AL{6ab9}$ cannot solve general
+equations of degree $\ge5$.
+\lean{al6ab9\_cannot\_contain\_An} (arithmetic part only: $n!\nmid 2\cdot1152$ for $n\ge5$; the
+Galois-theoretic deduction is not formalised).
+\end{corollary}
 
 \subsection{$\AL{6ab7aa}$, case 7}
 
@@ -235,14 +280,68 @@ H(u)=H_0(u)+x_1H_x(u)+y_1H_y(u)+g_1H_g(u)=0,
 \]
 homogeneous of degree $8$, with leading coefficient $A^2(cA+4)$ and constant term $-4cB^3$.
 \lean{case7\_system\_iff\_octic}
-After a Bring--Jerrard normalisation (removing $u^7,u^6,u^5$) the inversion system has fibre
-degree $138=2\cdot3\cdot23$ \certified{}\todo{confirm method/status of the 138 computation}, so
-this slice is obstructed by the prime $23>21$. \lean{case7\_obstructed}
+\begin{theorem}[Case 7, Bring--Jerrard slice]\label{thm:case7}
+After a Bring--Jerrard normalisation (removing $u^7,u^6,u^5$) of target octics over
+$K=\Q(a_4,\dots,a_0)$, the $4\times4$ inversion system in $(X,A,B,\lambda)$ has a generic fibre of
+exactly $215=5\cdot43$ points, separated by the coordinate $A$. Its minimal polynomial is
+irreducible over $K$ and the Galois group of its normal closure is $\Sym_{215}$. Consequently
+the slice is obstructed: $43>21$ divides the degree of the inversion field.
+\certified{} + \lean{case7\_obstructed, case7\_galois\_obstructed}
+\end{theorem}
 
-\subsection{$\AL{6ab5a7b}$ with $Q_1=P_1$}
+\begin{proof}[Certificate]
+The system (with $\mu=-a_0A^2\lambda^4/(4B^3)$) is checked against a rational point with known
+solution, exactly. The genuine eliminant in $A$ has degree $215$ at three base points and for
+$79$ primes near $2^{62}$; all genuine points are non-singular. At
+$r_1=(a_4,\dots,a_0)=(-2,2,8,7,-2)$ it is reconstructed over $\Q$ (CRT, verified on reserved
+primes) and is irreducible. Modulo $p=4611686018427387761$ its factorisation pattern is
+$[1,4,13,197]$: a power of Frobenius is a $197$-cycle with $107.5<197<213$, so the group is
+primitive and contains $\Alt_{215}$ by Jordan's theorem; the same element is odd.
+\end{proof}
 
-\todo{Describe the configuration: the points and lines of $\AL{5a}$, $\AL{6a}$, $\AL{6b}$, $\AL{7b}$,
-the meaning of the coincidence $Q_1=P_1$, and the parameters $c,s,x_0,y_0,x_2,y_2,\alpha,\beta,\gamma$.}
+\begin{remark}
+An earlier numerical monodromy computation of this slice reported $138=2\cdot3\cdot23$ sheets.
+That count was incomplete: the tracker silently dropped failed paths and stopped after several
+loops without new sheets. The same defects led to $76$ sheets instead of $132$ for
+$\AL{6ab5a7b}$ (Section~\ref{sec:5a7b}). Both corrected values still carry a prime $>21$.
+\end{remark}
+
+\subsection{$\AL{6ab5a7b}$ with $Q_1=P_1$}\label{sec:5a7b}
+
+\paragraph{Configuration.}
+Up to similarity we place the first parabola in normal form: focus $P_1=(0,1)$, directrix
+$L_1\colon y=-1$. The fold lines realising $\AL{6a}$ (folding $P_1$ onto $L_1$) are the tangents
+to $x^2=4y$; we parametrise them by $t$, the abscissa of the image $\rho_{F_a(t)}(P_1)=(t,-1)$.
+In homogeneous coordinates the reflection in $F_a(t)$ is
+\[
+(x,y)\longmapsto\bigl[(4-t^2)x+4ty+t^3:\;4tx+(t^2-4)y-2t^2:\;t^2+4\bigr].
+\]
+The second parabola (focus $P_2$, directrix $L_2$, alignment $\AL{6b}$) is the image of the normal
+form under the similarity
+\[
+z\longmapsto (x_0,y_0)+\frac{1}{c^2+s^2}\begin{pmatrix}c&-s\\ s&c\end{pmatrix}z,
+\]
+and its tangents $F_b(u)$ are parametrised in the same way by $u$. The pair $(c,s)$ encodes the
+rotation and scale of the second frame and $(x_0,y_0)$ its translation: four parameters, which is
+exactly the freedom of a parabola. The remaining data are a point $Q_2$, with coordinates
+$(x_2,y_2)$ in the second frame, and a line $M\colon\alpha x+\beta y+\gamma=0$ in the first frame.
+The axiom $\AL{6ab5a7b}$ adds the alignments
+\begin{itemize}
+\item $\AL{5a}$: $\rho_{F_a}(Q_1)\in F_b$;
+\item $\AL{7b}$: $\rho_{F_b}(Q_2)\in\rho_{F_a}(M)$.
+\end{itemize}
+We study the coincidence $Q_1=P_1$: the point of the $\AL{5a}$ alignment is the focus of the
+$\AL{6a}$ alignment. Then $\rho_{F_a(t)}(P_1)=(t,-1)$, and $\AL{5a}$ says that this point of $L_1$
+lies on the second fold line. Up to the factor $t^2+4$ this condition is linear in $t$:
+\begin{gather*}
+E(u)\,t=T(u),\qquad E(u)=2cu+4s,\\
+T(u)=u^2+2\bigl(cx_0+s(1+y_0)\bigr)u+4\bigl(sx_0-c(1+y_0)\bigr).
+\end{gather*}
+\lean{eq\_AL5a\_focus\_factor}
+Substituting $t=T/E$ into $\AL{7b}$ and clearing denominators gives a polynomial $H(u)$ of
+degree $8$. The family has $4+2+2=8$ effective parameters: the parabola $(c,s,x_0,y_0)$, the
+point $Q_2$ and the line $M$ (projective). The slices $s=0$ and $c=0$ correspond to parallel and
+perpendicular directrices, respectively.
 
 \begin{theorem}[Closed octic reduction]\label{thm:5a7b-reduction}
 Away from $E(u)=0$ and $t^2+4=0$, the $\AL{6ab5a7b}$ system with $Q_1=P_1$ is equivalent to
@@ -255,8 +354,8 @@ $(x_0,x_2,\beta,\gamma,u)\mapsto(-x_0,-x_2,-\beta,-\gamma,-u)$.
 \end{theorem}
 
 \begin{proposition}[Dominance]\label{prop:dominance}
-The map $\Phi\colon(c,s,x_0,y_0,L)\mapsto(\text{coefficients of }H)\in\mathbb{A}^9$ has Jacobian of
-rank $9$ at random rational points, so $\Phi$ is dominant and generically finite: every generic
+The map $\Phi$ sending $(c,s,x_0,y_0,L)$ to the coefficients of $H$ in $\mathbb{A}^9$ has
+Jacobian of rank $9$ at random rational points, so $\Phi$ is dominant and generically finite: every generic
 octic is \emph{exactly} of the form $H$, with no normalisation, for finitely many parameter
 values. On the slice $c=0$ the Jacobian ranks are $7/8$ (monic octics), $6/6$ (modulo affine
 substitutions), $5/5$ (modulo $\mathrm{PGL}_2$) and $4/4$ (modulo Bring--Jerrard form).
@@ -358,7 +457,7 @@ All algebraic identities and the abstract obstruction are formalised in Lean~4 w
 Module & Content\\
 \midrule
 \texttt{TowerObstruction} & Towers, normal closure, Theorem~\ref{thm:tower}, Cor.~\ref{cor:obstructions}\\
-\texttt{TowerSmoothness} & Arithmetic tower lemma; case 7 ($138$)\\
+\texttt{TowerSmoothness} & Arithmetic tower lemma; case 7 ($215$, Galois $\Sym_{215}$)\\
 \texttt{DualCubicAL6ab9} & Theorem~\ref{thm:al6ab9}\\
 \texttt{AL6ab7Octic}, \texttt{\dots BringJerrard*}, \texttt{\dots MuReduction} & Case 7 reductions\\
 \texttt{AL6ab7Geometry}, \texttt{AL6ab7Pencil}, \texttt{AL6ab7OcticSymmetry} & Geometry and symmetries\\
