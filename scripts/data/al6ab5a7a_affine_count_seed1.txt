@@ -1,0 +1,1 @@
+seed=1 deg=1493 ret=heuristic_stop t=676.0 certified=1493

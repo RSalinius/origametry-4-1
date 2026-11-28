@@ -1,0 +1,1 @@
+seed=2 deg=1015 ret=timeout t=666.6 certified=1015

@@ -90,8 +90,69 @@ Fecha: 2026-11-28. Scripts: `scripts/hc/` (HomotopyContinuation.jl 2.24.1), mode
   `TowerSmoothness` (para este corte g = id). **Pendiente certificar 230 exacto.**
 - Cortes normalizados (Aff₁ / PGL₂): grados ≥ 533 … ≥ 1678 (sin estabilizar). No reducen el grado.
 
+### AL6ab5a7a [Q₁ = P₁] — estructura (exacto) y un recubrimiento auxiliar
+Fecha: 2026-11-28. Script: `scripts/al6ab5a7a_dedekind.py`; datos `scripts/data/al6ab5a7a_dedekind_*.json`.
+- Modelo traducido del Lean y verificado (forma lineal, líder c·α − s·β, H(0) = 4cα(−4c(1+y₀))³
+  en s = 0, concordancia con `new_octics_dominance.py`).
+- **No dominante sin normalizar:** el jacobiano de (N, L) ↦ coeficientes tiene rango 8/9; M(N) tiene
+  rango 4 (β actúa como calibre; núcleo (0,1,c(1+y₀),1,0) en s = 0). Parámetros efectivos: 7.
+- **Dominante módulo afines:** cortes s = 0 y c = 0: rangos 6/8 (mónicos), 6/6 (mod Aff₁),
+  5/5 (mod PGL₂), 4/4 (mod BJ).
+- El corte s = 0 con objetivo Bring–Jerrard + escala está **sobredeterminado** (7 incógnitas,
+  8 ecuaciones): no es un problema de inversión para ócticas genéricas.
+- Recubrimiento auxiliar "a₁ libre" (objetivos BJ con a₁ determinado por la solución, una
+  subfamilia de codimensión 1): grado 144 = 2⁴·3², irreducible, Gal = S₁₄₄ (certificados: q-ciclo
+  107, p = 4611686018427386911, patrón [9,12,16,107]; impar [24,53,67]). **No obstruye nada** sobre
+  ócticas genéricas; sólo ilustra que la prueba por grado fallaría (144 sin primos > 3) mientras que
+  la de Galois detecta el obstáculo.
+- **Corte s = 0 con normalización afín** (`scripts/al6ab5a7a_affine.py`, `scripts/hc/al6ab5a7a_affine.jl`):
+  calibre β = 0 legítimo (núcleo de M con β = 1); sistema cuadrado 9×9 en (c, x₀, y₀, α, γ, p, q, λ, μ),
+  validado con una solución racional exacta (jacobiano de rango 9). HomotopyContinuation:
+  **≥ 1493 soluciones certificadas** (semilla 1, dos veces, parada heurística); semilla 2 cortada por
+  tiempo en 1015; trace test sin terminar; sin permutaciones completas; espurias (λ = 0, c = 0,
+  c = 1/2) sin descontar. **NUMÉRICO, no certificado.** No hay inversión racional (grado ≫ 1).
+  Si el grado fuera exactamente 1493 (primo > 21) quedaría obstruido; sin probar.
+
+### Círculo-parábola AL3a6b* — criba (2026-11-28)
+Scripts: `scripts/circle_parabola/` (`cp_model.py`, `triage.py`, `galois.py`, `dominance.py`); datos
+`scripts/data/circle_parabola_*.json`. Modelo: parábola normalizada x² = 4y, F_b tangente
+(parámetro u), F_a recta por P de pendiente m; definiciones reconstruidas del texto de Alperin–Lang
+(los glifos de la Fig. 4 se pierden en la extracción; convención a/b calibrada con 5 combinaciones
+cuyos grados coinciden).
+| Axioma | grado (AL) | Gal (Dedekind, 3 especializaciones) | rango mónico / Aff₁ / PGL₂ |
+|---|---|---|---|
+| AL3a6b5a7b | 8 (8) | S₈ | 8/8, 6/6, 5/5 |
+| AL3a6b7bb | 8 (8) | S₈ | 8/8, 6/6, 5/5 |
+| AL3a6b5a10a | 8 (8), irreducible sin factores espurios | S₈ | 8/8, 6/6, 5/5 |
+| AL3a6b5b7a | **7** (AL: 8) — discrepancia sin explicar | S₇ | 7/7 |
+| AL3a6b7aa | **6** (AL: 10) — discrepancia sin explicar | S₆ | 6/6 |
+| AL3a6b7ab | 10 (10) | S₁₀ | 10/10, 8/8, 7/7 |
+| AL3a6b7a10b | 10 (10) | S₁₀ | 10/10, 8/8, 7/7 |
+- Ninguno colapsa a 1 pliegue. Rangos de dominancia calculados numéricamente (60 dígitos).
+- **Candidatos serios:** AL3a6b5a7b, AL3a6b7bb, AL3a6b5a10a: grado 8, Gal = S₈ y rango 8/8 en
+  ócticas mónicas.
+- **Inversión sin normalizar** (`scripts/circle_parabola/invert.py`, `jac_exact.py`, `mono*.py`):
+  - Rango del jacobiano **exacto** (sobre ℚ, 3 puntos): 8/8 en 5a10a y 5a7b (8 parámetros ⇒ Φ
+    dominante y genéricamente finito); 8/10 en 7bb (10 parámetros ⇒ **fibra de dimensión 2**).
+  - deg Φ ≥ 1084 (5a10a) y ≥ 727 (5a7b): cotas inferiores por monodromía numérica (puntos
+    distintos con residuo ≤ 6e-10), sin saturar. ⇒ **no hay inversión racional** en ninguno de los dos.
+    Galois de la fibra sin certificar (no es viable exactamente con N ≥ 700): sin obstrucción probada.
+  - 7bb, corte q₁ = 3, r₁ = −2: ≥ 34 puntos (sin saturar). Como la fibra es una superficie, otros
+    cortes podrían tener grado pequeño o puntos racionales: **es la vía positiva más prometedora**.
+  - Salvedad de modelado: 5b7a y 7aa no reproducen los grados de Alperin–Lang.
+- **AL3a6b7bb, barrido de cortes** (`scripts/circle_parabola/slices_7bb.py`, `slices_mono.py`;
+  datos `scripts/data/circle_parabola_7bb_slices_*`):
+  - 14 cortes de 2 condiciones **dominantes** (rango exacto 8, factor de grado 8): una condición
+    sobre Q₁ y otra sobre Q₂ (directriz, eje, parábola, rectas y = 1, x = 1, y = −2…) o M₁ fijada
+    por dos puntos (M₁ = Q₁Q₂, FQ₂, PQ₂; M₁ ∋ Q₂ y M₂ ∋ Q₁).
+  - No dominantes: fijar un solo punto (Q = F, P, O), M = directriz o eje, etc. dan rango 7 (o
+    menos); P = F y Q₁ = Q₂ bajan el factor a grado 4; M₁ = M₂ a grado 6.
+  - Fibras numéricas (sin saturar): entre ≥ 22 y ≥ 56 en los cortes medidos, con crecimiento
+    aproximadamente geométrico; M₁ = FQ₂ quedó abierto (≥ 14, muy lento). **Ningún corte natural
+    con fibra pequeña**: no se encontró inversión racional ni candidato con grupo resoluble.
+    NUMÉRICO; 5 cortes dominantes sin medir.
+
 ## Abierto
-- AL6ab5a7a [Q₁ = P₁]: análogo pendiente (dominancia en `new_octics_dominance.py`; inversión sin
-  calcular).
+- AL6ab5a7a [Q₁ = P₁]: certificar el grado del corte afín s = 0 (≥ 1493).
 - Para AL6ab5a7b y AL6ab7aa: buscar cortes del sistema reducido con fibra pequeña o con puntos
   sobre ℚ(a), o probar la obstrucción para *todos* los cortes.

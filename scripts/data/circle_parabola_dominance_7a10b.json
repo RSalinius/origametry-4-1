@@ -1,0 +1,52 @@
+[
+ {
+  "axiom": "7a10b",
+  "seed": 31,
+  "d": 10,
+  "nparams": 13,
+  "rank_monic": 10,
+  "rank_mod_Aff1": 8,
+  "dim_mod_Aff1": 8,
+  "rank_mod_PGL2": 7,
+  "dim_mod_PGL2": 7,
+  "orbit_rank_aff": 2,
+  "orbit_rank_pgl": 3,
+  "sv_monic": [
+   "1.0",
+   "0.355",
+   "0.0193",
+   "5.88e-5",
+   "2.56e-5",
+   "1.44e-5",
+   "1.15e-6",
+   "4.24e-7",
+   "2.48e-8",
+   "6.99e-9"
+  ]
+ },
+ {
+  "axiom": "7a10b",
+  "seed": 32,
+  "d": 10,
+  "nparams": 13,
+  "rank_monic": 10,
+  "rank_mod_Aff1": 8,
+  "dim_mod_Aff1": 8,
+  "rank_mod_PGL2": 7,
+  "dim_mod_PGL2": 7,
+  "orbit_rank_aff": 2,
+  "orbit_rank_pgl": 3,
+  "sv_monic": [
+   "1.0",
+   "0.251",
+   "0.124",
+   "0.0195",
+   "0.0146",
+   "0.0081",
+   "0.00313",
+   "0.00058",
+   "0.000401",
+   "3.23e-6"
+  ]
+ }
+]
