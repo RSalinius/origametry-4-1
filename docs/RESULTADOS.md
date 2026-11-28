@@ -3,8 +3,25 @@
 Cada entrada: afirmación, estado (Lean / cálculo exacto / numérico), script o módulo que la
 reproduce y fecha. "Numérico" = no certificado.
 
-Hipótesis de trabajo para las obstrucciones por torres: cada paso de construcción disponible
-genera una extensión de grado ≤ `D_max = 22` (la misma hipótesis que `TowerSmoothness.lean`).
+## Marco de obstrucción (Lean: `TowerObstruction.lean`, 2026-11-28)
+
+- **Origen de la cota:** Alperin & Lang (*One-, Two-, and Multi-Fold Origami Axioms*): cada 2FA da
+  4 ecuaciones de grado ≤ 4 en 4 incógnitas (Bézout ≤ 192), pero "at most 21 solutions in the
+  worst case" (bases de Gröbner en Magma). Es una cota **computacional**, no un teorema; en Lean
+  entra como `twoFoldStepBound := 21` (modelado). Los pasos de 1 pliegue tienen grado ≤ 3.
+  La constante 22 de `TowerSmoothness.lean` la cubre.
+- **Modelo:** todo número construible con 2 pliegues sobre K está en `InTower K 21`
+  (torre de adjunciones con polinomio mínimo de grado ≤ 21 en cada paso).
+- **Teorema (`prime_le_of_inTower`, probado sin axiomas):** si `InTower K D x`, todo primo que
+  divide `[normalClosure K K(x) : K]` es ≤ D. Clave: la clausura normal de una torre de pasos ≤ D
+  está contenida en otra torre de pasos ≤ D (conjugados + concatenación).
+- **Corolarios:** `not_inTower_of_prime_dvd_degree` (obstrucción por grado),
+  `not_inTower_of_factorial` (obstrucción por Gal = Sₙ), y las aplicaciones condicionales
+  `case7_obstructed` (grado 138) y `al6ab5a7b_s0_obstructed` (clausura normal de grado 132!).
+- **Salvedad:** obstruye que los *parámetros de un corte concreto* sean construibles; no prueba
+  que la óctica sea irresoluble con 2 pliegues (otras construcciones podrían resolverla).
+- Hull (*Origametry*) sólo define construibilidad para 1 pliegue (Def. 3.1) y no da cota superior
+  para 2 pliegues; la literatura posterior (König–Nedrenco 2016, Lucero 2018–19) no trata ócticas.
 
 ## Familias descartadas o con cortes obstruidos
 

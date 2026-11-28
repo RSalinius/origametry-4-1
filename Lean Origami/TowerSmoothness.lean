@@ -39,7 +39,8 @@ theorem degree_obstructed_by_prime {N p Dmax : ℕ}
   exact prime_not_dvd_tower_prod hp hgt ds hds (dvd_trans hpN hN)
 
 /-- Aplicación al Caso 7 de AL6ab7aa: N_inv = 138 = 2 · 3 · 23 queda obstruido
-    para cualquier torre de pasos de grado ≤ 22 (en particular D_max = 15). -/
+    para cualquier torre de pasos de grado ≤ 22. La cota 22 cubre el máximo de 21 soluciones por
+    axioma de 2 pliegues (Alperin–Lang; ver `Origametry41.TowerObstruction.twoFoldStepBound`). -/
 theorem case7_inv_138_obstructed (ds : List ℕ) (hds : ∀ d ∈ ds, 1 ≤ d ∧ d ≤ 22) :
     ¬ (138 ∣ ds.prod) := by
   have hp23 : Nat.Prime 23 := by decide
