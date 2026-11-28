@@ -56,13 +56,16 @@ prime dividing the degree of the normal closure of $K(x)/K$ is at most $D$. Comb
 Alperin--Lang bound of $21$ solutions per 2FA, this obstructs every slice whose inversion field
 has a prime $p>21$ in the degree of its normal closure. We show: (i) the octic of $\AL{6ab9}$
 always splits into two quartics over a quadratic ring, so its Galois group lies in
-$\Sym_4\wr \Sym_2$; (ii) for $\AL{6ab5a7b}$ with $Q_1=P_1$ we give a closed reduction to an
-octic linear in five parameters, show that the family dominates the space of octics, and
-certify that its $s=0$ inversion slice has fibre degree $132$ with Galois group $\Sym_{132}$,
-hence is obstructed; (iii) the unnormalised parameter map of the same family appears to have
-degree $230=2\cdot5\cdot23$ (numerical evidence). All algebraic identities are verified in Lean;
-the Galois data are certified by Dedekind--Jordan certificates.
-\todo{Revise once the status of deg $\Phi=230$ is settled.}
+$\Sym_4\wr \Sym_2$; (ii) the Bring--Jerrard inversion slice of $\AL{6ab7aa}$ (case 7) has fibre
+degree $215$ with Galois group $\Sym_{215}$; (iii) for $\AL{6ab5a7b}$ with $Q_1=P_1$ we give a
+closed reduction to an octic linear in five parameters, show that the family dominates the space
+of octics, and certify that its $s=0$ inversion slice has fibre degree $132$ with Galois group
+$\Sym_{132}$. Both slices are therefore obstructed. For $\AL{6ab5a7a}$ and the circle--parabola
+axioms $\AL{3a6b*}$, which also dominate the octics with Galois group $\Sym_8$, homotopy
+continuation gives inversion fibres of at least $230$ to $1493$ points, and no natural slice with
+a small fibre; we conjecture that no single two-fold step inverts the generic octic. All
+algebraic identities are verified in Lean; the Galois data are certified by Dedekind--Jordan
+certificates.
 \end{abstract}
 
 \maketitle
@@ -116,7 +119,11 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
   and an obstructed inversion slice $s=0$ with fibre degree $132$ and Galois group
   $\Sym_{132}$. \certified{} + \lean{al6ab5a7b\_s0\_obstructed}
 \item The unnormalised parameter map $\Phi$ of the same family is dominant and finite of degree
-  at least $230$; we expect equality, which would obstruct it via the prime $23$. \numerical
+  at least $230$; if equality holds, it is obstructed by the prime $23$. \numerical
+\item For $\AL{6ab5a7a}$ ($Q_1=P_1$) and the circle--parabola axioms $\AL{3a6b*}$: dominance,
+  Galois groups $\Sym_8$, and inversion fibres of size at least $727$--$1493$ or, for
+  $\AL{3a6b7bb}$, a fibre surface whose natural slices all have large fibres. No rational
+  inversion exists in any family studied (Conjecture~\ref{conj:large}). \certified{} + \numerical
 \item Galois groups $\Sym_{11}$ and $\Sym_{15}$ for the resultant factors of $\AL{6ab7aa}$ and
   $\AL{6ab7ab}$, via a formalised Jordan criterion. \lean{JordanSn} + \certified
 \end{enumerate}
@@ -138,7 +145,9 @@ suffix $a$ or $b$ indicating which fold acts. The ones used here are
 \item $\AL{5}$: $\rho_{F_a}(P)$ lies on $F_b$;
 \item $\AL{6}$: $\rho_{F_a}(P)$ lies on a given line $L$;
 \item $\AL{7}$: $\rho_{F_a}(P)$ lies on $\rho_{F_b}(L)$;
-\item $\AL{9}$: $\rho_{F_a}(L_1)$ coincides with $\rho_{F_b}(L_2)$.
+\item $\AL{9}$: $\rho_{F_a}(L_1)$ coincides with $\rho_{F_b}(L_2)$;
+\item $\AL{3}$: $F_a$ passes through a given point $P$ (a diameter of the circles centred at $P$);
+\item $\AL{10}$: $\rho_{F_b}$ maps the intersection of $F_a$ with a line $L_1$ onto a line $L_2$.
 \end{itemize}
 \todo{Check the exact wording of each alignment against \cite[Fig.~4]{AlperinLang2009}.}
 A \emph{two-fold axiom} (2FA) is a minimal set of alignments that defines two simultaneous fold
@@ -415,6 +424,93 @@ Normalised slices (allowing affine or Möbius substitutions of $u$) have solutio
 dimension $2$ and $3$ respectively; the slices we tested have fibre degrees at least $533$
 (not stabilised) and do not reduce the degree. \numerical
 
+\subsection{$\AL{6ab5a7a}$ with $Q_1=P_1$}\label{sec:5a7a}
+
+The sister axiom $\AL{6ab5a7a}$ with the same coincidence also reduces to an octic that is linear
+in $L=(\alpha,\beta,\gamma,p,q)$, now with leading coefficient $c\alpha-s\beta$; for $s=0$ its
+constant term is $4c\alpha\bigl(-4c(1+y_0)\bigr)^3$. \lean{AL6ab5a7aOctic}
+Its structure differs, however.
+
+\begin{proposition}\label{prop:5a7a}
+The map $(c,s,x_0,y_0,L)\mapsto$ (coefficients of $H$) has Jacobian rank $8$, not $9$: the
+$9\times5$ coefficient matrix of the linear block has rank $4$, with kernel
+$(0,1,c(1+y_0),1,0)$ when $s=0$, so $\beta$ acts as a gauge. The family therefore has $7$
+effective parameters and does \emph{not} reach the generic octic exactly. The slices $s=0$ and
+$c=0$ are dominant modulo affine substitutions ($6/6$), modulo $\mathrm{PGL}_2$ ($5/5$) and
+modulo Bring--Jerrard form ($4/4$). \certified
+\end{proposition}
+
+With one parameter fewer, the Bring--Jerrard slice used for $\AL{6ab5a7b}$ is overdetermined
+($7$ unknowns, $8$ equations). The square inversion problem is the slice $s=0$ with affine
+normalisation $H(u)=P(\lambda u+\mu)$ for a generic monic octic $P$: after fixing the gauge
+$\beta=0$ it is a $9\times9$ system, validated on an exact rational solution with nonsingular
+Jacobian. Homotopy continuation finds at least $1493$ certified distinct solutions; one seed
+stabilised at $1493$ twice, a second seed was cut by the time limit at $1015$, and the trace test
+did not finish. \numerical{} In particular this slice admits no rational inversion. If its degree
+were exactly $1493$, a prime, it would be obstructed; this is not proved.
+
+\begin{remark}[Degree versus Galois obstructions]
+On an auxiliary cover of the Bring--Jerrard slice, where $a_1$ is left free, the fibre has
+degree $144=2^4\cdot3^2$, its eliminant is irreducible and its Galois group is $\Sym_{144}$:
+a $107$-cycle appears modulo $p=4611686018427386911$ (pattern $[9,12,16,107]$) and the pattern
+$[24,53,67]$ is odd. \certified{} This cover does not parametrise generic octics, so it obstructs
+nothing. It does show that the degree test alone (no prime $>3$ divides $144$) can miss an
+obstruction that the normal-closure version of Theorem~\ref{thm:tower} detects.
+\end{remark}
+
+\subsection{The circle--parabola axioms $\AL{3a6b*}$}\label{sec:cp}
+
+In these axioms the first fold passes through a given point $P$ ($\AL{3a}$) and the second is
+tangent to a parabola ($\AL{6b}$). We normalise the parabola to $x^2=4y$, parametrise $F_b$ by
+its tangent parameter $u$ and $F_a$ by its slope $m$, and eliminate $u$. For the seven axioms
+of this type whose eliminant has a factor of degree $\ge8$ in the table of
+\cite{AlperinLang2009}, Table~\ref{tab:cp} reports what we found.
+
+\begin{table}[ht]
+\caption{Circle--parabola axioms. Degree of the main factor (Alperin--Lang's value in
+parentheses), Galois group from Dedekind certificates at three specialisations, and Jacobian
+ranks onto monic octics, modulo affine substitutions and modulo $\mathrm{PGL}_2$.}
+\label{tab:cp}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Axiom & degree & Galois & ranks\\
+\midrule
+$\AL{3a6b5a10a}$ & $8$ ($8$) & $\Sym_8$ & $8/8,\ 6/6,\ 5/5$\\
+$\AL{3a6b5a7b}$ & $8$ ($8$) & $\Sym_8$ & $8/8,\ 6/6,\ 5/5$\\
+$\AL{3a6b7bb}$ & $8$ ($8$) & $\Sym_8$ & $8/8,\ 6/6,\ 5/5$\\
+$\AL{3a6b7ab}$, $\AL{3a6b7a10b}$ & $10$ ($10$) & $\Sym_{10}$ & full\\
+$\AL{3a6b5b7a}$ & $7$ ($8$) & $\Sym_7$ & full\\
+$\AL{3a6b7aa}$ & $6$ ($10$) & $\Sym_6$ & full\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of them collapses to single-fold origami: every Galois group involves a prime $\ge5$. Two
+axioms do not reproduce Alperin--Lang's degree. The alignment glyphs of their Figure~4 were
+reconstructed from the text, and the $a/b$ convention was calibrated on five further
+combinations whose degrees agree; the discrepancy remains unexplained.
+\todo{Independent check of the circle--parabola alignment model.}
+
+\begin{proposition}\label{prop:cp}
+For $\AL{3a6b5a10a}$ and $\AL{3a6b5a7b}$ the eight effective parameters (the point $P$, two
+further points or lines, with the parabola normalised) map to monic octics with exact Jacobian
+rank $8$: the parameter map $\Phi$ is dominant and generically finite with no normalisation.
+For $\AL{3a6b7bb}$ there are ten parameters and the rank is $8$, so the fibre over a generic
+octic is a surface. \certified
+\end{proposition}
+
+Monodromy gives $\deg\Phi\ge1084$ for $\AL{3a6b5a10a}$ and $\deg\Phi\ge727$ for
+$\AL{3a6b5a7b}$, with every point verified (relative residual $\le6\cdot10^{-10}$, pairwise
+separated) and the counts still growing. \numerical{} Neither family admits a rational inversion.
+Their Galois groups are not certified, so they are not obstructed either.
+
+For $\AL{3a6b7bb}$ we tested natural slices that impose two conditions. Fourteen are dominant:
+one condition on each of $Q_1,Q_2$ (on the directrix, the axis, the parabola, or lines such as
+$y=1$), or $M_1$ fixed by two points. Fixing a single point ($Q=F$, $Q=P$, the vertex) or taking
+$M$ to be the directrix loses dominance; $P=F$ and $Q_1=Q_2$ lower the degree to $4$. Every
+dominant slice we measured has a fibre of at least $22$ to $56$ points, not saturated and growing
+roughly geometrically. \numerical{} We found no slice with a small fibre.
+
 \subsection{Galois groups of $\AL{6ab7aa}$ and $\AL{6ab7ab}$}
 
 The Sylvester resultants of $\AL{6ab7aa}$ and $\AL{6ab7ab}$ drop from degree $17$ to $11$ and
@@ -474,12 +570,44 @@ The only related formalisation we know of treats single-fold origami \cite{Boula
 % ===========================================================================
 \section{Discussion and open problems}\label{sec:discussion}
 
+Table~\ref{tab:summary} collects the inversion problems studied.
+
+\begin{table}[ht]
+\caption{Inversion problems for octics. ``Cert.'' means an exact fibre degree with Dedekind--Jordan
+certificates; ``num.'' a certified lower bound from homotopy continuation.}
+\label{tab:summary}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & slice & fibre degree & Galois / status\\
+\midrule
+$\AL{6ab7aa}$, case 7 & Bring--Jerrard & $215=5\cdot43$ (cert.) & $\Sym_{215}$, obstructed\\
+$\AL{6ab5a7b}$, $Q_1=P_1$ & $s=0$, Bring--Jerrard & $132$ (cert.) & $\Sym_{132}$, obstructed\\
+$\AL{6ab5a7b}$, $Q_1=P_1$ & none ($\Phi$) & $\ge230$ (num.) & open\\
+$\AL{6ab5a7a}$, $Q_1=P_1$ & $s=0$, affine & $\ge1493$ (num.) & open\\
+$\AL{3a6b5a10a}$ & none ($\Phi$) & $\ge1084$ (num.) & open\\
+$\AL{3a6b5a7b}$ & none ($\Phi$) & $\ge727$ (num.) & open\\
+$\AL{3a6b7bb}$ & 14 slices & $\ge22$--$56$ (num.) & open\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In every case the fibre is large, and wherever it could be certified the Galois group is the full
+symmetric group. This suggests the following.
+
+\begin{conjecture}\label{conj:large}
+For every two-fold axiom whose eliminant dominates the space of octics, every dominant inversion
+slice has a fibre whose Galois group contains $\Alt_N$ for some $N>21$. In particular, no single
+two-fold step inverts the generic octic over a tower of steps of degree at most $21$.
+\end{conjecture}
+
 \begin{enumerate}[label=(\alph*)]
-\item \emph{Slices versus families.} For a fixed octic the set of valid parameters of
-  $\AL{6ab5a7b}$ has positive dimension once normalisations are allowed; an obstruction for every
-  slice, or a slice with a constructible inversion, would settle the family.
-\item \emph{Certify $\deg\Phi=230$}, for example by an exact Gröbner basis modulo $p$.
-\item \emph{$\AL{6ab5a7a}$}: the analogous inversion analysis is pending.
+\item \emph{Slices versus families.} For a fixed octic the set of valid parameters has positive
+  dimension in $\AL{3a6b7bb}$, and in all families once normalisations are allowed; an
+  obstruction for every slice, or a slice with a constructible inversion, would settle a family.
+  The geometry of these fibre varieties (rationality, low-degree curves) is unexplored.
+\item \emph{Certify the open entries of Table~\ref{tab:summary}}, for example by exact Gröbner
+  bases modulo $p$.
 \item \emph{A census of the $489$ 2FAs}: degree, number of effective parameters and dominance
   onto octics, to know which axioms can possibly solve octics.
 \item \emph{Positive direction}: specialisations of higher-degree families (e.g.\ the degree-$11$
