@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Reducción Cerrada de AL6ab5a7a (Q₁ = P₁) a una Óctica 5-Lineal y Desacople Cúbico (s = 0)
@@ -16,6 +18,8 @@ Demuestra:
   5. `al6ab5a7a_system_iff_octic`: equivalencia exacta sobre cualquier cuerpo K entre el
      sistema de 2 pliegues AL6ab5a7a (Q₁ = P₁) y H(u) = 0.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab5a7aOctic
 
@@ -277,3 +281,5 @@ theorem al6ab5a7a_system_iff_octic (c s x0 y0 x2 y2 α β γ t u : K)
 end FieldSection
 
 end Origametry41.AL6ab5a7aOctic
+
+end

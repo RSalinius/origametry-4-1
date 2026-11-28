@@ -1,4 +1,6 @@
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Tactic.Ring
 
 /-!
 # Geometría Isotrópica de AL6ab7aa (d = 11) y AL6ab7ab (d = 15)
@@ -15,6 +17,8 @@ por factor (t²+4)¹):
   4. La incidencia invertida AL7 en u = 2i tiene raíz doble en t = 2i, pero
      conserva el término líder en u³.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7Geometry
 
@@ -41,9 +45,9 @@ def globalV (c s α β u : R) : R := s * dualU α β u + c * dualV α β u
 def globalW (c s x0 y0 α β γ u : R) : R :=
   dualW α β γ u - globalU c s α β u * x0 - globalV c s α β u * y0
 
-def globalX (c s x0 y0 x y u : R) : R :=
+def globalX (c s x0 _y0 x y u : R) : R :=
   (c ^ 2 + s ^ 2) * x0 * refZ u + c * refX x y u - s * refY x y u
-def globalY (c s x0 y0 x y u : R) : R :=
+def globalY (c s _x0 y0 x y u : R) : R :=
   (c ^ 2 + s ^ 2) * y0 * refZ u + s * refX x y u + c * refY x y u
 def globalZ (c s u : R) : R := (c ^ 2 + s ^ 2) * refZ u
 
@@ -183,3 +187,5 @@ theorem common_isotropic_point {i : R} (hi : i ^ 2 = -1)
   · rw [incAL7Rev_at_2i hi]; ring
 
 end Origametry41.AL6ab7Geometry
+
+end

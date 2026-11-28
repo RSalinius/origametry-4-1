@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Linealización Global en μ = c / (A·c + 4) y Sistema 4×4 de Inversión Bring–Jerrard
@@ -14,6 +16,8 @@ Demuestra:
      escalamiento de Bring–Jerrard equivalen al sistema 4×4 en (X, A, B, λ) junto con
      x₀ = a₁ λ³ σ / p₁̃(X, A, B, μ) y σ² = λ.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7MuReduction
 
@@ -162,3 +166,5 @@ theorem odd_scaling_iff (x0 sigma X lam p1t p3t a1 a3 : K)
 end FieldSection
 
 end Origametry41.AL6ab7MuReduction
+
+end

@@ -1,4 +1,6 @@
-import Mathlib.Data.Nat.Prime.Basic
+module
+
+public import Mathlib.Data.Nat.Prime.Basic
 
 /-!
 # Obstrucción por Suavidad de Torres (Tower-Law Smoothness Obstruction)
@@ -6,6 +8,8 @@ Si una torre de extensiones tiene grados de paso d₁, ..., dₘ ∈ [1, D_max],
 entonces ningún primo p > D_max puede dividir al grado total ∏ dᵢ, ni por tanto
 al grado N de ninguna subextensión contenida en la torre.
 -/
+
+@[expose] public section
 
 namespace Origametry41.TowerSmoothness
 
@@ -43,3 +47,5 @@ theorem case7_inv_138_obstructed (ds : List ℕ) (hds : ∀ d ∈ ds, 1 ≤ d �
   exact degree_obstructed_by_prime hp23 h23 (by omega) ds hds
 
 end Origametry41.TowerSmoothness
+
+end

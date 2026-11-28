@@ -1,4 +1,6 @@
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Tactic.Ring
 
 /-!
 # Parametrización Cerrada de Bring–Jerrard para el Caso 7 de AL6ab7aa
@@ -13,6 +15,8 @@ Demuestra que al escalar por el denominador común D_BJ = 8·A·(A + 4)³ y eleg
      por un cofactor estrictamente lineal en X = x₀², en B y en c.
   3. `H_BJ_neg_u`: simetría exacta H_BJ(c, -x₀, A, B, -u) = H_BJ(c, x₀, A, B, u).
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7BringJerrardClosed
 
@@ -168,3 +172,5 @@ theorem H_BJ_neg_u (c x0 A B u : R) :
   ring
 
 end Origametry41.AL6ab7BringJerrardClosed
+
+end

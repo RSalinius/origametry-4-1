@@ -10,7 +10,8 @@ Eres el verificador del proyecto Lean Origami (Lean `v4.37.0-rc1` + Mathlib, Pyt
 Ejecutas y compruebas; la estrategia la decide el agente principal.
 
 ## Comandos
-- Biblioteca: `lake build` (ojo: el módulo raíz sólo importa `«Lean Origami».Basic`).
+- Biblioteca completa: `lake build` (el módulo raíz importa todos los módulos). Objetivo: 0
+  warnings. Para contar avisos usa `grep -ciE "warning|error|sorry"` (con `-E`).
 - Archivo individual: `lake env lean "Lean Origami/<Archivo>.lean"` (las rutas tienen espacios:
   entrecomíllalas siempre).
 - Scripts: `python scripts/<script>.py`. Cálculos largos: usa ejecución en segundo plano o un

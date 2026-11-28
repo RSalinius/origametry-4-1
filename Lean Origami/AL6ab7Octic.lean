@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Reducción Cerrada de AL6ab7aa (Caso 7) a una Óctica Explícita Afín-Lineal
@@ -13,6 +15,8 @@ forma canónica (M₁ : x + g₁ = 0, M₂ : y + g₂ = 0) y Q₂ = P₁ = (0, 1
   3. H(u) es homogéneamente de grado 8, con coeficiente líder A²(cA + 4),
      término constante -4cB³, y términos lineales (x₁, y₁, g₁) soportados en u¹..u⁷.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7Octic
 
@@ -210,3 +214,5 @@ theorem case7_system_iff_octic (c x0 y0 g2 A B x1 y1 g1 t u : K)
 end FieldSection
 
 end Origametry41.AL6ab7Octic
+
+end

@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Teorema de Simetría de Haz (GL₂) y Reducción Canónica de AL6ab7aa
@@ -14,6 +16,8 @@ Demuestra:
   3. `canonical_M2_quadratic_in_u`: en la forma canónica (α₂ = 0, β₂ = 1),
      la segunda ecuación de AL6ab7aa es exactamente cuadrática en u.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7Pencil
 
@@ -120,3 +124,5 @@ theorem incAL7_pencil_comb (c s x0 y0 t u : K)
 end FieldSection
 
 end Origametry41.AL6ab7Pencil
+
+end

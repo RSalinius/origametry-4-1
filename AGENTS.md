@@ -32,9 +32,13 @@ Usar SIEMPRE esta notación en nombres de lemas, comentarios y scripts:
 - **Lean:** `leanprover/lean4:v4.37.0-rc1` (`lean-toolchain`).
 - **Lake:** `lakefile.toml` — paquete `Lean Origami`; `lean_lib «Lean Origami»`;
   `lean_exe "lean origami"` con raíz `Main`; requiere `mathlib` (leanprover-community).
-- **Atención:** el módulo raíz `Lean Origami.lean` sólo importa `«Lean Origami».Basic`.
-  `lake build` **no** compila los demás módulos; para ellos usar
-  `lake env lean "Lean Origami/<Archivo>.lean"`.
+- El módulo raíz `Lean Origami.lean` importa (`public import`) todos los módulos, así que
+  `lake build` compila todo el proyecto. Al crear un módulo nuevo, añádelo a la raíz.
+- **Sistema de módulos:** todos los archivos usan la cabecera
+  `module` / `public import Mathlib.X` / docstring / `@[expose] public section` … `end`.
+  Los módulos nuevos deben seguir el mismo patrón (si no, Lean emite avisos de import).
+- Todos los módulos usan Mathlib (`Nat.factorial`, `GaussianInt`/`Zsqrtd`, `Equiv.Perm`,
+  `Subgroup`, …); no reimplementar estructuras que Mathlib ya ofrece.
 - **CI:** `.github/workflows/lean_action_ci.yml`.
 
 ### Módulos Lean (`Lean Origami/`)

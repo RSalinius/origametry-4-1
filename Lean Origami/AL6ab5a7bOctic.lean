@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Reducción Cerrada de AL6ab5a7b (Q₁ = P₁) a una Óctica 5-Lineal y Desacople Birracional en η
@@ -17,6 +19,8 @@ Demuestra:
      -4·D³ = a₀·λ⁴ mediante η = D / (d₀·λ) con -4·d₀³ = a₀.
   5. `al6ab5a7b_system_iff_octic`: equivalencia exacta sobre cualquier cuerpo K.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab5a7bOctic
 
@@ -36,9 +40,9 @@ def dualU (α β t : R) : R := α * (4 - t ^ 2) + 4 * β * t
 def dualV (α β t : R) : R := β * (t ^ 2 - 4) + 4 * α * t
 def dualW (α β γ t : R) : R := α * t ^ 3 + (γ - 2 * β) * t ^ 2 + 4 * γ
 
-def globalX (c s x0 y0 x2 y2 u : R) : R :=
+def globalX (c s x0 _y0 x2 y2 u : R) : R :=
   (c ^ 2 + s ^ 2) * x0 * refZ u + c * refX x2 y2 u - s * refY x2 y2 u
-def globalY (c s x0 y0 x2 y2 u : R) : R :=
+def globalY (c s _x0 y0 x2 y2 u : R) : R :=
   (c ^ 2 + s ^ 2) * y0 * refZ u + s * refX x2 y2 u + c * refY x2 y2 u
 def globalZ (c s u : R) : R := (c ^ 2 + s ^ 2) * refZ u
 
@@ -119,9 +123,9 @@ def refXHom (x y u w : R) : R := (4 * w ^ 2 - u ^ 2) * x * w + 4 * u * y * w ^ 2
 def refYHom (x y u w : R) : R := 4 * u * x * w ^ 2 + (u ^ 2 - 4 * w ^ 2) * y * w - 2 * u ^ 2 * w
 def refZHom (u w : R) : R := u ^ 2 + 4 * w ^ 2
 
-def globalXHom (c s x0 y0 x2 y2 u w : R) : R :=
+def globalXHom (c s x0 _y0 x2 y2 u w : R) : R :=
   (c ^ 2 + s ^ 2) * x0 * refZHom u w * w + c * refXHom x2 y2 u w - s * refYHom x2 y2 u w
-def globalYHom (c s x0 y0 x2 y2 u w : R) : R :=
+def globalYHom (c s _x0 y0 x2 y2 u w : R) : R :=
   (c ^ 2 + s ^ 2) * y0 * refZHom u w * w + s * refXHom x2 y2 u w + c * refYHom x2 y2 u w
 def globalZHom (c s u w : R) : R := (c ^ 2 + s ^ 2) * refZHom u w
 
@@ -336,3 +340,5 @@ theorem al6ab5a7b_system_iff_octic (c s x0 y0 x2 y2 α β γ t u : K)
 end FieldSection
 
 end Origametry41.AL6ab5a7bOctic
+
+end

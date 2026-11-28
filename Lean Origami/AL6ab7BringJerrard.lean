@@ -1,4 +1,6 @@
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Tactic.Ring
 
 /-!
 # Descomposición Afín-Lineal y Eliminación Triangular del Caso 7 (Grado 8)
@@ -11,6 +13,8 @@ Demuestra sobre cualquier anillo conmutativo R:
   3. `Fx_expansion`, `Fy_expansion`, `Fg_sub_Fx_expansion`: forma triangular exacta
      de los coeficientes [u⁷, u⁶, u⁵] con determinante 2048·A³·(A + 4)³.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7BringJerrard
 
@@ -173,3 +177,5 @@ theorem bring_jerrard_elim_det (A x0 fx5 fy5 : R) :
   ring
 
 end Origametry41.AL6ab7BringJerrard
+
+end

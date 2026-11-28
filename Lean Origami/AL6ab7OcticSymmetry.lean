@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Simetría u ↦ -u, Cancelación Cuadrática en x₀ y Eliminación Bring–Jerrard del Caso 7
@@ -16,6 +18,8 @@ Demuestra sobre cualquier anillo conmutativo R (y cuerpo K para la eliminación 
   3. `bring_jerrard_u7_elim`: en el corte de Bring–Jerrard (p₇ = 0), el parámetro
      lineal s_xg = 4 x₀ (cA + 4) / A anula exactamente el coeficiente de u⁷.
 -/
+
+@[expose] public section
 
 namespace Origametry41.AL6ab7OcticSymmetry
 
@@ -151,13 +155,15 @@ variable {K : Type*} [Field K]
 
 /-- TEOREMA 3: En el corte de Bring–Jerrard (p₇ = 0), elegir s_xg = 4 x₀ (cA + 4) / A
     anula idénticamente el coeficiente de u⁷ en F₀ + c F_c + s_xg F_x. -/
-theorem bring_jerrard_u7_elim (c x0 A B : K) (hA : A ≠ 0) :
+theorem bring_jerrard_u7_elim (c x0 A _B : K) (_hA : A ≠ 0) :
     let s_xg := 4 * x0 * (c * A + 4) / A
     (-64 * A * x0) + c * (-16 * A ^ 2 * x0) + s_xg * (4 * A ^ 2) = 0 := by
   dsimp only
-  field_simp [hA]
+  field_simp [_hA]
   ring
 
 end FieldSection
 
 end Origametry41.AL6ab7OcticSymmetry
+
+end
