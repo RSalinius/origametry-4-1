@@ -402,6 +402,23 @@ theorem al6ab5a7b_s0_obstructed {x : E}
   not_inTower_of_factorial (p := 23) h (by decide) (by unfold twoFoldStepBound; norm_num)
     (by norm_num)
 
+/-- **Cota superior para el Open Problem 4.1.** Si la clausura normal de `K(x)/K` tiene grado `n!`
+(caso de una raíz de la ecuación general de grado `n`, cuyo grupo de Galois es `Sₙ`) y `n ≥ 23`,
+entonces `x` no es construible con origami de 2 pliegues (modelado como `InTower K 21`): el primo
+23 divide `n!` y excede la cota de 21 soluciones por axioma de 2 pliegues (Alperin–Lang). Por tanto
+el mayor grado `n` resoluble en general por origami de 2 pliegues cumple `n ≤ 22`. -/
+theorem twoFold_general_degree_bound {x : E} {n : ℕ} (hn23 : 23 ≤ n)
+    (h : finrank K (normalClosure K K⟮x⟯ E) = n.factorial) :
+    ¬ InTower K twoFoldStepBound x :=
+  not_inTower_of_factorial (p := 23) h (by decide) (by unfold twoFoldStepBound; norm_num) hn23
+
+/-- Si todo paso tiene grado `≤ D` y `p` es un primo con `D < p ≤ n`, la raíz de la ecuación general de
+grado `n` no es construible. Con `D = 15` (máximo tabulado por Alperin–Lang), `p = 17` daría `n ≤ 16`. -/
+theorem general_degree_bound_of_step_bound {D n p : ℕ} {x : E} (hp : p.Prime) (hD : D < p)
+    (hpn : p ≤ n)
+    (h : finrank K (normalClosure K K⟮x⟯ E) = n.factorial) : ¬ InTower K D x :=
+  not_inTower_of_factorial h hp hD hpn
+
 end Origametry41.TowerObstruction
 
 end

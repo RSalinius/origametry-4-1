@@ -19,6 +19,11 @@ reproduce y fecha. "Numérico" = no certificado.
   `not_inTower_of_factorial` (obstrucción por Gal = Sₙ), y las aplicaciones condicionales
   `case7_obstructed` (grado 215), `case7_galois_obstructed` (215!) y `al6ab5a7b_s0_obstructed`
   (clausura normal de grado 132!).
+- **Cota superior para el OP 4.1 (2026-11-29):** la ecuación general de grado n tiene clausura
+  normal de grado n!; si n ≥ 23, el primo 23 > 21 la divide ⇒ el origami de 2 pliegues **no resuelve
+  la ecuación general de grado n ≥ 23**. Respuesta al OP 4.1: **7 ≤ n ≤ 22** (condicionado a la cota
+  de 21 de Alperin–Lang). Lean: `twoFold_general_degree_bound`; versión con cota de paso D:
+  `general_degree_bound_of_step_bound` (si un censo diera D ≤ 16 ⇒ n ≤ 16).
 - **Salvedad:** obstruye que los *parámetros de un corte concreto* sean construibles; no prueba
   que la óctica sea irresoluble con 2 pliegues (otras construcciones podrían resolverla).
 - Hull (*Origametry*) sólo define construibilidad para 1 pliegue (Def. 3.1) y no da cota superior
@@ -185,6 +190,22 @@ datos `scripts/data/splitting_*.json` (tabla completa: `splitting_candidates.jso
 - Tamaños de fibra: no estimados (monodromía numérica mal condicionada; cotas ≥ 1 … ≥ 22).
 - Observación general: con normalización de Möbius toda familia de 8 parámetros dominante tiene
   fibras de dimensión 3; los "cortes" sin normalizar son una elección, no la pregunta completa.
+
+### König–Nedrenco (sépticas, AL6ab8) — reproducción desde la geometría (2026-11-29)
+Scripts: `scripts/kn_septic/` (step1–5, lemma2, example_A7); datos `scripts/data/kn_septic_summary.json`.
+- Cúbica de origami (X²+Y²)(aX+bY)+t₁X²+t₂XY+t₃Y² verificada; Lema 2 verificado (signo de a
+  corregido: a = 2/(t₁+t₃−2e−2f t₀)). Reflejo de S = vértice por las tangentes de y = x²/4: cisoide
+  (u³, −2u²)/(u²+4) con cúspide en S.
+- Séptica: grado 9 − 2 (puntos en el infinito, factor u²+4) = 7; coeficientes **afines en t₀..t₃**;
+  identidades: mónica y **coeficiente de W¹ ≡ 0** (por la cúspide).
+- Inversión (f = 0): objetivo normalizado por traslación (absorbe W¹) y escala ν; 6 ecuaciones,
+  6 incógnitas (t₀..t₃, e, ν); W⁶..W³ triangulares en t's; quedan 2 ecuaciones en (e, ν); su
+  resultante en ν da **p_e de grado 8, par** (simetría especular x ↦ −x), cuártica en e² con Gal S₄
+  (resoluble). Verificación extremo a extremo: error 1e−34. Ejemplo A₇ reproducido (disc. 2⁸·31²·157²).
+- **Receta estructural:** (1) sistema lineal de curvas de origami evaluado sobre una curva racional
+  FIJA ⇒ coeficientes afines; (2) identidades de la familia que absorben la normalización del
+  objetivo (mónica, W¹ = 0 por una cúspide); (3) recuento que deja 2 no lineales con resultante de
+  grado bajo; (4) una simetría geométrica que hace par la ecuación auxiliar.
 
 ## Abierto
 - AL6ab5a7a [Q₁ = P₁]: certificar el grado del corte afín s = 0 (≥ 1493).

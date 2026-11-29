@@ -53,8 +53,10 @@ produce octic equations, and the associated \emph{inversion problems}: given an 
 constructible fold data realising it. We prove, and formalise in Lean~4 with Mathlib, a tower
 obstruction: if $x$ lies in a tower of extensions with steps of degree at most $D$, then every
 prime dividing the degree of the normal closure of $K(x)/K$ is at most $D$. Combined with the
-Alperin--Lang bound of $21$ solutions per 2FA, this obstructs every slice whose inversion field
-has a prime $p>21$ in the degree of its normal closure. We show: (i) the octic of $\AL{6ab9}$
+Alperin--Lang bound of $21$ solutions per 2FA, this shows that two-fold origami cannot solve the
+general equation of degree $n\ge23$, so the answer to Hull's problem lies between $7$ and $22$,
+and it obstructs every slice whose inversion field has a prime $p>21$ in the degree of its normal
+closure. We show: (i) the octic of $\AL{6ab9}$
 always splits into two quartics over a quadratic ring, so its Galois group lies in
 $\Sym_4\wr \Sym_2$; (ii) the Bring--Jerrard inversion slice of $\AL{6ab7aa}$ (case 7) has fibre
 degree $215$ with Galois group $\Sym_{215}$; (iii) for $\AL{6ab5a7b}$ with $Q_1=P_1$ we give a
@@ -109,6 +111,9 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
 \item A tower obstruction theorem with normal closures (Theorem~\ref{thm:tower}) and its
   application to two-fold origami under the Alperin--Lang bound (Assumption~\ref{ass:AL21}).
   \lean{TowerObstruction}
+\item An upper bound for Problem~\ref{prob:hull}: two-fold origami does not solve the general
+  equation of degree $n\ge23$, so the answer lies between $7$ and $22$ (Theorem~\ref{thm:upper22}).
+  \lean{twoFold\_general\_degree\_bound}
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
   so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
   \lean{DualCubicAL6ab9} (the factorisation identity; the Galois deduction is on paper)
@@ -228,6 +233,37 @@ finite. The \emph{inversion field} is $K(\theta)$ for $\theta$ in the generic fi
 By Corollary~\ref{cor:obstructions} and Assumption~\ref{ass:AL21}, a slice whose inversion field
 has a prime $p>21$ dividing its degree, or the degree of its normal closure, cannot be used to
 solve the generic octic: its fold data are not two-fold constructible from the coefficients.
+
+\subsection*{An upper bound for Problem~\ref{prob:hull}}
+The same corollary bounds the answer to Hull's problem directly.
+
+\begin{theorem}\label{thm:upper22}
+Under Assumption~\ref{ass:AL21}, two-fold origami does not solve the general equation of degree
+$n$ for any $n\ge23$. Hence the greatest $n$ in Problem~\ref{prob:hull} satisfies
+$7\le n\le22$.
+\lean{twoFold\_general\_degree\_bound}
+\end{theorem}
+
+\begin{proof}
+A root $x$ of the general polynomial of degree $n$ over $K=\Q(a_0,\dots,a_{n-1})$ has Galois
+group $\Sym_n$, so $[\NC(K(x)/K):K]=n!$. For $n\ge23$ the prime $23$ divides $n!$ and exceeds
+$21$, so $x$ is not in any $21$-tower over $K$ by Corollary~\ref{cor:obstructions}. By Hilbert's
+irreducibility theorem the same holds for suitable equations with rational coefficients. The lower
+bound $7$ is \cite{KoenigNedrenco2016}.
+\end{proof}
+
+\begin{remark}[Sharpening]
+The bound depends only on the largest degree $d$ of a step. If every two-fold step generates an
+extension of degree at most $d$, the argument gives $n<p$ for the least prime $p>d$.
+\lean{general\_degree\_bound\_of\_step\_bound}
+The largest irreducible factor tabulated in \cite{AlperinLang2009} has degree $15$
+($\AL{6ab7ab}$); if a census of the $489$ axioms confirmed that no step exceeds degree $16$, the
+bound would drop to $n\le16$. The same argument bounds multi-fold origami from below: if, as for
+two folds, a $k$-fold step is a system of $2k$ equations of degree at most $4$ in the $2k$
+coordinates of the fold lines, its extensions have degree at most $4^{2k}$ by Bézout, and $k$-fold origami cannot solve the general equation of degree $n$ when a
+prime lies in $(4^{2k},n]$. The number of folds needed thus grows at least logarithmically in $n$,
+against the upper bound $n-2$ of \cite{AlperinLang2009}.
+\end{remark}
 
 % ===========================================================================
 \section{Results}\label{sec:results}

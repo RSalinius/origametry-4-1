@@ -1,0 +1,10 @@
+{
+ "principle": "r = 9 - k_hom (k_hom = dim of homogeneous linear block incl. constant term/scale). r=1 needs k_hom=8.",
+ "AL6ab5a7b_Q1=P1": {"k_hom": 5, "block": "al,be,ga,p,q", "r": 4, "nonlinear": "c,s,x0,y0 (also (c,s,A,B)); rank M(N)=5", "identities": "u^8 = al(s^2-c^2)+2cs be (only al,be); u^7 has all L; u^0 factor (c^2+s^2)", "scan_cuts": 348, "all_unknowns": 4},
+ "AL6ab5a7a_Q1=P1": {"k_hom": 4, "block": "al,ga,p,q (be calibre: rank M(N)=4)", "r": 5, "nonlinear": "c,s,x0,y0 + lam,mu - 1 cut", "identities": "u^8 = c al - s be"},
+ "AL6ab7aa_s0_Q2=P1": {"k_aff": 4, "k_hom": 5, "blocks": ["c,X1=c x1,Y1=c y1,g1", "X1,Y1,g1,y0"], "r": 4, "identities": "u^8=A^2(cA+4) (no linear), u^0=-4cB^3, u^7 only A,c,g1,x0,x1; u^1 only B,c,g1,x0,x1"},
+ "cp_5a10a_octic_in_m": {"k": 0, "terms": 3030},
+ "cp_5a10a_octic_in_u": {"k_aff": 2, "block": "q1,q2", "r": 6, "terms": 702, "all_2param_cuts_max_k_aff": 2},
+ "cp_5a7b_octic_in_m_or_u": {"k": 0},
+ "cp_7bb_octic_in_m": {"k": 0}
+}
