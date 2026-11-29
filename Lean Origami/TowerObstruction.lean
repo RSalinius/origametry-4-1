@@ -419,6 +419,23 @@ theorem general_degree_bound_of_step_bound {D n p : ℕ} {x : E} (hp : p.Prime) 
     (h : finrank K (normalClosure K K⟮x⟯ E) = n.factorial) : ¬ InTower K D x :=
   not_inTower_of_factorial h hp hD hpn
 
+/-- Cota de paso obtenida por el censo de este proyecto (`scripts/census/`, datos
+`scripts/data/census_2fa.json`): de 558 combinaciones de alineamientos (un superconjunto de los
+489 axiomas de Alperin–Lang), ninguna tiene más de 15 soluciones genuinas (máximo: AL6ab7ab,
+confirmado exactamente); las combinaciones "separables" se descomponen en dos pasos con 2
+ecuaciones de grado ≤ 4 en 2 incógnitas (≤ 16 por Bézout) y los pasos de 1 pliegue tienen grado
+≤ 3. Modelado, no teorema: todo paso de origami de 2 pliegues tiene grado ≤ 16. -/
+def twoFoldStepBoundCensus : ℕ := 16
+
+/-- **Cota superior afinada para el Open Problem 4.1.** Con la cota de paso del censo, el origami de
+2 pliegues no resuelve la ecuación general de grado `n ≥ 17` (el primo 17 divide `n!` y excede 16):
+el mayor grado resoluble en general cumple `7 ≤ n ≤ 16`. -/
+theorem twoFold_general_degree_bound_census {x : E} {n : ℕ} (hn17 : 17 ≤ n)
+    (h : finrank K (normalClosure K K⟮x⟯ E) = n.factorial) :
+    ¬ InTower K twoFoldStepBoundCensus x :=
+  general_degree_bound_of_step_bound (p := 17) (by decide)
+    (by unfold twoFoldStepBoundCensus; norm_num) hn17 h
+
 end Origametry41.TowerObstruction
 
 end

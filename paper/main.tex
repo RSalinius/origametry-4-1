@@ -54,7 +54,8 @@ constructible fold data realising it. We prove, and formalise in Lean~4 with Mat
 obstruction: if $x$ lies in a tower of extensions with steps of degree at most $D$, then every
 prime dividing the degree of the normal closure of $K(x)/K$ is at most $D$. Combined with the
 Alperin--Lang bound of $21$ solutions per 2FA, this shows that two-fold origami cannot solve the
-general equation of degree $n\ge23$, so the answer to Hull's problem lies between $7$ and $22$,
+general equation of degree $n\ge23$; a census of all two-fold axioms (at most $15$ solutions each)
+lowers this to $n\ge17$, so the answer to Hull's problem lies between $7$ and $16$,
 and it obstructs every slice whose inversion field has a prime $p>21$ in the degree of its normal
 closure. We show: (i) the octic of $\AL{6ab9}$
 always splits into two quartics over a quadratic ring, so its Galois group lies in
@@ -112,8 +113,9 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
   application to two-fold origami under the Alperin--Lang bound (Assumption~\ref{ass:AL21}).
   \lean{TowerObstruction}
 \item An upper bound for Problem~\ref{prob:hull}: two-fold origami does not solve the general
-  equation of degree $n\ge23$, so the answer lies between $7$ and $22$ (Theorem~\ref{thm:upper22}).
-  \lean{twoFold\_general\_degree\_bound}
+  equation of degree $n\ge23$ (Theorem~\ref{thm:upper22}), and, with a census of all two-fold
+  axioms, not for $n\ge17$: the answer lies between $7$ and $16$ (Theorem~\ref{thm:upper16}).
+  \lean{twoFold\_general\_degree\_bound, twoFold\_general\_degree\_bound\_census}
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
   so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
   \lean{DualCubicAL6ab9} (the factorisation identity; the Galois deduction is on paper)
@@ -256,14 +258,38 @@ bound $7$ is \cite{KoenigNedrenco2016}.
 The bound depends only on the largest degree $d$ of a step. If every two-fold step generates an
 extension of degree at most $d$, the argument gives $n<p$ for the least prime $p>d$.
 \lean{general\_degree\_bound\_of\_step\_bound}
-The largest irreducible factor tabulated in \cite{AlperinLang2009} has degree $15$
-($\AL{6ab7ab}$); if a census of the $489$ axioms confirmed that no step exceeds degree $16$, the
-bound would drop to $n\le16$. The same argument bounds multi-fold origami from below: if, as for
+A census (Proposition~\ref{prop:census}) shows that no two-fold step exceeds degree $16$, which
+lowers the bound to $n\le16$ (Theorem~\ref{thm:upper16}). The same argument bounds multi-fold origami from below: if, as for
 two folds, a $k$-fold step is a system of $2k$ equations of degree at most $4$ in the $2k$
 coordinates of the fold lines, its extensions have degree at most $4^{2k}$ by Bézout, and $k$-fold origami cannot solve the general equation of degree $n$ when a
 prime lies in $(4^{2k},n]$. The number of folds needed thus grows at least logarithmically in $n$,
 against the upper bound $n-2$ of \cite{AlperinLang2009}.
 \end{remark}
+
+\begin{proposition}[Census of two-fold steps]\label{prop:census}
+Enumerate all multisets of the $17$ alignments (with fresh generic data) that give $4$ equations,
+excluding those in which one fold is fixed by two conditions on it alone. This yields $558$
+systems with finitely many solutions, a superset of the $489$ axioms of \cite{AlperinLang2009}
+($247$ without $\AL{10}$, against their $203$). Solving each by total-degree homotopy
+continuation, with no failed paths and two independent seeds, gives at most $15$ genuine
+solutions, the maximum being $\AL{6ab7ab}$. The model reproduces $24$ of $26$ known degrees, and
+the seven systems with at least $13$ solutions were confirmed exactly (an irreducible factor over
+$\Q$ of degree $13$, $14$ or $15$). \numerical{} + \certified
+\end{proposition}
+
+The excluded systems are two consecutive steps, each a system of $2$ equations of degree at most
+$4$ in $2$ unknowns, hence of degree at most $16$ by Bézout. Systems that share points or lines
+are specialisations of systems with fresh data, and in a square system the number of isolated
+solutions at special parameters never exceeds the generic number. Single-fold steps have degree
+at most $3$. Hence every two-fold step generates an extension of degree at most $16$, and
+the sharpening remark above applies with $d=16$ and $p=17$.
+
+\begin{theorem}\label{thm:upper16}
+Assuming the census bound (every two-fold step has degree at most $16$), two-fold origami does not
+solve the general equation of degree $n$ for any $n\ge17$. Hence the greatest $n$ in
+Problem~\ref{prob:hull} satisfies $7\le n\le16$.
+\lean{twoFold\_general\_degree\_bound\_census}
+\end{theorem}
 
 % ===========================================================================
 \section{Results}\label{sec:results}

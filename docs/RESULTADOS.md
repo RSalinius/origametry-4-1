@@ -24,6 +24,15 @@ reproduce y fecha. "Numérico" = no certificado.
   la ecuación general de grado n ≥ 23**. Respuesta al OP 4.1: **7 ≤ n ≤ 22** (condicionado a la cota
   de 21 de Alperin–Lang). Lean: `twoFold_general_degree_bound`; versión con cota de paso D:
   `general_degree_bound_of_step_bound` (si un censo diera D ≤ 16 ⇒ n ≤ 16).
+- **Censo de los 2FAs (2026-11-29)** (`scripts/census/`, `scripts/data/census_2fa.json`): 558
+  sistemas finitos (superconjunto de los 489; 247 sin AL10 frente a 203), resueltos por homotopía de
+  grado total sin caminos fallidos y con 2 semillas: **máximo 15 soluciones** (AL6ab7ab); distribución
+  d: 1:91, 2:93, 3:82, 4:101, 5:37, 6:35, 7:19, 8:34, 9:6, 10:30, 11:6, 12:17, 13:4, 14:2, 15:1.
+  Reproduce 24/26 grados conocidos (discrepan AL3a6b5b7a y AL3a6b7aa, en el sentido de menos
+  soluciones). Los 7 con d ≥ 13 confirmados exactamente (factor irreducible sobre ℚ de grado d).
+  Separables excluidos = dos pasos de ≤ 16 (Bézout); datos compartidos = especialización (no
+  aumenta el nº de soluciones aisladas). ⇒ todo paso ≤ 16 ⇒ **OP 4.1: 7 ≤ n ≤ 16**. Lean:
+  `twoFold_general_degree_bound_census` (con `twoFoldStepBoundCensus = 16`, modelado).
 - **Salvedad:** obstruye que los *parámetros de un corte concreto* sean construibles; no prueba
   que la óctica sea irresoluble con 2 pliegues (otras construcciones podrían resolverla).
 - Hull (*Origametry*) sólo define construibilidad para 1 pliegue (Def. 3.1) y no da cota superior
