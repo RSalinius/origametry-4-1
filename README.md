@@ -1,5 +1,7 @@
 # Lean Origami
 
+**English** · [Español](README.es.md)
+
 Research on **Open Problem 4.1** of T. C. Hull, *Origametry* (Cambridge University Press, 2020):
 what is the greatest degree *n* such that **two-fold origami** (two simultaneous creases) can solve
 arbitrary polynomial equations of degree *n*? Quintics (Nishimura 2015) and septics
