@@ -117,8 +117,7 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
   equation of degree $n\ge23$ (Theorem~\ref{thm:upper22}), and, with a census of all two-fold
   axioms, not for $n\ge17$ (Theorem~\ref{thm:upper16}); a composition-factor argument improves this
   to $n\ge16$, so the answer lies between $7$ and $15$ (Theorem~\ref{thm:upper15}).
-  \lean{twoFold\_general\_degree\_bound, twoFold\_general\_degree\_bound\_census} (the $n\le15$
-  step is on paper)
+  \lean{twoFold\_general\_degree\_bound\_census, twoFold\_general\_degree\_bound\_sharp}
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
   so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
   \lean{DualCubicAL6ab9} (the factorisation identity; the Galois deduction is on paper)
@@ -330,8 +329,13 @@ follow.
 \end{proof}
 
 \begin{remark}
-Theorem~\ref{thm:upper15} is proved on paper; the Lean development formalises the prime-divisor
-version (Theorem~\ref{thm:tower}), which gives $n\le16$. Lowering the bound below $15$ by group theory
+Theorem~\ref{thm:upper15} is formalised in Lean with a proof that avoids composition series: if
+$E/K$ is Galois with group $\Sym_n$ and $E\subseteq K_m$, the fixing groups $H_j=\Gal(E/E\cap K_j)$ form
+a chain from $\Sym_n$ to $1$ whose indices are at most $D$, by linear disjointness of $E$ and $K_j$
+over $E\cap K_j$. At the last $j$ with $\Alt_n\le H_j$, the simple group $\Alt_n$ has a proper
+subgroup of index $k\le D$, so $n!/2\le k!\le D!$.
+\lean{le\_of\_galois\_perm\_of\_tower, twoFold\_general\_degree\_bound\_sharp}
+Lowering the bound below $15$ by group theory
 is impossible, since the steps of $\AL{6ab7ab}$ have Galois group $\Sym_{15}$; it would require
 showing that this specific family, with constructible data, cannot produce the general equation
 of degree $15$ (and similarly for the families of degree $14$).

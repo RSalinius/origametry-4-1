@@ -12,6 +12,7 @@ public import «Lean Origami».AL6ab7Octic
 public import «Lean Origami».AL6ab7OcticSymmetry
 public import «Lean Origami».AL6ab7Pencil
 public import «Lean Origami».Basic
+public import «Lean Origami».CompositionBound
 public import «Lean Origami».DualCubicAL6ab9
 public import «Lean Origami».JordanSn
 public import «Lean Origami».TowerObstruction

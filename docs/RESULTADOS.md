@@ -40,8 +40,11 @@ reproduce y fecha. "Numérico" = no certificado.
   tiene todos sus factores de composición como secciones de S_D; si resuelve una ecuación con
   grupo Sₙ, Aₙ es sección de S_D ⇒ n!/2 ≤ D! ⇒ n ≤ D. ⇒ **OP 4.1: 7 ≤ n ≤ 15**. Grados 14–15
   requerirían AL6ab7ab o AL6ab7a10a/b; grado 15 sólo AL6ab7ab (grupo S₁₅). Bajar de 15 por teoría
-  de grupos es imposible (S₁₅ existe); requeriría analizar esas familias concretas. No formalizado
-  en Lean (Jordan–Hölder + torres).
+  de grupos es imposible (S₁₅ existe); requeriría analizar esas familias concretas.
+  **Formalizado en Lean (2026-12-09)**, `CompositionBound.lean`: `le_of_galois_perm_of_tower` (si E/K es
+  de Galois con grupo Sₙ, n ≥ 5, y E está en una torre de pasos ≤ D, entonces n ≤ D; prueba por la
+  cadena de fijadores Gal(E/E∩Kⱼ), disjunción lineal y simplicidad de Aₙ) y
+  `twoFold_general_degree_bound_sharp` (n ≤ 15 con `twoFoldStepBoundSharp = 15`, modelado del censo).
 - **Salvedad:** obstruye que los *parámetros de un corte concreto* sean construibles; no prueba
   que la óctica sea irresoluble con 2 pliegues (otras construcciones podrían resolverla).
 - Hull (*Origametry*) sólo define construibilidad para 1 pliegue (Def. 3.1) y no da cota superior

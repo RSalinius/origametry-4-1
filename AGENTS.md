@@ -47,6 +47,7 @@ Usar SIEMPRE esta notación en nombres de lemas, comentarios y scripts:
 | `Basic.lean` | Formalización inicial del OP 4.1 |
 | `TowerSmoothness.lean` | Obstrucción por suavidad de torres (tower law) |
 | `TowerObstruction.lean` | Marco formal: torres de pasos ≤ D, clausura normal, obstrucción por primo (grado y Galois); `twoFoldStepBound = 21` (Alperin–Lang) |
+| `CompositionBound.lean` | Cota n ≤ D por cadena de fijadores y simplicidad de Aₙ; OP 4.1: n ≤ 15 (`twoFoldStepBoundSharp`) |
 | `JordanSn.lean` | Criterio de Jordan para `Sₙ` (certificados Dedekind) |
 | `DualCubicAL6ab9.lean` | Teorema de colapso de AL6ab9 |
 | `AL6ab7Geometry.lean` | Geometría isotrópica de AL6ab7aa (d=11) y AL6ab7ab (d=15) |
