@@ -19,3 +19,4 @@ scripts/data/census_exact/
 paper/osme/*.aux
 paper/osme/*.log
 paper/osme/*.out
+paper/osme/

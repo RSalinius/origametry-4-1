@@ -43,7 +43,6 @@ computation, or numerical.
 | `scripts/circle_parabola/`, `scripts/splitting/`, `scripts/kn_septic/`, … | Studies of specific families |
 | `scripts/data/` | Computed data (JSON) |
 | `paper/` | Paper draft (`main.tex`, compiled with `pdflatex` + `bibtex`) |
-| `paper/osme/` | 9OSME abstracts |
 | `docs/` | Results log (English and Spanish); reference PDFs are not tracked |
 
 ## Building
