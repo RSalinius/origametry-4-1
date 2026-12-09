@@ -12,8 +12,10 @@ origami can solve arbitrary polynomial equations of degree $n$; quintics [Nishim
 [König and Nedrenco 16] are known, octics are open. We prove a tower obstruction: if a number lies in
 a tower of field extensions whose steps have degree at most $D$, every prime dividing the degree of
 the normal closure of the field it generates is at most $D$. A census of all two-fold axioms of
-[Alperin and Lang 09] shows that no two-fold step exceeds degree $16$, so two-fold origami cannot
-solve the general equation of degree $n\ge17$: the answer to Problem~4.1 lies between $7$ and $16$. We
+[Alperin and Lang 09] shows that every two-fold step has degree at most $15$; since the general
+equation of degree $n$ has the simple group $A_n$ as a composition factor, which must then be a
+section of $S_{15}$, two-fold origami cannot solve it for $n\ge16$: the answer to Problem~4.1 lies
+between $7$ and $15$. We
 then study the octic families produced by two-fold axioms and their inversion problems. $\AL{6ab9}$
 always collapses to two quartics; two natural inversion slices, of $\AL{6ab7aa}$ and of
 $\AL{6ab5a7b}$, have Galois groups $S_{215}$ and $S_{132}$ and are obstructed. The abstract results
@@ -48,9 +50,12 @@ Single-fold steps have degree at most $3$. For two-fold steps we enumerated all 
 seventeen alignments ($\AL{1}$--$\AL{10}$ with their $a/b$ forms) giving four equations: $558$ systems
 with finitely many solutions, a superset of the $489$ axioms. Total-degree homotopy continuation, with
 no failed paths and two independent seeds, gives at most $15$ solutions ($\AL{6ab7ab}$); the model
-reproduces $24$ of $26$ known degrees and the seven largest cases were confirmed exactly. Since $17$ is
-prime and divides $n!$ for $n\ge17$, the general equation of degree $n\ge17$ is not two-fold solvable.
-With only the bound of $21$ solutions reported in [Alperin and Lang 09] one gets $n\le22$.
+reproduces $24$ of $26$ known degrees and the seven largest cases were confirmed exactly; the
+combinations in which one crease is fixed by its own two conditions are single-fold steps. So every
+step has degree at most $15$. A composition-factor argument then finishes: the Galois group of a
+tower of steps of degree at most $D$ has only sections of $S_D$ as composition factors, so the simple
+group $A_n$ of the general equation of degree $n$ forces $n!/2\le D!$, that is $n\le D=15$. Degrees
+$14$ and $15$ would need the axioms $\mathrm{AL6ab7ab}$ or $\mathrm{AL6ab7a10a/b}$.
 \end{osmepar}
 
 \osmesection{Octic families and inversion}
