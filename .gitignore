@@ -12,3 +12,10 @@ paper/*.out
 paper/*.toc
 scripts/data/*.pkl
 scripts/data/*.jls
+scripts/data/census_part_*.jsonl
+scripts/data/census_log_*.txt
+scripts/data/census_sing*.txt
+scripts/data/census_exact/
+paper/osme/*.aux
+paper/osme/*.log
+paper/osme/*.out

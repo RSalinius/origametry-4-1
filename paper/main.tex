@@ -55,7 +55,8 @@ obstruction: if $x$ lies in a tower of extensions with steps of degree at most $
 prime dividing the degree of the normal closure of $K(x)/K$ is at most $D$. Combined with the
 Alperin--Lang bound of $21$ solutions per 2FA, this shows that two-fold origami cannot solve the
 general equation of degree $n\ge23$; a census of all two-fold axioms (at most $15$ solutions each)
-lowers this to $n\ge17$, so the answer to Hull's problem lies between $7$ and $16$,
+together with a composition-factor argument lowers this to $n\ge16$, so the answer to Hull's
+problem lies between $7$ and $15$,
 and it obstructs every slice whose inversion field has a prime $p>21$ in the degree of its normal
 closure. We show: (i) the octic of $\AL{6ab9}$
 always splits into two quartics over a quadratic ring, so its Galois group lies in
@@ -114,8 +115,10 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
   \lean{TowerObstruction}
 \item An upper bound for Problem~\ref{prob:hull}: two-fold origami does not solve the general
   equation of degree $n\ge23$ (Theorem~\ref{thm:upper22}), and, with a census of all two-fold
-  axioms, not for $n\ge17$: the answer lies between $7$ and $16$ (Theorem~\ref{thm:upper16}).
-  \lean{twoFold\_general\_degree\_bound, twoFold\_general\_degree\_bound\_census}
+  axioms, not for $n\ge17$ (Theorem~\ref{thm:upper16}); a composition-factor argument improves this
+  to $n\ge16$, so the answer lies between $7$ and $15$ (Theorem~\ref{thm:upper15}).
+  \lean{twoFold\_general\_degree\_bound, twoFold\_general\_degree\_bound\_census} (the $n\le15$
+  step is on paper)
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
   so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
   \lean{DualCubicAL6ab9} (the factorisation identity; the Galois deduction is on paper)
@@ -277,19 +280,62 @@ the seven systems with at least $13$ solutions were confirmed exactly (an irredu
 $\Q$ of degree $13$, $14$ or $15$). \numerical{} + \certified
 \end{proposition}
 
-The excluded systems are two consecutive steps, each a system of $2$ equations of degree at most
-$4$ in $2$ unknowns, hence of degree at most $16$ by Bézout. Systems that share points or lines
-are specialisations of systems with fresh data, and in a square system the number of isolated
-solutions at special parameters never exceeds the generic number. Single-fold steps have degree
-at most $3$. Hence every two-fold step generates an extension of degree at most $16$, and
-the sharpening remark above applies with $d=16$ and $p=17$.
+The excluded systems are not genuine two-fold steps. In them $F_a$ is fixed by two conditions on
+$F_a$ alone, of types $\AL{2}$ (perpendicular to a line), $\AL{3}$ (through a point) and $\AL{6}$
+(tangent to a parabola). Such an $F_a$ is single-fold constructible, the worst case being the
+at most three finite common tangents of two parabolas. Once $F_a$ is known, each remaining
+alignment becomes a single-fold condition on $F_b$: for instance $\AL{5a}$ and $\AL{10b}$ make
+$F_b$ pass through a known point, $\AL{5b}$, $\AL{7a}$, $\AL{7b}$ and $\AL{10a}$ fold a known point onto
+a known line, $\AL{1}$ makes $F_b$ perpendicular to a known line, and $\AL{4}$, $\AL{8}$, $\AL{9}$ fix
+$F_b$ as a reflected line, a perpendicular bisector or an angle bisector. So $F_b$ is a
+single-fold construction of degree at most $3$. Systems that share points or lines are
+specialisations of systems with fresh data, and in a square system the number of isolated
+solutions at special parameters never exceeds the generic number. Hence every step of two-fold
+origami generates an extension of degree at most $15$.
 
 \begin{theorem}\label{thm:upper16}
-Assuming the census bound (every two-fold step has degree at most $16$), two-fold origami does not
-solve the general equation of degree $n$ for any $n\ge17$. Hence the greatest $n$ in
-Problem~\ref{prob:hull} satisfies $7\le n\le16$.
+Assuming the census bound, two-fold origami does not solve the general equation of degree $n$
+for any $n\ge17$.
 \lean{twoFold\_general\_degree\_bound\_census}
 \end{theorem}
+
+This follows from the sharpening remark with $d=15$ and $p=17$; the Lean statement uses the cruder
+step bound $16$. Composition factors give one degree more.
+
+\begin{theorem}\label{thm:upper15}
+Let $D$ bound the degrees of all steps of a construction over $K$. If a root of a polynomial with
+Galois group $\Sym_n$, $n\ge5$, lies in the constructed field, then $n\le D$. Consequently, under
+the census bound, two-fold origami does not solve the general equation of degree $n\ge16$, and the
+greatest $n$ in Problem~\ref{prob:hull} satisfies
+\[
+7\le n\le15 .
+\]
+Moreover, solving the general equation of degree $14$ or $15$ would require a step of type
+$\AL{6ab7ab}$, $\AL{6ab7a10a}$ or $\AL{6ab7a10b}$, and degree $15$ a step of type $\AL{6ab7ab}$.
+\end{theorem}
+
+\begin{proof}
+Let $K=K_0\subset\dots\subset K_m$ be the tower, each $K_{j+1}=K_j(\alpha_j)$ with $\alpha_j$ of degree
+at most $D$ over $K_j$, and let $M_j$ be the normal closure of $K_j$ over $K$. Then $M_{j+1}$ is
+generated over $M_j$ by the roots of the conjugates of the minimal polynomial of $\alpha_j$, so
+$\Gal(M_{j+1}/M_j)$ embeds in a product of Galois groups of polynomials of degree at most $D$,
+that is, of subgroups of $\Sym_D$. Thus $G=\Gal(M_m/K)$ has a normal series whose factors are
+subgroups of products of subgroups of $\Sym_D$. A composition factor of a subgroup of $H_1\times H_2$
+is a composition factor of a subgroup of $H_1$ or of $H_2$, so by the Jordan--Hölder theorem every
+composition factor of $G$ is a section of $\Sym_D$. If the splitting field of the polynomial lies in
+$M_m$, then $\Sym_n$ is a quotient of $G$, and the simple group $\Alt_n$ is a section of $\Sym_D$.
+Hence $n!/2\le D!$, which forces $n\le D$. With $D=15$ from the census, and since only the axioms
+listed have steps of degree at least $14$ (and only $\AL{6ab7ab}$ of degree $15$), the claims
+follow.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:upper15} is proved on paper; the Lean development formalises the prime-divisor
+version (Theorem~\ref{thm:tower}), which gives $n\le16$. Lowering the bound below $15$ by group theory
+is impossible, since the steps of $\AL{6ab7ab}$ have Galois group $\Sym_{15}$; it would require
+showing that this specific family, with constructible data, cannot produce the general equation
+of degree $15$ (and similarly for the families of degree $14$).
+\end{remark}
 
 % ===========================================================================
 \section{Results}\label{sec:results}
