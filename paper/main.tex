@@ -16,6 +16,12 @@
 \newcommand{\lean}[1]{\textsf{\small[Lean: \texttt{#1}]}}
 \newcommand{\certified}{\textsf{\small[certified computation]}}
 \newcommand{\numerical}{\textsf{\small[numerical, not certified]}}
+\newcommand{\FIBRECHECK}{The fibre over $P$ is complete: all candidate factors of the full
+eliminant were classified one by one in two primes, a second elimination order gives the same
+genuine polynomial, every genuine point is simple, and the remaining loci are excluded by the
+definition of the slice as the open set where the denominators of the system do not vanish. Points
+at infinity play no role, since for an explicit target only the affine fibre matters. (The
+classification is modular, in two primes near $2^{62}$.)}
 \newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO:} #1\textbf{]}}}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -38,38 +44,30 @@
 \newcommand{\NC}{\operatorname{NC}}
 \newcommand{\AL}[1]{\mathrm{AL}#1}
 
-\title[Obstructions for octics in two-fold origami]{Towards the algebraic power of two-fold origami:\\
-obstructions for octic inversion problems}
+\title[Two-fold origami: a conditional bound and octic obstructions]{The algebraic power of two-fold
+origami:\\ a conditional upper bound and obstruction certificates for octic inversion}
 \author{Ricardo Salinas}
 \date{\today\quad --- \textsc{Draft}}
 
 \begin{document}
 
 \begin{abstract}
-Hull's Open Problem~4.1 asks for the largest $n$ such that two-fold origami can solve
-arbitrary polynomial equations of degree $n$; degree $7$ is known (König--Nedrenco), degree $8$
-is open. We study families of two-fold axioms (2FAs) in the Alperin--Lang classification that
-produce octic equations, and the associated \emph{inversion problems}: given an octic, find
-constructible fold data realising it. We prove, and formalise in Lean~4 with Mathlib, a tower
-obstruction: if $x$ lies in a tower of extensions with steps of degree at most $D$, then every
-prime dividing the degree of the normal closure of $K(x)/K$ is at most $D$. Combined with the
-Alperin--Lang bound of $21$ solutions per 2FA, this shows that two-fold origami cannot solve the
-general equation of degree $n\ge23$; a census of all two-fold axioms (at most $15$ solutions each)
-together with a composition-factor argument lowers this to $n\ge16$, so the answer to Hull's
-problem lies between $7$ and $15$,
-and it obstructs every slice whose inversion field has a prime $p>21$ in the degree of its normal
-closure. We show: (i) the octic of $\AL{6ab9}$
-always splits into two quartics over a quadratic ring, so its Galois group lies in
-$\Sym_4\wr \Sym_2$; (ii) the Bring--Jerrard inversion slice of $\AL{6ab7aa}$ (case 7) has fibre
-degree $215$ with Galois group $\Sym_{215}$; (iii) for $\AL{6ab5a7b}$ with $Q_1=P_1$ we give a
-closed reduction to an octic linear in five parameters, show that the family dominates the space
-of octics, and certify that its $s=0$ inversion slice has fibre degree $132$ with Galois group
-$\Sym_{132}$. Both slices are therefore obstructed. For $\AL{6ab5a7a}$ and the circle--parabola
-axioms $\AL{3a6b*}$, which also dominate the octics with Galois group $\Sym_8$, homotopy
-continuation gives inversion fibres of at least $230$ to $1493$ points, and no natural slice with
-a small fibre; we conjecture that no single two-fold step inverts the generic octic. All
-algebraic identities are verified in Lean; the Galois data are certified by Dedekind--Jordan
-certificates.
+Hull's Open Problem~4.1 asks for the largest $n$ such that two-fold origami can solve arbitrary
+polynomial equations of degree $n$; degree $7$ is known (König--Nedrenco), degree $8$ is open. We
+give a \emph{conditional upper bound} and \emph{obstruction certificates for octic inversion}.
+First, we prove and formalise in Lean~4 with Mathlib that if every step of a construction has
+degree at most $D$, no root of a polynomial with Galois group $\Sym_n$, $n>D$, is constructible.
+A census of all two-fold axioms of Alperin and Lang (exact modular counts for all $558$ systems)
+gives $D=15$, in agreement with their tables; so, under this step bound, two-fold
+origami cannot solve the general equation of degree $n\ge16$, and the answer to Hull's problem lies
+between $7$ and $15$. Second, we study the two-fold axioms that produce octics and the problem of
+inverting them. The octic of $\AL{6ab9}$ always splits into two quartics over a quadratic ring. For
+two natural inversion slices, of $\AL{6ab7aa}$ and of $\AL{6ab5a7b}$ with $Q_1=P_1$, we exhibit an
+explicit rational octic whose inversion fibre has an irreducible minimal polynomial of degree
+$215$, respectively $132$, with Galois group $\Sym_{215}$, respectively $\Sym_{132}$; these slices
+therefore cannot solve all octics. These obstructions concern specific slices, not octics.
+Further families dominate the octics with group $\Sym_8$ but show very large inversion fibres in
+numerical experiments, and we conjecture that no single two-fold step inverts the generic octic.
 \end{abstract}
 
 \maketitle
@@ -78,14 +76,21 @@ certificates.
 % ===========================================================================
 \section{Introduction}
 
-Single-fold origami (the Huzita--Justin operations) constructs exactly the numbers reachable by
-square roots, cube roots and complex conjugation from $\Q$ \cite{Alperin2000,Hull2020}. Allowing
+Single-fold origami (the Huzita--Justin operations) constructs exactly the numbers lying in towers
+of quadratic and cubic extensions of $\Q$, closed under complex conjugation: it solves quadratic and
+cubic equations, which is more than adjoining square and cube roots of field elements
+\cite{Alperin2000,Hull2020}. Allowing
 two simultaneous folds greatly increases the algebraic power: Alperin and Lang classified the
 two-fold axioms into $489$ distinct operations built from ten two-fold alignments
 $\AL{1}$--$\AL{10}$ \cite{AlperinLang2009}, and showed that $n-2$ simultaneous folds suffice to
 solve a general equation of degree $n$. For two folds this gives only quartics, but much more is
 true: Nishimura proved that two-fold origami solves arbitrary quintics \cite{Nishimura2015}, and
 König and Nedrenco proved the same for septics using the axiom $\AL{6ab8}$ \cite{KoenigNedrenco2016}.
+Alperin and Lang also computed the complexity of the axioms: at most $21$ solutions per axiom, a
+largest irreducible factor of degree $15$ (for $\AL{6ab7ab}$), and a Galois group of order $1152$ for
+$\AL{6ab9}$ \cite{AlperinLang2009}. Our census confirms the first two independently, and our
+factorisation of the $\AL{6ab9}$ octic over $\mathbb{Z}[\sqrt D]$ is an explicit refinement of the
+third.
 
 \begin{problem}[{Hull \cite[Open Problem 4.1]{Hull2020}}]\label{prob:hull}
 What is the full algebraic power of $2$-fold origami? That is, what is the greatest $n$ for
@@ -110,16 +115,19 @@ families we have found.
 \subsection*{Contributions and status}
 Each result below is tagged as proved in Lean, certified by exact computation, or numerical.
 \begin{enumerate}[label=(\arabic*)]
-\item A tower obstruction theorem with normal closures (Theorem~\ref{thm:tower}) and its
-  application to two-fold origami under the Alperin--Lang bound (Assumption~\ref{ass:AL21}).
-  \lean{TowerObstruction}
-\item An upper bound for Problem~\ref{prob:hull}: two-fold origami does not solve the general
-  equation of degree $n\ge23$ (Theorem~\ref{thm:upper22}), and, with a census of all two-fold
-  axioms, not for $n\ge17$ (Theorem~\ref{thm:upper16}); a composition-factor argument improves this
-  to $n\ge16$, so the answer lies between $7$ and $15$ (Theorem~\ref{thm:upper15}).
-  \lean{twoFold\_general\_degree\_bound\_census, twoFold\_general\_degree\_bound\_sharp}
+\item A bound for constructions with steps of degree at most $D$: no root of a polynomial with
+  Galois group $\Sym_n$, $n>D$, is constructible (Theorem~\ref{thm:main-bound}), together with the
+  prime-divisor obstruction for normal closures (Theorem~\ref{thm:tower}).
+  \lean{le\_of\_galois\_perm\_of\_tower, prime\_le\_of\_inTower} (field theory; the step bound is a
+  hypothesis)
+\item A census of all two-fold axioms giving the step bound $D=15$ (Proposition~\ref{prop:census},
+  \certified{} by exact modular Gröbner bases at random data, and independently by homotopy
+  continuation), hence the conditional upper bound
+  $7\le n\le15$ for Problem~\ref{prob:hull} (Theorem~\ref{thm:upper15}).
+  \lean{twoFold\_general\_degree\_bound\_sharp} (conditional on the census bound)
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
-  so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$) and contains no $\Alt_n$, $n\ge 5$.
+  so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$, as found by Alperin and Lang) and
+  contains no $\Alt_n$, $n\ge 5$.
   \lean{DualCubicAL6ab9} (the factorisation identity; the Galois deduction is on paper)
 \item Closed octic reductions for $\AL{6ab7aa}$ (``case~7'') and for $\AL{6ab5a7b}$ with
   $Q_1=P_1$, including a five-linear structure. \lean{AL6ab7Octic, AL6ab5a7bOctic}
@@ -209,136 +217,129 @@ $\Gal(\NC(K(x)/K)/K)\cong\Sym_n$), then $x$ is not in any $D$-tower over $K$.
 \lean{not\_inTower\_of\_prime\_dvd\_degree, not\_inTower\_of\_factorial}
 \end{corollary}
 
-\begin{assumption}[Two-fold steps]\label{ass:AL21}
-A single two-fold step with parameters in a field $F$ produces fold data generating an extension
-of $F$ of degree at most $21$; a single-fold step one of degree at most $3$. Consequently every
-number constructible by two-fold origami from $K$ lies in a $21$-tower over $K$.
-\end{assumption}
-
-\begin{remark}
-Assumption~\ref{ass:AL21} rests on the computational bound of $21$ solutions per 2FA
-\cite{AlperinLang2009}: a coordinate of a solution takes at most $21$ conjugate values. It is a
-modelling hypothesis, recorded in Lean as the constant \texttt{twoFoldStepBound} $=21$ and not as
-an axiom. For special parameter values the bound persists for the isolated solutions: in a
-square polynomial system depending on parameters, the number of isolated solutions at any
-parameter value does not exceed the generic number. Positive-dimensional solution sets are
-excluded by the definition of a 2FA (finitely many solutions). An independent proof of the bound
-$21$, without Gröbner bases, would remove the assumption.
-\end{remark}
-
 \begin{definition}[Inversion slice]
 Let $H_\theta(u)$ be a family of octics in $u$ with parameters $\theta$ in an irreducible variety
-$\Theta$, let $K=\Q(\mathbf a)$ be the field generated by the (independent) coefficients of a
-generic target octic in a chosen normal form, and let $\Sigma\subseteq\Theta$ be a subvariety
-(a \emph{slice}) such that $H\colon\Sigma\to\{\text{normal forms}\}$ is dominant and generically
-finite. The \emph{inversion field} is $K(\theta)$ for $\theta$ in the generic fibre.
+$\Theta$, and let $\Sigma\subseteq\Theta$ be a subvariety (a \emph{slice}) on which $H$ maps
+dominantly and with finite fibres to octics in a chosen normal form. For a target octic $P$ with
+coefficients generating $K$, the \emph{inversion field} is $K(\theta)$ for $\theta$ in the fibre
+over $P$.
 \end{definition}
 
-By Corollary~\ref{cor:obstructions} and Assumption~\ref{ass:AL21}, a slice whose inversion field
-has a prime $p>21$ dividing its degree, or the degree of its normal closure, cannot be used to
-solve the generic octic: its fold data are not two-fold constructible from the coefficients.
+By Corollary~\ref{cor:obstructions}, if every step of a construction has degree at most $D$, a
+slice whose inversion field over some target $P$ has a prime $p>D$ dividing its degree, or the
+degree of its normal closure, cannot be used to solve $P$: its fold data are not constructible from
+the coefficients of $P$.
 
-\subsection*{An upper bound for Problem~\ref{prob:hull}}
-The same corollary bounds the answer to Hull's problem directly.
+\subsection{The main bound}
+Composition factors give a bound that is linear in $D$ rather than governed by primes.
 
-\begin{theorem}\label{thm:upper22}
-Under Assumption~\ref{ass:AL21}, two-fold origami does not solve the general equation of degree
-$n$ for any $n\ge23$. Hence the greatest $n$ in Problem~\ref{prob:hull} satisfies
-$7\le n\le22$.
-\lean{twoFold\_general\_degree\_bound}
+\begin{theorem}\label{thm:main-bound}
+Let $E/K$ be a finite Galois extension with $\Gal(E/K)\cong\Sym_n$, $n\ge5$, and suppose that
+$E\subseteq K_m$ for a tower $K=K_0\subset K_1\subset\dots\subset K_m$ with $[K_{j+1}:K_j]\le D$. Then
+$n\le D$. In particular, if every step of a construction has degree at most $D$, no root of a
+polynomial with Galois group $\Sym_n$, $n>D$, is constructible; so the general equation of degree
+$n>D$ is not solvable.
+\lean{le\_of\_galois\_perm\_of\_tower}
 \end{theorem}
 
 \begin{proof}
-A root $x$ of the general polynomial of degree $n$ over $K=\Q(a_0,\dots,a_{n-1})$ has Galois
-group $\Sym_n$, so $[\NC(K(x)/K):K]=n!$. For $n\ge23$ the prime $23$ divides $n!$ and exceeds
-$21$, so $x$ is not in any $21$-tower over $K$ by Corollary~\ref{cor:obstructions}. By Hilbert's
-irreducibility theorem the same holds for suitable equations with rational coefficients. The lower
-bound $7$ is \cite{KoenigNedrenco2016}.
+Let $H_j=\Gal(E/E\cap K_j)\le\Gal(E/K)\cong\Sym_n$. This is a chain from $H_0=\Sym_n$ to $H_m=1$.
+Since $E$ is Galois over $E\cap K_j$, the fields $E$ and $K_j$ are linearly disjoint over
+$E\cap K_j$, hence so are $E\cap K_{j+1}$ and $K_j$, and
+\[
+[H_j:H_{j+1}]=[E\cap K_{j+1}:E\cap K_j]=[(E\cap K_{j+1})K_j:K_j]\le[K_{j+1}:K_j]\le D .
+\]
+Let $j$ be the last index with $\Alt_n\le H_j$. Then $\Alt_n\cap H_{j+1}$ is a proper subgroup of
+$\Alt_n$ of index $k\le[H_j:H_{j+1}]\le D$. The simple group $\Alt_n$ acts faithfully on the $k$ cosets
+(the kernel is a proper normal subgroup, hence trivial), so $n!/2\le k!\le D!$. For $n\ge5$ this
+forces $n\le D$, since $(D+1)!/2>D!$ for $D\ge2$.
 \end{proof}
 
-\begin{remark}[Sharpening]
-The bound depends only on the largest degree $d$ of a step. If every two-fold step generates an
-extension of degree at most $d$, the argument gives $n<p$ for the least prime $p>d$.
-\lean{general\_degree\_bound\_of\_step\_bound}
-A census (Proposition~\ref{prop:census}) shows that no two-fold step exceeds degree $16$, which
-lowers the bound to $n\le16$ (Theorem~\ref{thm:upper16}). The same argument bounds multi-fold origami from below: if, as for
-two folds, a $k$-fold step is a system of $2k$ equations of degree at most $4$ in the $2k$
-coordinates of the fold lines, its extensions have degree at most $4^{2k}$ by Bézout, and $k$-fold origami cannot solve the general equation of degree $n$ when a
-prime lies in $(4^{2k},n]$. The number of folds needed thus grows at least logarithmically in $n$,
-against the upper bound $n-2$ of \cite{AlperinLang2009}.
+\begin{remark}
+Equivalently, every composition factor of the Galois group of the normal closure of such a tower
+is a section of $\Sym_D$ (Jordan--Hölder), and $\Alt_n$ must be one of them. The proof above avoids
+composition series and is the one formalised. For the same reason no group-theoretic argument can
+push a bound below the largest degree $D$ of a step that actually has group $\Sym_D$.
 \end{remark}
+
+\subsection{The step bound for two folds}\label{sec:stepbound}
+Single-fold steps have degree at most $3$: they solve linear, quadratic and cubic equations. For
+two-fold steps Alperin and Lang report, from Gröbner basis computations, at most $21$ solutions per
+axiom, and the largest irreducible factor in their tables has degree $15$, for $\AL{6ab7ab}$
+\cite{AlperinLang2009}. We confirm the latter independently.
 
 \begin{proposition}[Census of two-fold steps]\label{prop:census}
 Enumerate all multisets of the $17$ alignments (with fresh generic data) that give $4$ equations,
 excluding those in which one fold is fixed by two conditions on it alone. This yields $558$
 systems with finitely many solutions, a superset of the $489$ axioms of \cite{AlperinLang2009}
-($247$ without $\AL{10}$, against their $203$). Solving each by total-degree homotopy
-continuation, with no failed paths and two independent seeds, gives at most $15$ genuine
-solutions, the maximum being $\AL{6ab7ab}$. The model reproduces $24$ of $26$ known degrees, and
-the seven systems with at least $13$ solutions were confirmed exactly (an irreducible factor over
-$\Q$ of degree $13$, $14$ or $15$). \numerical{} + \certified
+($247$ without $\AL{10}$, against their $203$). Each system has at most $15$ genuine solutions, the
+maximum being $\AL{6ab7ab}$. For every system the number of genuine solutions was computed
+exactly by Gröbner bases over $\mathbb{F}_p$ (two random integer data sets, two primes near
+$2^{62}$), after saturating the degenerate loci; in all $558$ cases the minimal polynomial of a
+random linear form is squarefree of degree equal to the dimension of the quotient, so the
+solutions are simple and separated, and it is irreducible over $\Q$ (certified by factorisation
+patterns modulo up to $30$ primes). These exact counts agree, system by system, with an independent
+homotopy-continuation census. \certified{} (modular computation at random data)
 \end{proposition}
 
-The excluded systems are not genuine two-fold steps. In them $F_a$ is fixed by two conditions on
-$F_a$ alone, of types $\AL{2}$ (perpendicular to a line), $\AL{3}$ (through a point) and $\AL{6}$
-(tangent to a parabola). Such an $F_a$ is single-fold constructible, the worst case being the
-at most three finite common tangents of two parabolas. Once $F_a$ is known, each remaining
-alignment becomes a single-fold condition on $F_b$: for instance $\AL{5a}$ and $\AL{10b}$ make
-$F_b$ pass through a known point, $\AL{5b}$, $\AL{7a}$, $\AL{7b}$ and $\AL{10a}$ fold a known point onto
-a known line, $\AL{1}$ makes $F_b$ perpendicular to a known line, and $\AL{4}$, $\AL{8}$, $\AL{9}$ fix
-$F_b$ as a reflected line, a perpendicular bisector or an angle bisector. So $F_b$ is a
-single-fold construction of degree at most $3$. Systems that share points or lines are
-specialisations of systems with fresh data, and in a square system the number of isolated
-solutions at special parameters never exceeds the generic number. Hence every step of two-fold
-origami generates an extension of degree at most $15$.
+Three points make the census a bound on all steps of two-fold origami.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Excluded systems.} In them $F_a$ is fixed by two conditions on $F_a$ alone, of types
+  $\AL{2}$, $\AL{3}$ and $\AL{6}$, so $F_a$ is single-fold constructible (at worst the three finite
+  common tangents of two parabolas). Once $F_a$ is known, each remaining alignment is a single-fold
+  condition on $F_b$: $\AL{5a}$ and $\AL{10b}$ make $F_b$ pass through a known point; $\AL{5b}$,
+  $\AL{7a}$, $\AL{7b}$ and $\AL{10a}$ fold a known point onto a known line; $\AL{1}$ makes $F_b$
+  perpendicular to a known line; $\AL{4}$, $\AL{8}$, $\AL{9}$ fix $F_b$ as a reflected line, a
+  perpendicular bisector or an angle bisector. So these are two single-fold steps of degree at most
+  $3$.
+\item \emph{Special data.} Data in an actual construction are special (shared points or lines,
+  constructible coordinates). These are specialisations of the generic family, and by the
+  coefficient-parameter continuation theorem \cite{MorganSommese1989} the number of isolated
+  solutions of a square system at any parameter value is at most the generic number.
+\item \emph{Genuine versus spurious solutions.} The discarded solutions are those on which the
+  configuration degenerates: isotropic fold lines ($u^2+v^2=0$), coincident folds, or vanishing
+  denominators. Each of these loci is cut out by polynomials with coefficients in the field $F$ of
+  the data, so the genuine solutions form a $\Gal(\overline F/F)$-stable set. A genuine solution
+  therefore has all its conjugates among the genuine solutions, and generates an extension of $F$
+  of degree at most their number.
+\end{enumerate}
+Hence every step of two-fold origami generates an extension of degree at most $15$.
 
-\begin{theorem}\label{thm:upper16}
-Assuming the census bound, two-fold origami does not solve the general equation of degree $n$
-for any $n\ge17$.
-\lean{twoFold\_general\_degree\_bound\_census}
-\end{theorem}
+\begin{assumption}[Step bound]\label{ass:step}
+Every step of two-fold origami generates an extension of degree at most $D=15$.
+\end{assumption}
 
-This follows from the sharpening remark with $d=15$ and $p=17$; the Lean statement uses the cruder
-step bound $16$. Composition factors give one degree more.
+Assumption~\ref{ass:step} rests on Proposition~\ref{prop:census}. It is recorded in Lean as the
+constant \texttt{twoFoldStepBoundSharp}~$=15$, not as an axiom.
 
 \begin{theorem}\label{thm:upper15}
-Let $D$ bound the degrees of all steps of a construction over $K$. If a root of a polynomial with
-Galois group $\Sym_n$, $n\ge5$, lies in the constructed field, then $n\le D$. Consequently, under
-the census bound, two-fold origami does not solve the general equation of degree $n\ge16$, and the
-greatest $n$ in Problem~\ref{prob:hull} satisfies
+Under Assumption~\ref{ass:step}, two-fold origami does not solve the general equation of degree
+$n$ for any $n\ge16$. Hence the greatest $n$ in Problem~\ref{prob:hull} satisfies
 \[
 7\le n\le15 .
 \]
-Moreover, solving the general equation of degree $14$ or $15$ would require a step of type
-$\AL{6ab7ab}$, $\AL{6ab7a10a}$ or $\AL{6ab7a10b}$, and degree $15$ a step of type $\AL{6ab7ab}$.
+Solving the general equation of degree $14$ or $15$ would require a step of type $\AL{6ab7ab}$,
+$\AL{6ab7a10a}$ or $\AL{6ab7a10b}$ (the only systems with at least $14$ solutions), and degree $15$ a
+step of type $\AL{6ab7ab}$.
+\lean{twoFold\_general\_degree\_bound\_sharp}
 \end{theorem}
 
 \begin{proof}
-Let $K=K_0\subset\dots\subset K_m$ be the tower, each $K_{j+1}=K_j(\alpha_j)$ with $\alpha_j$ of degree
-at most $D$ over $K_j$, and let $M_j$ be the normal closure of $K_j$ over $K$. Then $M_{j+1}$ is
-generated over $M_j$ by the roots of the conjugates of the minimal polynomial of $\alpha_j$, so
-$\Gal(M_{j+1}/M_j)$ embeds in a product of Galois groups of polynomials of degree at most $D$,
-that is, of subgroups of $\Sym_D$. Thus $G=\Gal(M_m/K)$ has a normal series whose factors are
-subgroups of products of subgroups of $\Sym_D$. A composition factor of a subgroup of $H_1\times H_2$
-is a composition factor of a subgroup of $H_1$ or of $H_2$, so by the Jordan--Hölder theorem every
-composition factor of $G$ is a section of $\Sym_D$. If the splitting field of the polynomial lies in
-$M_m$, then $\Sym_n$ is a quotient of $G$, and the simple group $\Alt_n$ is a section of $\Sym_D$.
-Hence $n!/2\le D!$, which forces $n\le D$. With $D=15$ from the census, and since only the axioms
-listed have steps of degree at least $14$ (and only $\AL{6ab7ab}$ of degree $15$), the claims
-follow.
+The general polynomial of degree $n$ over $\Q(a_0,\dots,a_{n-1})$ has Galois group $\Sym_n$; apply
+Theorem~\ref{thm:main-bound} with $D=15$ (and, for the second claim, with the step degrees of the
+census). By Hilbert's irreducibility theorem the same holds for suitable equations with rational
+coefficients. The lower bound $7$ is \cite{KoenigNedrenco2016}.
 \end{proof}
 
-\begin{remark}
-Theorem~\ref{thm:upper15} is formalised in Lean with a proof that avoids composition series: if
-$E/K$ is Galois with group $\Sym_n$ and $E\subseteq K_m$, the fixing groups $H_j=\Gal(E/E\cap K_j)$ form
-a chain from $\Sym_n$ to $1$ whose indices are at most $D$, by linear disjointness of $E$ and $K_j$
-over $E\cap K_j$. At the last $j$ with $\Alt_n\le H_j$, the simple group $\Alt_n$ has a proper
-subgroup of index $k\le D$, so $n!/2\le k!\le D!$.
-\lean{le\_of\_galois\_perm\_of\_tower, twoFold\_general\_degree\_bound\_sharp}
-Lowering the bound below $15$ by group theory
-is impossible, since the steps of $\AL{6ab7ab}$ have Galois group $\Sym_{15}$; it would require
-showing that this specific family, with constructible data, cannot produce the general equation
-of degree $15$ (and similarly for the families of degree $14$).
+\begin{remark}[Other step bounds]
+With only the bound of $21$ solutions of \cite{AlperinLang2009}, Theorem~\ref{thm:main-bound} gives
+$n\le21$. The Lean development also contains the weaker prime-divisor versions of
+Theorem~\ref{thm:tower} (no general equation of degree $n\ge23$ with step bound $21$, or $n\ge17$ with
+step bound $16$). Lowering the bound below $15$ cannot be done by group theory, since the steps of
+$\AL{6ab7ab}$ have Galois group $\Sym_{15}$; it would require showing that this specific family, with
+constructible data, cannot produce the general equation of degree $15$ (and similarly for degree
+$14$). The analogous lower bound on the number of folds needed in $k$-fold origami is treated in
+the companion note \cite{SalinasMultifold}.
 \end{remark}
 
 % ===========================================================================
@@ -409,22 +410,26 @@ H(u)=H_0(u)+x_1H_x(u)+y_1H_y(u)+g_1H_g(u)=0,
 homogeneous of degree $8$, with leading coefficient $A^2(cA+4)$ and constant term $-4cB^3$.
 \lean{case7\_system\_iff\_octic}
 \begin{theorem}[Case 7, Bring--Jerrard slice]\label{thm:case7}
-After a Bring--Jerrard normalisation (removing $u^7,u^6,u^5$) of target octics over
-$K=\Q(a_4,\dots,a_0)$, the $4\times4$ inversion system in $(X,A,B,\lambda)$ has a generic fibre of
-exactly $215=5\cdot43$ points, separated by the coordinate $A$. Its minimal polynomial is
-irreducible over $K$ and the Galois group of its normal closure is $\Sym_{215}$. Consequently
-the slice is obstructed: $43>21$ divides the degree of the inversion field.
+Let $P(u)=u^8-2u^4+2u^3+8u^2+7u-2$, the Bring--Jerrard octic with
+$r_1=(a_4,\dots,a_0)=(-2,2,8,7,-2)$. The fibre of the $4\times4$ inversion system in
+$(X,A,B,\lambda)$ over $P$ consists of exactly $215=5\cdot43$ points, separated by the coordinate
+$A$; the minimal polynomial of $A$ over $\Q$ is irreducible of degree $215$, and its Galois group is
+$\Sym_{215}$. Consequently this slice cannot solve $P$ by any construction with steps of degree at
+most $15$ (nor $21$), hence it cannot solve all octics.
 \certified{} + \lean{case7\_obstructed, case7\_galois\_obstructed}
 \end{theorem}
 
 \begin{proof}[Certificate]
 The system (with $\mu=-a_0A^2\lambda^4/(4B^3)$) is checked against a rational point with known
-solution, exactly. The genuine eliminant in $A$ has degree $215$ at three base points and for
-$79$ primes near $2^{62}$; all genuine points are non-singular. At
-$r_1=(a_4,\dots,a_0)=(-2,2,8,7,-2)$ it is reconstructed over $\Q$ (CRT, verified on reserved
-primes) and is irreducible. Modulo $p=4611686018427387761$ its factorisation pattern is
-$[1,4,13,197]$: a power of Frobenius is a $197$-cycle with $107.5<197<213$, so the group is
-primitive and contains $\Alt_{215}$ by Jordan's theorem; the same element is odd.
+solution, exactly. Over $P$ the eliminant in $A$ is computed modulo primes near $2^{62}$; every
+irreducible factor is classified as genuine (it extends to a common solution off the degenerate
+locus) or spurious (with the condition that vanishes), and the genuine factors have total degree
+$215$, are squarefree and separate the fibre. \FIBRECHECK{} The genuine eliminant is reconstructed
+over $\Q$ (CRT, verified on reserved primes) and is irreducible. Modulo $p=4611686018427387761$ its
+factorisation pattern is $[1,4,13,197]$: a power of Frobenius is a $197$-cycle with
+$107.5<197<213$, so the group is primitive and contains $\Alt_{215}$ by Jordan's theorem; the same
+element is odd. Since $43>15$ divides $215$, Corollary~\ref{cor:obstructions} applies. The degree
+$215$ is also stable at two further base points and for $79$ primes.
 \end{proof}
 
 \begin{remark}
@@ -491,32 +496,30 @@ substitutions), $5/5$ (modulo $\mathrm{PGL}_2$) and $4/4$ (modulo Bring--Jerrard
 \end{proposition}
 
 \begin{theorem}[The slice $s=0$]\label{thm:s0}
-Consider the slice $s=0$ with target octics in Bring--Jerrard form over
-$K=\Q(a_4,a_3,a_2,a_1,d_0)$, after eliminating the linear block. The reduced inversion system
-in $(c,X,\eta)$ (with $\lambda=\eta^3$, $D=d_0\eta^4$) has a generic fibre of exactly $132$
-points; the coordinate $c$ separates them, its minimal polynomial is irreducible over $K$, and
-\[
-\Gal\bigl(\NC(K(c)/K)/K\bigr)\cong\Sym_{132}.
-\]
-Consequently the inversion field of this slice is not in any $21$-tower over $K$, and the slice
-cannot solve the generic octic. \certified{} + \lean{al6ab5a7b\_s0\_obstructed}
+Consider the slice $s=0$ with target octics in Bring--Jerrard form, after eliminating the linear
+block, and the explicit target with parameters $r_1=(a_4,a_3,a_2,a_1,d_0)=(-5,-3,-4,4,2)$. The
+reduced inversion system in $(c,X,\eta)$ (with $\lambda=\eta^3$, $D=d_0\eta^4$) has over this target a
+fibre of exactly $132$ points; the coordinate $c$ separates them, its minimal polynomial over $\Q$ is
+irreducible of degree $132$, and its Galois group is $\Sym_{132}$. Consequently this slice cannot
+solve this octic by any construction with steps of degree at most $15$, hence it cannot solve all
+octics. \certified{} + \lean{al6ab5a7b\_s0\_obstructed}
 \end{theorem}
 
 \begin{proof}[Certificate]
-At the specialisations $r_1=(-5,-3,-4,4,2)$ and $r_2=(2,6,-1,-3,-5)$ of
-$(a_4,a_3,a_2,a_1,d_0)$ the genuine eliminant (after removing the degenerate components
-$c=0$, $X=0$, $2c=1$ and the zero locus of the $4\times4$ determinant) is computed modulo
-primes near $2^{62}$, reconstructed over $\Q$ by CRT and rational reconstruction, verified on
-reserved primes, and found irreducible over $\Q$. Its factorisation patterns modulo primes give
-Frobenius cycle types (Dedekind), for example
+The genuine eliminant over $r_1$ (after removing, factor by factor, the degenerate components
+$c=0$, $X=0$, $2c=1$ and the zero locus of the $4\times4$ determinant) is computed modulo primes near
+$2^{62}$, reconstructed over $\Q$ by CRT and rational reconstruction, verified on reserved primes, and
+found irreducible over $\Q$. \FIBRECHECK{} Its factorisation patterns modulo primes give Frobenius
+cycle types (Dedekind):
 \begin{itemize}
-\item $p=4611686018427387751$ (at $r_1$): pattern $[1,34,97]$, so a power of Frobenius is a
-  $97$-cycle with $66<97<130$; a transitive group containing it is primitive, hence contains
-  $\Alt_{132}$ by Jordan's theorem;
-\item $p=4611686018427387587$ (at $r_2$): pattern $[6,24,102]$, an odd permutation.
+\item $p=4611686018427387751$: pattern $[1,34,97]$, so a power of Frobenius is a $97$-cycle with
+  $66<97<130$; a transitive group containing it is primitive, hence contains $\Alt_{132}$ by Jordan's
+  theorem;
+\item $p=4611686018427387847$: pattern $[1,2,10,30,89]$, an odd permutation.
 \end{itemize}
-Hence the specialised Galois group is $\Sym_{132}$, and so is the generic one, which contains it.
-The fibre degree $132$ is stable across three base points and dozens of primes each.
+Hence the Galois group is $\Sym_{132}$, and Corollary~\ref{cor:obstructions} applies with the prime
+$131>15$. The fibre degree $132$ is also stable at two further base points and for dozens of
+primes.
 \end{proof}
 
 \begin{remark}
@@ -608,14 +611,17 @@ The alignments follow \cite[Fig.~4]{AlperinLang2009}. As a check, the reflection
 direct Euclidean reflection on random rational data, and the model reproduces $13$ of the $15$
 degrees tabulated in \cite{AlperinLang2009} for this family. For every axiom, the number of
 solutions counted in a projective chart with a generic linear form equals the degree of the main
-factor, so no solutions are lost at infinity or merged by a common slope. The two exceptions,
-$\AL{3a6b5b7a}$ ($7$ against $8$) and $\AL{3a6b7aa}$ ($6$ against $10$), are stable across seeds and
-are not explained by the $a/b$ convention, solutions at infinity or shared slopes; for
-$\AL{3a6b7aa}$ the Bézout count $12$ is exactly $6$ genuine plus $6$ isotropic solutions. Since
-the alignment definitions agree with Figure~4, the discrepancy is either a misprint in the table
-or a difference in how objects are combined within an axiom (for instance shared points or
-lines); it does not affect the three octic candidates below, whose solution counts are exactly
-$8$.
+factor, so no solutions are lost at infinity or merged by a common slope. The exceptions are explained in part by degenerate solutions. Computing the eliminant $f_0$ of
+the unsaturated ideal in the slope chart used by Alperin and Lang, every axiom of the families
+$\AL{3a6b*}$ and $\AL{3ab*}$ acquires one extra Galois-stable pair of solutions in which both folds
+are isotropic with the same direction ($X=Z=\pm i$). This accounts for the factorisation of $f_0$
+as a quadratic times a sextic reported for $\AL{3ab7ab}$, and for the total degree $10=6+2\cdot2$
+of $f_0$ for $\AL{3a6b7aa}$, where the isotropic pair has multiplicity $2$; Alperin and Lang list
+this value although for the other axioms of the family their number is the largest factor, which
+matches our count of genuine solutions. For $\AL{3a6b5b7a}$ ($7$ genuine solutions, $9$ with the
+isotropic pair, $8$ in their table) we found no explanation, also after trying shared points and
+lines; it may be a misprint. None of this affects the three octic candidates below, whose solution
+counts are exactly $8$.
 
 \begin{proposition}\label{prop:cp}
 For $\AL{3a6b5a10a}$ and $\AL{3a6b5a7b}$ the eight effective parameters (the point $P$, two
@@ -760,7 +766,9 @@ $\AL{3a6b7bb}$ & 14 slices & $\ge22$--$56$ (num.) & open\\
 \end{table}
 
 In every case the fibre is large, and wherever it could be certified the Galois group is the full
-symmetric group. This suggests the following.
+symmetric group. Only the first two rows are certified; for the other families the evidence is
+homotopy continuation with counts that were still growing, so it is weaker. With this caveat, the
+data suggest the following.
 
 \begin{conjecture}\label{conj:large}
 For every two-fold axiom whose eliminant dominates the space of octics, every dominant inversion

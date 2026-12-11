@@ -20,3 +20,5 @@ paper/osme/*.aux
 paper/osme/*.log
 paper/osme/*.out
 paper/osme/
+scripts/census_exact/env/
+scripts/data/ce_parts/

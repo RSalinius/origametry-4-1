@@ -228,6 +228,22 @@ Scripts: `scripts/kn_septic/` (step1–5, lemma2, example_A7); datos `scripts/da
   objetivo (mónica, W¹ = 0 por una cúspide); (3) recuento que deja 2 no lineales con resultante de
   grado bajo; (4) una simetría geométrica que hace par la ecuación auxiliar.
 
+### Correcciones tras el feedback del profesor (2026-12-11)
+- **Censo exacto** (`scripts/census_exact/`, `scripts/data/census_exact_all.json`): los 558 sistemas
+  resueltos con bases de Gröbner sobre F_p (Groebner.jl), 2 semillas × 2 primos ~2⁶², sin homotopía:
+  el número de soluciones genuinas coincide con el censo en los 558; máximo 15 (AL6ab7ab); el
+  polinomio mínimo de una forma lineal es libre de cuadrados y de grado = dim del cociente, e
+  irreducible sobre ℚ en todos (patrones mod hasta 30 primos).
+- **Completitud de las fibras sobre r₁** (`scripts/fibre_check/`): caso 7 (215) y AL6ab5a7b s=0 (132):
+  todos los factores clasificados en 2 primos (ninguno genuino perdido), segundo orden de eliminación
+  con el mismo polinomio, puntos simples; los lugares excluidos son la definición abierta del corte.
+  Certificados nuevos: irreducible mod 1003039 (215) y 1000367 (132), ciclos 179/101, impares.
+- **Discrepancias con Alperin–Lang** (`scripts/al_discrepancy/`): en la carta de pendiente, cada
+  axioma 3a6b*/3ab* tiene un par isotrópico extra (X = Z = ±i), estable por Galois. Explica AL3ab7ab
+  (cuadrática × séxtica) y el 10 de AL3a6b7aa (6 + par doble). AL3a6b5b7a (7 vs 8) sigue sin explicar.
+- Artículo reestructurado: un solo teorema con D (n ≤ D) y una sola hipótesis (D = 15); certificados
+  para una óctica racional explícita; crédito a Alperin–Lang; corrección sobre el origami de 1 pliegue.
+
 ## Abierto
 - AL6ab5a7a [Q₁ = P₁]: certificar el grado del corte afín s = 0 (≥ 1493).
 - Para AL6ab5a7b y AL6ab7aa: buscar cortes del sistema reducido con fibra pequeña o con puntos
