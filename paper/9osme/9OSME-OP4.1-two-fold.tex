@@ -1,0 +1,394 @@
+\documentclass[10pt,twoside]{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% ---- import 9OSME Formatting - DO NOT EDIT ---- %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{9OSME-style}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% ----        start user formatting         ---- %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{tikz}
+\emergencystretch=2em
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Sym}{\mathrm{S}}
+\newcommand{\Alt}{\mathrm{A}}
+\newcommand{\NC}{\operatorname{NC}}
+\newcommand{\AL}[1]{\mathrm{AL}#1}
+\newcommand{\lean}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil\mbox{\textsf{\small[Lean: \texttt{#1}]}}}
+\newcommand{\certified}{\textsf{\small[certified computation]}}
+\newcommand{\numerical}{\textsf{\small[numerical]}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% ----         end user formatting          ---- %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% ----   Document and Author Information    ---- %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{The algebraic power of two-fold origami: a conditional upper bound and octic obstructions}
+\authorlist[Salinas]{Ricardo Salinas}
+\affiliations{Ricardo Salinas \at Pontificia Universidad Cat\'olica de Chile, Santiago, Chile, \email{ricardo.salinas@uc.cl}}
+
+
+% place title/authors in header
+\makeatletter
+  \let\runtitle\@title
+  \let\runauthor\shortauthor
+\makeatother
+
+\fancyhead[RE]{\footnotesize \textsf{\textsc{\runauthor}}}
+\fancyhead[LO]{\footnotesize \textsf{\textsc{Two-fold origami: an upper bound and octic obstructions}}}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% ----          start document            ---- %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  Hull's Open Problem~4.1 asks for the largest degree $n$ of polynomial equations that two-fold
+  origami solves in general; $n\ge7$ is known. We prove, and formalise in Lean~4, that if every
+  construction step has degree at most $D$, no equation with Galois group $\Sym_n$, $n>D$, is
+  solvable. An exact census of the two-fold axioms of Alperin and Lang gives $D=15$, so under this
+  step bound $7\le n\le15$. For octics, the $\AL{6ab9}$ octic always splits into two quartics, and
+  two natural inversion slices have fibres with Galois groups $\Sym_{215}$ and $\Sym_{132}$, so they
+  cannot solve all octics.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:introduction}
+%
+Single-fold origami (the Huzita--Justin operations) constructs exactly the numbers in towers of
+quadratic and cubic extensions of $\Q$: it solves quadratic and cubic equations
+\cite{Alperin2000,Hull2020}. Allowing two simultaneous folds increases this power considerably.
+Alperin and Lang classified the two-fold axioms (2FAs) into $489$ operations built from ten
+two-fold alignments $\AL{1}$--$\AL{10}$ \cite{AlperinLang2009}. Nishimura proved that two-fold
+origami solves arbitrary quintics \cite{Nishimura2015}, and König and Nedrenco did the same for
+septics with the axiom $\AL{6ab8}$ \cite{KoenigNedrenco2016}.
+
+\begin{problem}[{Hull \cite[Open Problem 4.1]{Hull2020}}]\label{prob:hull}
+What is the greatest $n$ for which two-fold origami can solve arbitrary polynomial equations of
+degree $n$?
+\end{problem}
+
+We attack Problem~\ref{prob:hull} from two sides. From above, we prove a bound that depends only
+on the largest degree $D$ of a single construction step (Theorem~\ref{thm:main-bound}), and we
+determine $D=15$ by an exact census of all two-fold systems (Proposition~\ref{prop:census}). This
+gives the conditional answer $7\le n\le15$ (Theorem~\ref{thm:upper15}). From below, we study the
+two-fold axioms that produce octics and the problem of \emph{inverting} them: building fold data
+whose octic is a prescribed one. We show that one octic family collapses to single-fold origami and
+that two natural inversion slices are obstructed by certified Galois groups
+(Theorems~\ref{thm:case7} and~\ref{thm:s0}).
+
+Each result is tagged as proved in Lean~4 with Mathlib \cite{Mathlib}, certified by exact
+computation, or numerical. The code is available at
+\url{https://github.com/RSalinius/origametry-4-1}.
+
+
+\section{Two-fold axioms}
+\label{sec:background}
+%
+We follow \cite{AlperinLang2009}. A fold line $F$ acts on the plane by the reflection $\rho_F$. A
+two-fold alignment is an incidence between objects moved by one or both fold lines $F_a,F_b$; a
+suffix $a$ or $b$ says which fold acts. We use
+\begin{itemize}
+  \item $\AL{3}$: $F_a$ passes through a given point;
+  \item $\AL{5}$: $\rho_{F_a}(P)$ lies on $F_b$;
+  \item $\AL{6}$: $\rho_{F_a}(P)$ lies on a given line $L$;
+  \item $\AL{7}$: $\rho_{F_a}(P)$ lies on $\rho_{F_b}(L)$;
+  \item $\AL{9}$: $\rho_{F_a}(L_1)$ coincides with $\rho_{F_b}(L_2)$.
+\end{itemize}
+A 2FA is a minimal set of alignments that determines two fold lines up to finitely many choices
+\cite[Def.~9]{AlperinLang2009}; for example $\AL{6ab8}$ consists of $\AL{6a}$, $\AL{6b}$ and
+$\AL{8}$. An $\AL{6}$ alignment means that the fold line is tangent to the parabola with focus $P$
+and directrix $L$ (Figure~\ref{fig:al6}). Normalising this parabola to $x^2=4y$, the fold lines are
+\[
+  F(t)\colon\ y=\tfrac{t}{2}\,x-\tfrac{t^2}{4},
+\]
+and $\rho_{F(t)}(0,1)=(t,-1)$. Each 2FA gives four polynomial equations in the four degrees of
+freedom of two lines. Eliminating all but one fold parameter gives a polynomial whose degree is the
+\emph{complexity} of the axiom; Alperin and Lang report at most $21$ solutions per axiom.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=0.62]
+    \draw[->,gray] (-4.2,0) -- (4.2,0);
+    \draw[->,gray] (0,-1.6) -- (0,4.4);
+    \draw[thick] (-4.2,-1) node[below right] {\small $L$} -- (4.2,-1);
+    \draw[dashed,domain=-4:4,smooth,samples=60] plot (\x,{\x*\x/4});
+    \draw[very thick] (0.5,{1.5*0.5-2.25}) -- (4.2,{1.5*4.2-2.25}) node[right] {\small $F(t)$};
+    \fill (0,1) circle (2.5pt) node[left] {\small $P$};
+    \fill (3,-1) circle (2.5pt) node[below] {\small $\rho_{F}(P)$};
+    \draw[densely dotted] (0,1) -- (3,-1);
+    \fill (3,2.25) circle (2pt);
+    \node at (-2.3,3.9) {\small $x^2=4y$};
+  \end{tikzpicture}
+  \caption{The alignment $\AL{6}$: folding $P$ onto $L$ makes the fold line tangent to the parabola
+  with focus $P$ and directrix $L$ (here $t=3$).}
+  \label{fig:al6}
+\end{figure}
+
+
+\section{An upper bound from towers of bounded steps}
+\label{sec:tower}
+%
+Let $K\subseteq E$ be fields with $E$ algebraically closed, and write
+$K_i=K(a_1,\dots,a_i)$ for $a_1,\dots,a_m\in E$.
+
+\begin{definition}
+The list $(a_1,\dots,a_m)$ is a \emph{tower with steps $\le D$} over $K$ if each $a_{i+1}$ is
+algebraic over $K_i$ of degree at most $D$. An element $x$ is \emph{in a $D$-tower} if
+$x\in K_m$ for such a list. \lean{IsTower, InTower}
+\end{definition}
+
+A construction in which each step solves an equation of degree at most $D$ with previously
+constructed data produces only elements in $D$-towers over the field of the initial data.
+
+\begin{theorem}\label{thm:tower}
+If $x$ is in a $D$-tower over $K$, then every prime dividing $[\NC(K(x)/K):K]$ is at most $D$,
+where $\NC$ denotes the normal closure. \lean{prime\_le\_of\_inTower}
+\end{theorem}
+
+\begin{proof}[Sketch]
+The degree of a tower is a product of factors $\le D$. A $D$-tower stays a $D$-tower over a
+larger field, and the conjugates of a tower are towers; concatenating them gives a $D$-tower
+containing the normal closure of $K(x)$, whose degree therefore divides that of the tower.
+\end{proof}
+
+\begin{theorem}\label{thm:main-bound}
+Let $E/K$ be a finite Galois extension with $\Gal(E/K)\cong\Sym_n$, $n\ge5$, and suppose that
+$E\subseteq K_m$ for a tower $K=K_0\subset K_1\subset\dots\subset K_m$ with $[K_{j+1}:K_j]\le D$.
+Then $n\le D$. In particular, if every step has degree at most $D$, the general equation of degree
+$n>D$ is not solvable. \lean{le\_of\_galois\_perm\_of\_tower}
+\end{theorem}
+
+\begin{proof}
+Let $H_j=\Gal(E/E\cap K_j)$, a chain of subgroups from $H_0=\Sym_n$ to $H_m=1$. Since $E$ is Galois
+over $E\cap K_j$, the fields $E$ and $K_j$ are linearly disjoint over $E\cap K_j$, so
+\[
+  [H_j:H_{j+1}]=[(E\cap K_{j+1})K_j:K_j]\le[K_{j+1}:K_j]\le D .
+\]
+Let $j$ be the last index with $\Alt_n\le H_j$. Then $\Alt_n\cap H_{j+1}$ is a proper subgroup of
+$\Alt_n$ of index $k\le D$. The simple group $\Alt_n$ acts faithfully on its $k$ cosets, so
+$n!/2\le k!\le D!$, which forces $n\le D$.
+\end{proof}
+
+No argument based only on groups can push the bound below the largest $D$ for which a step with
+Galois group $\Sym_D$ exists. The question is therefore the largest degree of a two-fold step.
+
+\begin{proposition}[Census of two-fold steps]\label{prop:census}
+Enumerate all multisets of alignments, with generic data, that give four equations and do not fix
+one fold by two conditions on it alone. This yields $558$ systems with finitely many solutions, a
+superset of the $489$ axioms of \cite{AlperinLang2009}. Each has at most $15$ genuine solutions,
+the maximum being $\AL{6ab7ab}$ (Figure~\ref{fig:census}). The counts are exact (Gröbner bases over
+$\mathbb{F}_p$ for two random data sets and two primes near $2^{62}$), and they agree system by
+system with an independent homotopy-continuation census. \certified
+\end{proposition}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[xscale=0.42,yscale=0.028]
+    \foreach \d/\v in {1/91,2/93,3/82,4/101,5/37,6/35,7/19,8/34,9/6,10/30,11/6,12/17,13/4,14/2}
+      {\fill[gray!70] (\d-0.4,0) rectangle (\d+0.4,\v);}
+    \fill[black] (14.6,0) rectangle (15.4,1);
+    \draw (0.4,0) -- (15.6,0);
+    \foreach \d in {1,3,5,7,9,11,13,15} {\node[below] at (\d,0) {\scriptsize $\d$};}
+    \draw (0.4,0) -- (0.4,100);
+    \foreach \y in {0,50,100} {\node[left] at (0.4,\y) {\scriptsize $\y$};}
+    \node[above] at (14.2,8) {\scriptsize $\AL{6ab7ab}$};
+    \node at (8,-22) {\small number of genuine solutions};
+  \end{tikzpicture}
+  \caption{Number of two-fold systems by number of genuine solutions ($558$ systems). No system
+  exceeds $15$.}
+  \label{fig:census}
+\end{figure}
+
+Three observations turn the census into a bound for every step of an actual construction.
+(i) The excluded systems fix one fold by single-fold conditions, after which the other fold is also
+single-fold constructible: two steps of degree $\le3$. (ii) Actual data are special (shared points,
+constructible coordinates); by the coefficient--parameter theorem \cite{MorganSommese1989}, a
+specialisation never has more isolated solutions than the generic system. (iii) The discarded
+degenerate solutions (isotropic or coincident folds) form a Galois-stable set, so a genuine
+solution has only genuine conjugates.
+
+\begin{assumption}[Step bound]\label{ass:step}
+Every step of two-fold origami generates an extension of degree at most $D=15$.
+\end{assumption}
+
+\begin{theorem}\label{thm:upper15}
+Under Assumption~\ref{ass:step}, two-fold origami does not solve the general equation of degree
+$n\ge16$. Hence the answer to Problem~\ref{prob:hull} satisfies $7\le n\le15$.
+\lean{twoFold\_general\_degree\_bound\_sharp}
+\end{theorem}
+
+\begin{proof}
+The general equation of degree $n$ has Galois group $\Sym_n$; apply Theorem~\ref{thm:main-bound}
+with $D=15$. By Hilbert irreducibility the same holds for suitable rational equations. The lower
+bound is \cite{KoenigNedrenco2016}.
+\end{proof}
+
+In Lean the step bound enters as the constant \texttt{twoFoldStepBoundSharp}~$=15$, not as an
+axiom; the census itself is a computation. With only the bound of $21$ solutions of
+\cite{AlperinLang2009}, the same argument gives $n\le21$.
+
+
+\section{Octics: collapse and obstructed inversions}
+\label{sec:results}
+%
+To solve an octic $P$ with a single two-fold step one needs a 2FA whose eliminant $H_\theta(u)$
+has degree $8$, and \emph{constructible} data $\theta$ with $H_\theta=P$. This splits into
+\emph{dominance} (does $\theta\mapsto H_\theta$ reach a dense set of octics?) and
+\emph{inversion} (can $\theta$ be constructed from the coefficients of $P$?). A \emph{slice} is a
+subfamily on which this map is dominant with finite fibres onto octics in a normal form. By
+Theorem~\ref{thm:tower}, if the fibre over some target $P$ generates a field whose normal closure
+has a prime factor $>15$ in its degree, the slice cannot solve $P$.
+
+\subsection{The collapse of $\AL{6ab9}$}
+%
+In $\AL{6ab9}$ both folds are tangent to parabolas and $\rho_{F_a}(M_1)=\rho_{F_b}(M_2)$. The
+lines $\rho_F(M_2)$, for $F$ tangent to a parabola, form a cubic curve $C_{M_2}$ in the dual plane,
+and the condition becomes an octic $C_{M_2}(U(t),V(t),W(t))=0$.
+
+\begin{theorem}\label{thm:al6ab9}
+With angular invariants $a,b$ of the configuration and $D=a^2+b^2$, there are polynomials $A,B$
+of degree at most $4$ in $t$ such that
+\[
+  b\cdot C_{M_2}\bigl(U(t),V(t),W(t)\bigr)=\bigl(A-\sqrt D\,B\bigr)\bigl(A+\sqrt D\,B\bigr).
+\]
+Hence the octic splits into two conjugate quartics over a quadratic extension, its Galois group
+lies in $\Sym_4\wr\Sym_2$ (order $1152$, as found in \cite{AlperinLang2009}), and its solutions are
+single-fold constructible. \lean{al6ab9\_splits\_into\_quartics}
+\end{theorem}
+
+\subsection{Two obstructed inversion slices}
+%
+For $\AL{6ab7aa}$ with parallel directrices and the point of the second alignment at the first
+focus (``case~7''), the second incidence is linear in $t$, and the system reduces to one octic in
+$u$. \lean{case7\_system\_iff\_octic}
+
+\begin{theorem}[Case 7]\label{thm:case7}
+Let $P(u)=u^8-2u^4+2u^3+8u^2+7u-2$. The fibre of the Bring--Jerrard inversion slice of case~7 over
+$P$ has exactly $215=5\cdot43$ points; their minimal polynomial over $\Q$ is irreducible and has
+Galois group $\Sym_{215}$. Hence this slice cannot solve $P$ with steps of degree at most $15$.
+\certified{} + \lean{case7\_obstructed}
+\end{theorem}
+
+For $\AL{6ab5a7b}$ with $Q_1=P_1$ (the point of $\AL{5a}$ is the focus of $\AL{6a}$), the point
+$\rho_{F_a(t)}(P_1)=(t,-1)$ lies on the directrix, and $\AL{5a}$ becomes linear in $t$. Substituting
+into $\AL{7b}$ gives an octic $H(u)$ that is linear in five of the eight parameters.
+\lean{al6ab5a7b\_system\_iff\_octic} The map from the eight parameters to the coefficients of $H$
+has Jacobian rank $9$ onto all octics, so it is dominant with finite fibres. \certified
+
+\begin{theorem}[$\AL{6ab5a7b}$, slice $s=0$]\label{thm:s0}
+For the slice with parallel directrices and an explicit Bring--Jerrard octic target, the
+inversion fibre has exactly $132$ points, with irreducible minimal polynomial over $\Q$ and Galois
+group $\Sym_{132}$. Hence this slice cannot solve all octics. \certified{} +
+\lean{al6ab5a7b\_s0\_obstructed}
+\end{theorem}
+
+\begin{proof}[Certificates]
+In both cases the eliminant is computed modulo primes near $2^{62}$, every factor is classified as
+genuine or degenerate, and the genuine eliminant is reconstructed over $\Q$ and shown irreducible.
+By Dedekind's theorem, factorisation patterns give cycle types of Frobenius elements. For $215$
+the pattern $[1,4,13,197]$ yields a $197$-cycle, and for $132$ the pattern $[1,34,97]$ yields a
+$97$-cycle. A transitive group of degree $N$ with a prime cycle of length $q$, $N/2<q\le N-3$, is
+primitive and contains $\Alt_N$ (Jordan). An odd element gives $\Sym_N$. Since $43>15$, resp.\
+$131>15$, divides the degree of the normal closure, Theorem~\ref{thm:tower} applies.
+\end{proof}
+
+Earlier numerical monodromy computations of these slices reported $138$ and $76$ sheets; failed
+paths had been dropped silently, so we rely only on the exact counts.
+
+\subsection{Other octic families}
+%
+{\sloppy The sister axiom $\AL{6ab5a7a}$ with $Q_1=P_1$, the circle--parabola axioms $\AL{3a6b5a10a}$,
+$\AL{3a6b5a7b}$ and $\AL{3a6b7bb}$, and many specialisations of axioms of higher degree also
+dominate the octics with Galois group $\Sym_8$. Their inversion fibres, computed by homotopy
+continuation \cite{HC}, have at least $727$ to $1493$ points, or, for $\AL{3a6b7bb}$, at least $22$
+to $56$ points on every natural slice. These counts exclude rational inversion but are not certified
+obstructions. \numerical\par}
+
+\begin{table}[ht]
+  \centering
+  \caption{Inversion problems for octics.}
+  \label{tab:summary}
+  \renewcommand{\arraystretch}{1.15}
+  \small
+  \begin{tabular}{l|l|l}
+    \hline
+    family & fibre degree & status \\
+    \hline
+    $\AL{6ab7aa}$, case 7 & $215$ & $\Sym_{215}$, obstructed\\
+    $\AL{6ab5a7b}$, $s=0$ & $132$ & $\Sym_{132}$, obstructed\\
+    $\AL{6ab5a7b}$, unnormalised & $\ge230$ & open\\
+    $\AL{6ab5a7a}$, $s=0$ & $\ge1493$ & open\\
+    $\AL{3a6b5a10a}$, $\AL{3a6b5a7b}$ & $\ge1084$, $\ge727$ & open\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Why the septic method does not extend}
+%
+König and Nedrenco invert their septic family by solving a single even equation of degree $8$
+\cite{KoenigNedrenco2016}. Their coefficients are linear in a block of $k$ parameters, which leaves
+$r=9-k$ nonlinear unknowns; for septics, an identity coming from a cusp of the origami cubic lowers
+this to two. In every octic family above, $k\le5$, so $r\ge4$ nonlinear unknowns remain, and
+their degrees multiply into fibres of hundreds of points.
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+%
+Under the step bound $D=15$ given by an exact census, two-fold origami cannot solve the general
+equation of any degree $n\ge16$, so the answer to Hull's Open Problem~4.1 lies between $7$ and
+$15$. The bound cannot be lowered by group theory alone, since $\AL{6ab7ab}$ steps have Galois
+group $\Sym_{15}$. For octics, every inversion slice we could certify has a fibre with full
+symmetric Galois group of degree far above $15$, which suggests the following.
+
+\begin{conjecture}\label{conj:large}
+No single two-fold step inverts the generic octic: every dominant inversion slice of a two-fold
+axiom has a fibre whose Galois group contains $\Alt_N$ for some $N>15$.
+\end{conjecture}
+
+Multi-step constructions are not covered by this conjecture, and a complete negative answer for
+octics appears to be at least as hard as open questions on the resolvent degree of the octic
+\cite{FarbWolfson2019}. The analogous question for $k$-fold origami is treated in
+\cite{SalinasMultifold}.
+
+
+% reference section
+\bibliographystyle{osmebibstyle}
+\bibliography{osmerefs}
+
+% author affiliations are appended at end of paper
+\theaffiliations
+
+\end{document}
