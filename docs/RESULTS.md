@@ -5,6 +5,14 @@ English version of `docs/RESULTADOS.md` (the Spanish file is the working log; if
 Each entry: claim, status (Lean / exact computation / numerical), script or module that
 reproduces it, and date. "Numerical" = not certified.
 
+> **Current status (2026-12-24).** Step bound D = 15 from the exact census of 558 systems
+> (modulo p at random data: strong evidence, not a proof) ⇒ **7 ≤ n ≤ 15** for OP 4.1,
+> conditional on that bound. The entries below with D = 21 and n ≤ 22 / n ≤ 16 are historical.
+> Alperin–Lang's "21" names no system; their tables give 15 as the largest factor (AL6ab7ab), and
+> the complexity (degree of f₀, up to 18 for AL6ab*) includes degenerate solutions.
+> For n ≥ 13 a step with ≥ n genuine solutions is needed: 7 systems for n = 13, 3 for n = 14,
+> only AL6ab7ab for n = 15. Note: 132 = 2²·3·11 is obstructed only through Gal = S₁₃₂.
+
 ## Obstruction framework (Lean: `TowerObstruction.lean`, 2026-11-28)
 
 - **Origin of the bound:** Alperin & Lang (*One-, Two-, and Multi-Fold Origami Axioms*): each 2FA gives

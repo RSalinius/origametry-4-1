@@ -1,0 +1,16 @@
+import sys,time;sys.path.insert(0,'scripts/circle_parabola')
+from cp_model import *
+S=sp.symbols('p1 p2 q1 q2 a1 b1 a2 b2')
+P=(S[0],S[1]);Q=(S[2],S[3]);L1=(S[4],S[5],1);L2=(S[6],S[7],1)
+e1=AL5a(P,Q);e2=AL10a(P,L1,L2)
+t=time.time()
+R=sp.resultant(e1,e2,u)
+R=sp.expand(R)
+print('time',time.time()-t, 'terms',len(R.args))
+Pm=sp.Poly(R,m)
+print('deg m',Pm.degree())
+print('lead',sp.factor(Pm.LC()))
+print('const',sp.factor(Pm.all_coeffs()[-1]))
+import pickle;pickle.dump(R,open('C:/Users/Gamer/AppData/Local/Temp/claude/5c742ac82b3c70ee/3c42fe9c-2ba8-44a3-ac67-8e2df591e700/scratchpad/R5a10a.pkl','wb'))
+for i,c in enumerate(Pm.all_coeffs()):
+    print(i, len(sp.expand(c).args), [sp.Poly(c,*S).degree(s) for s in S])

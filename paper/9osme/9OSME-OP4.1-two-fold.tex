@@ -210,7 +210,7 @@ one fold by two conditions on it alone. This yields $558$ systems with finitely 
 superset of the $489$ axioms of \cite{AlperinLang2009}. Each has at most $15$ genuine solutions,
 the maximum being $\AL{6ab7ab}$ (Figure~\ref{fig:census}). The counts are exact (Gröbner bases over
 $\mathbb{F}_p$ for two random data sets and two primes near $2^{62}$), and they agree system by
-system with an independent homotopy-continuation census. \certified
+system with an independent homotopy-continuation census. \textsf{\small[exact modular computation at random data]}
 \end{proposition}
 
 \begin{figure}[ht]
@@ -234,10 +234,20 @@ system with an independent homotopy-continuation census. \certified
 Three observations turn the census into a bound for every step of an actual construction.
 (i) The excluded systems fix one fold by single-fold conditions, after which the other fold is also
 single-fold constructible: two steps of degree $\le3$. (ii) Actual data are special (shared points,
-constructible coordinates); by the coefficient--parameter theorem \cite{MorganSommese1989}, a
-specialisation never has more isolated solutions than the generic system. (iii) The discarded
-degenerate solutions (isotropic or coincident folds) form a Galois-stable set, so a genuine
-solution has only genuine conjugates.
+constructible coordinates). By the coefficient--parameter theorem \cite{MorganSommese1989}, each
+isolated solution at special data is the endpoint of a solution path of the generic system. The
+degenerate locus (isotropic or coincident folds, vanishing denominators) is closed in the whole
+family. So the paths ending at a genuine solution are genuine near it, and a specialisation never
+has more isolated genuine solutions than the generic system. (iii) The degenerate solutions form a
+Galois-stable set, so a genuine solution has only genuine conjugates, and generates an extension of
+degree at most their number.
+
+The census is exact for the data and primes used, but it is not a proof for generic data. At
+exceptional data the count can only drop, so an error would be an underestimate, and it would have
+to occur for two data sets, two primes and the homotopy census at once. Alperin and Lang's ``at most
+$21$ solutions'' \cite[p.~384]{AlperinLang2009} names no system. Their tables give $15$ as the
+largest irreducible factor (for $\AL{6ab7ab}$), and their complexities include degenerate
+solutions, which we exclude.
 
 \begin{assumption}[Step bound]\label{ass:step}
 Every step of two-fold origami generates an extension of degree at most $D=15$.
@@ -245,19 +255,23 @@ Every step of two-fold origami generates an extension of degree at most $D=15$.
 
 \begin{theorem}\label{thm:upper15}
 Under Assumption~\ref{ass:step}, two-fold origami does not solve the general equation of degree
-$n\ge16$. Hence the answer to Problem~\ref{prob:hull} satisfies $7\le n\le15$.
+$n\ge16$. Hence the answer to Problem~\ref{prob:hull} satisfies $7\le n\le15$. Moreover, solving
+the general equation of degree $n\ge13$ needs a step with at least $n$ genuine solutions: only
+$\AL{6ab7ab}$ for $n=15$, three systems for $n=14$ and seven for $n=13$.
 \lean{twoFold\_general\_degree\_bound\_sharp}
 \end{theorem}
 
 \begin{proof}
-The general equation of degree $n$ has Galois group $\Sym_n$; apply Theorem~\ref{thm:main-bound}
-with $D=15$. By Hilbert irreducibility the same holds for suitable rational equations. The lower
-bound is \cite{KoenigNedrenco2016}.
+The general equation of degree $n$ has Galois group $\Sym_n$, and so does $x^n-x-1$ over $\Q$
+\cite{Osada1987}; apply Theorem~\ref{thm:main-bound} with $D=15$. In its proof, the step that
+breaks $\Alt_n$ has degree at least $n$, because $\Alt_n$ has no proper subgroup of index $<n$;
+by (iii) that step has at least $n$ genuine solutions. The lower bound is
+\cite{KoenigNedrenco2016}.
 \end{proof}
 
-In Lean the step bound enters as the constant \texttt{twoFoldStepBoundSharp}~$=15$, not as an
-axiom; the census itself is a computation. With only the bound of $21$ solutions of
-\cite{AlperinLang2009}, the same argument gives $n\le21$.
+In Lean, this theorem is Theorem~\ref{thm:main-bound} applied to the constant $D=15$. Neither the
+census nor the passage from origami constructions to towers is formalised. With only the bound of
+$21$ of \cite{AlperinLang2009}, the same argument gives $n\le21$.
 
 
 \section{Octics: collapse and obstructed inversions}

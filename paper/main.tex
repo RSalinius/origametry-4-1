@@ -121,10 +121,11 @@ Each result below is tagged as proved in Lean, certified by exact computation, o
   \lean{le\_of\_galois\_perm\_of\_tower, prime\_le\_of\_inTower} (field theory; the step bound is a
   hypothesis)
 \item A census of all two-fold axioms giving the step bound $D=15$ (Proposition~\ref{prop:census},
-  \certified{} by exact modular Gröbner bases at random data, and independently by homotopy
-  continuation), hence the conditional upper bound
+  exact modular Gröbner bases at random data, confirmed by homotopy continuation; strong evidence,
+  not a proof, see Remark~\ref{rem:census-status}), hence the conditional upper bound
   $7\le n\le15$ for Problem~\ref{prob:hull} (Theorem~\ref{thm:upper15}).
-  \lean{twoFold\_general\_degree\_bound\_sharp} (conditional on the census bound)
+  \lean{twoFold\_general\_degree\_bound\_sharp} (this is Theorem~\ref{thm:main-bound} with the
+  constant $D=15$; the link between origami and towers, and the census, are not formalised)
 \item Collapse of $\AL{6ab9}$: its octic factors into two quartics over $\mathbb{Z}[\sqrt{a^2+b^2}]$,
   so its Galois group lies in $\Sym_4\wr\Sym_2$ (order $1152$, as found by Alperin and Lang) and
   contains no $\Alt_n$, $n\ge 5$.
@@ -181,6 +182,7 @@ Each 2FA gives four polynomial equations of degree at most $4$ in the four degre
 two lines, so Bézout bounds the number of solutions by $192$; Alperin and Lang report, from
 Gröbner basis computations, \emph{at most $21$ solutions in the worst case}
 \cite{AlperinLang2009}. The degree of the eliminant $f_0$ is the \emph{complexity} $\mathrm{cx}$.
+These counts include degenerate solutions; Section~\ref{sec:stepbound} counts only genuine ones.
 
 % ===========================================================================
 \section{A tower obstruction}\label{sec:tower}
@@ -264,9 +266,17 @@ push a bound below the largest degree $D$ of a step that actually has group $\Sy
 
 \subsection{The step bound for two folds}\label{sec:stepbound}
 Single-fold steps have degree at most $3$: they solve linear, quadratic and cubic equations. For
-two-fold steps Alperin and Lang report, from Gröbner basis computations, at most $21$ solutions per
-axiom, and the largest irreducible factor in their tables has degree $15$, for $\AL{6ab7ab}$
-\cite{AlperinLang2009}. We confirm the latter independently.
+two-fold steps Alperin and Lang report, from Gröbner basis computations, ``at most $21$ solutions
+in the worst case'' \cite[p.~384]{AlperinLang2009}, without naming the system that attains it.
+Their per-axiom data are of two kinds: the complexity, which is the degree of the eliminant $f_0$
+(``at most $18$'' for the family $\AL{6ab*}$), and the degree of the largest irreducible factor of
+$f_0$, whose maximum is $15$, for $\AL{6ab7ab}$ \cite[p.~386]{AlperinLang2009}. The eliminant of the
+unsaturated ideal also contains degenerate solutions. For instance, every axiom of the families
+$\AL{3a6b*}$ and $\AL{3ab*}$ acquires an isotropic pair (Section~\ref{sec:cp}). We count only genuine
+solutions, and their number never exceeds $15$ (Proposition~\ref{prop:census}). This is consistent
+with their largest factor of degree $15$. We could not identify the system with $21$ solutions in
+their count; on our reading, the difference is made of degenerate solutions, which do not affect
+the step bound by (iii) below.
 
 \begin{proposition}[Census of two-fold steps]\label{prop:census}
 Enumerate all multisets of the $17$ alignments (with fresh generic data) that give $4$ equations,
@@ -279,8 +289,19 @@ $2^{62}$), after saturating the degenerate loci; in all $558$ cases the minimal 
 random linear form is squarefree of degree equal to the dimension of the quotient, so the
 solutions are simple and separated, and it is irreducible over $\Q$ (certified by factorisation
 patterns modulo up to $30$ primes). These exact counts agree, system by system, with an independent
-homotopy-continuation census. \certified{} (modular computation at random data)
+homotopy-continuation census. [exact modular computation at random data; not a proof]
 \end{proposition}
+
+\begin{remark}[What the census proves]\label{rem:census-status}
+Each count is exact for the chosen data and prime. It equals the generic count unless the random
+data lie on a proper Zariski-closed subset of the parameter space, or the prime divides one of
+finitely many integers attached to the system. At exceptional data the count can only
+\emph{drop} (by (ii) below), so a wrong value would be an underestimate. Two independent data sets,
+two primes and a homotopy-continuation census all give the same value for every system, so an error
+would require all of them to fall in such an exceptional set. This is strong evidence, not a proof.
+A proof would need Gröbner bases over the function field $\Q(\text{parameters})$, and is most
+urgent for the systems with at least $13$ solutions.
+\end{remark}
 
 Three points make the census a bound on all steps of two-fold origami.
 \begin{enumerate}[label=(\roman*)]
@@ -293,9 +314,18 @@ Three points make the census a bound on all steps of two-fold origami.
   perpendicular bisector or an angle bisector. So these are two single-fold steps of degree at most
   $3$.
 \item \emph{Special data.} Data in an actual construction are special (shared points or lines,
-  constructible coordinates). These are specialisations of the generic family, and by the
-  coefficient-parameter continuation theorem \cite{MorganSommese1989} the number of isolated
-  solutions of a square system at any parameter value is at most the generic number.
+  constructible coordinates). These are specialisations of the generic family. Let
+  $X\subseteq\Pi\times\C^4$ be the solution variety of the system over its parameter space $\Pi$,
+  and $Z\subseteq\Pi\times\C^4$ the degenerate locus (isotropic folds, $F_a=F_b$, vanishing of the
+  denominators cleared to write the system). $Z$ is Zariski closed in the whole family, not only
+  fibre by fibre. Let $x_0$ be an isolated solution at a special parameter $p_0$ with
+  $(p_0,x_0)\notin Z$. By the coefficient-parameter continuation theorem \cite{MorganSommese1989},
+  along a generic path $p\to p_0$, $x_0$ is the endpoint of at least one solution path $x(p)$ of
+  the generic system, and distinct isolated solutions are endpoints of disjoint sets of paths.
+  Since $Z$ is closed and $(p_0,x_0)\notin Z$, the paths ending at $x_0$ lie outside $Z$ near
+  $p_0$: they are genuine solutions of the generic system. Hence the number of isolated genuine
+  solutions at $p_0$ is at most the generic number of genuine solutions. A positive-dimensional
+  component of solutions does not determine a fold, so it is not a construction step.
 \item \emph{Genuine versus spurious solutions.} The discarded solutions are those on which the
   configuration degenerates: isotropic fold lines ($u^2+v^2=0$), coincident folds, or vanishing
   denominators. Each of these loci is cut out by polynomials with coefficients in the field $F$ of
@@ -318,17 +348,26 @@ $n$ for any $n\ge16$. Hence the greatest $n$ in Problem~\ref{prob:hull} satisfie
 \[
 7\le n\le15 .
 \]
-Solving the general equation of degree $14$ or $15$ would require a step of type $\AL{6ab7ab}$,
-$\AL{6ab7a10a}$ or $\AL{6ab7a10b}$ (the only systems with at least $14$ solutions), and degree $15$ a
-step of type $\AL{6ab7ab}$.
+More precisely, a construction that solves the general equation of degree $n\ge13$ must contain a
+step with at least $n$ genuine solutions:
+\begin{itemize}
+\item for $n=15$, a step of type $\AL{6ab7ab}$;
+\item for $n=14$, a step of type $\AL{6ab7ab}$, $\AL{6ab7a10a}$ or $\AL{6ab7a10b}$;
+\item for $n=13$, one of these three, or one of $\AL{5a6b7a10b}$, $\AL{5a6b7b10b}$,
+  $\AL{6a7a10aa}$ and $\AL{6a7b10aa}$.
+\end{itemize}
 \lean{twoFold\_general\_degree\_bound\_sharp}
 \end{theorem}
 
 \begin{proof}
 The general polynomial of degree $n$ over $\Q(a_0,\dots,a_{n-1})$ has Galois group $\Sym_n$; apply
-Theorem~\ref{thm:main-bound} with $D=15$ (and, for the second claim, with the step degrees of the
-census). By Hilbert's irreducibility theorem the same holds for suitable equations with rational
-coefficients. The lower bound $7$ is \cite{KoenigNedrenco2016}.
+Theorem~\ref{thm:main-bound} with $D=15$. Over $\Q$ itself, $x^n-x-1$ has Galois group $\Sym_n$ for
+every $n$ \cite{Osada1987}, so it is not solvable for $n\ge16$. For the second claim, the proof of
+Theorem~\ref{thm:main-bound} gives a step $K_j\subset K_{j+1}$ with
+$n\le[\Alt_n:\Alt_n\cap H_{j+1}]\le[K_{j+1}:K_j]$, since for $n\ge5$ the group $\Alt_n$ has no
+proper subgroup of index less than $n$. By (iii), $[K_{j+1}:K_j]$ is at most the number of genuine
+solutions of that step; the systems with at least $13$ solutions are listed in the census. The lower
+bound $7$ is \cite{KoenigNedrenco2016}.
 \end{proof}
 
 \begin{remark}[Other step bounds]
@@ -436,7 +475,9 @@ $215$ is also stable at two further base points and for $79$ primes.
 An earlier numerical monodromy computation of this slice reported $138=2\cdot3\cdot23$ sheets.
 That count was incomplete: the tracker silently dropped failed paths and stopped after several
 loops without new sheets. The same defects led to $76$ sheets instead of $132$ for
-$\AL{6ab5a7b}$ (Section~\ref{sec:5a7b}). Both corrected values still carry a prime $>21$.
+$\AL{6ab5a7b}$ (Section~\ref{sec:5a7b}). Both corrected values are obstructed: $215$ by the prime $43$ dividing
+the degree, and $132=2^2\cdot3\cdot11$, whose prime factors are all small, only through its Galois
+group $\Sym_{132}$ (the prime $131$ divides $132!$).
 \end{remark}
 
 \subsection{$\AL{6ab5a7b}$ with $Q_1=P_1$}\label{sec:5a7b}
@@ -712,7 +753,7 @@ in \texttt{docs/RESULTADOS.md}. Software: Lean \texttt{v4.37.0-rc1} with Mathlib
 \texttt{8ec7bd8e}; Python~3.12.9 with SymPy~1.14.0, python-flint~0.9.0, NumPy~2.4.6 and
 mpmath~1.3.0; Julia~1.13.4 with \texttt{HomotopyContinuation.jl}~2.24.1. With python-flint
 installed, SymPy's modular factorisation requires \texttt{SYMPY\_GROUND\_TYPES=python}.
-\todo{Cite the commit hash of the submitted version.}
+The version described here is tagged \texttt{op41-paper-v1} in the repository.
 
 % ===========================================================================
 \section{Formalisation}\label{sec:lean}
@@ -738,6 +779,9 @@ Module & Content\\
 
 The trust boundary is explicit: numerical hypotheses (fibre degrees, Galois groups) enter the
 Lean corollaries as hypotheses, justified by the certificates of Section~\ref{sec:results}.
+In the same way, the Lean form of Theorem~\ref{thm:upper15} is Theorem~\ref{thm:main-bound} applied
+to the constant $D=15$. It contains no origami geometry. Neither the census nor the fact that
+two-fold constructions are towers with steps $\le D$ is formalised.
 The only related formalisation we know of treats single-fold origami \cite{Boulay2026}.
 
 % ===========================================================================
@@ -772,8 +816,8 @@ data suggest the following.
 
 \begin{conjecture}\label{conj:large}
 For every two-fold axiom whose eliminant dominates the space of octics, every dominant inversion
-slice has a fibre whose Galois group contains $\Alt_N$ for some $N>21$. In particular, no single
-two-fold step inverts the generic octic over a tower of steps of degree at most $21$.
+slice has a fibre whose Galois group contains $\Alt_N$ for some $N>15$. In particular, no single
+two-fold step inverts the generic octic over a tower of steps of degree at most $15$.
 \end{conjecture}
 
 \begin{enumerate}[label=(\alph*)]

@@ -3,6 +3,14 @@
 Cada entrada: afirmación, estado (Lean / cálculo exacto / numérico), script o módulo que la
 reproduce y fecha. "Numérico" = no certificado.
 
+> **Estado vigente (2026-12-24).** Cota de paso D = 15 por el censo exacto de 558 sistemas
+> (módulo p con datos aleatorios: evidencia fuerte, no prueba) ⇒ **7 ≤ n ≤ 15** para el OP 4.1,
+> condicional a esa cota. Las entradas con D = 21 y n ≤ 22 / n ≤ 16 de más abajo son históricas.
+> El «21» de Alperin–Lang no nombra ningún sistema; sus tablas dan como mayor factor 15
+> (AL6ab7ab), y la complejidad (grado de f₀, hasta 18 en AL6ab*) incluye soluciones degeneradas.
+> Para n ≥ 13 hace falta un paso con ≥ n soluciones genuinas: 7 sistemas para n = 13, 3 para
+> n = 14, sólo AL6ab7ab para n = 15. Ojo: 132 = 2²·3·11 sólo se obstruye por Gal = S₁₃₂.
+
 ## Marco de obstrucción (Lean: `TowerObstruction.lean`, 2026-11-28)
 
 - **Origen de la cota:** Alperin & Lang (*One-, Two-, and Multi-Fold Origami Axioms*): cada 2FA da
